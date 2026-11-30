@@ -1,0 +1,195 @@
+"""Tests for data/preprocess.py and the files it writes to data/processed/.
+
+Run: python -m pytest tests/test_preprocess.py
+If the processed files are missing, the pipeline is run once first.
+"""
+
+from __future__ import annotations
+
+import importlib.util
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+PROCESSED = ROOT / "data" / "processed"
+FILES = ["eval_holdout", "active_listings", "market_data"]
+
+_spec = importlib.util.spec_from_file_location("preprocess", ROOT / "data" / "preprocess.py")
+pp = importlib.util.module_from_spec(_spec)
+sys.modules["preprocess"] = pp  # dataclasses need the module registered
+_spec.loader.exec_module(pp)
+
+
+@pytest.fixture(scope="session")
+def data() -> dict[str, pd.DataFrame]:
+    if not all((PROCESSED / f"{f}.parquet").exists() for f in FILES):
+        pp.run()
+    return {f: pd.read_parquet(PROCESSED / f"{f}.parquet") for f in FILES}
+
+
+# --------------------------------------------------------------------------- parsers
+@pytest.mark.parametrize("raw, expected", [
+    ("PKR 23.9 lacs", 2_390_000),
+    ("PKR 33.25 lacs", 3_325_000),
+    ("PKR 1.3 lacs", 130_000),
+    ("PKR 3.15 crore", 31_500_000),
+    ("PKR 25 crore", 250_000_000),
+    ("PKR 1,250,000", 1_250_000),
+    ("Call for price", None),
+    (None, None),
+])
+def test_parse_price(raw, expected):
+    assert pp.parse_price(raw) == expected
+
+
+def test_parse_engine_and_mileage():
+    assert pp.parse_engine("1300 cc") == (1300, None)
+    assert pp.parse_engine("71.0 kWh") == (None, 71.0)
+    assert pp.parse_mileage("120,000 km") == 120_000
+    assert pp.parse_mileage("786 km") == 786
+
+
+@pytest.mark.parametrize("name, slug, make, model, variant", [
+    ("Suzuki Wagon R VXL", "suzuki-wagon-r", "Suzuki", "Wagon R", "VXL"),
+    ("Mercedes Benz C Class C180", "mercedes-benz-c-class", "Mercedes-Benz", "C Class", "C180"),
+    ("Range Rover Sport Supercharged 4.2 V8", "range-rover-sport", "Land Rover", "Range Rover Sport",
+     "Supercharged 4.2 V8"),
+    ("Land Rover Defender 110", "land-rover-defender", "Land Rover", "Defender", "110"),
+    ("KIA Sportage AWD", "kia-sportage", "Kia", "Sportage", "AWD"),
+    ("Toyota Corolla Altis SR Cruisetronic 1.8", "toyota-corolla", "Toyota", "Corolla",
+     "Altis SR Cruisetronic 1.8"),
+    ("Honda N Box Custom GL", "honda-n-box", "Honda", "N Box", "Custom GL"),
+    ("Power Mini Bus", "power-mini-bus", "Power", "Mini Bus", None),
+])
+def test_parse_name(name, slug, make, model, variant):
+    out = pp.parse_name(name, slug)
+    assert (out["make"], out["model"], out["variant"]) == (make, model, variant)
+    assert out["issue"] is None
+
+
+def test_place_and_colour_normalisation():
+    assert pp.canonical_city("dgkhan") == "Dera Ghazi Khan"
+    assert pp.canonical_city("dera-ghazi-khan") == "Dera Ghazi Khan"
+    assert pp.canonical_city("nowshera-cantt") == "Nowshera"
+    assert pp.canonical_city("feroz-watan") == pp.canonical_city("feroz-watwan")
+    assert pp.canonical_city("kazi-ahmed") == pp.canonical_city("qazi-ahmed")
+    assert pp.canonical_registration("D.G.Khan") == "Dera Ghazi Khan"
+    assert pp.canonical_registration("Un-Registered") == "unregistered"
+    assert pp.canonical_registration("Punjab") == "Punjab"
+    assert pp.color_base("Bluish Black Pearl") == "black"
+    assert pp.color_base("Graphite Grey") == "grey"
+    assert pp.color_base("Snow White Pearl") == "white"
+    assert pp.color_base("Unlisted") == "other"
+
+
+# --------------------------------------------------------------------------- outputs
+@pytest.mark.parametrize("name", FILES)
+def test_required_fields_not_null(data, name):
+    df = data[name]
+    nulls = df[pp.REQUIRED_COLUMNS].isna().sum()
+    assert nulls.sum() == 0, nulls[nulls > 0].to_dict()
+
+
+@pytest.mark.parametrize("name", FILES)
+def test_engine_or_battery(data, name):
+    df = data[name]
+    ev = df["fuel"] == "electric"
+    assert df.loc[ev, "battery_kwh"].notna().all() and df.loc[ev, "engine_cc"].isna().all()
+    cc = df.loc[~ev, "engine_cc"]
+    assert cc.notna().all()
+    assert cc.between(pp.ENGINE_CC_MIN, pp.ENGINE_CC_MAX).all()
+
+
+@pytest.mark.parametrize("name", FILES)
+def test_price_positive_and_consistent(data, name):
+    df = data[name]
+    assert (df["price_pkr"] > 0).all()
+    assert ((df["price_pkr"] / 100_000).round(2) == df["price_lakh"]).all()
+
+
+@pytest.mark.parametrize("name", FILES)
+def test_valid_ranges_and_categories(data, name):
+    df = data[name]
+    assert df["year"].between(pp.YEAR_MIN, pp.YEAR_MAX).all()
+    assert df["mileage_km"].between(pp.MILEAGE_MIN, pp.MILEAGE_MAX).all()
+    assert (df["car_age"] == pp.REFERENCE_YEAR - df["year"]).all()
+    assert set(df["transmission"]) <= {"automatic", "manual"}
+    assert set(df["assembly"]) <= {"local", "imported"}
+    assert set(df["color_base"]) <= set(pp.COLOR_BASES)
+    assert set(df["price_band"]) <= set(pp.PRICE_BAND_LABELS)
+    assert "N/A" not in set(df["body_type"].dropna())
+    suspect = (df["car_age"] >= pp.SUSPECT_MIN_AGE) & (df["mileage_km"] < pp.SUSPECT_MILEAGE_KM)
+    assert (df["is_mileage_suspect"] == suspect).all()
+
+
+@pytest.mark.parametrize("name", FILES)
+def test_listing_id_unique(data, name):
+    assert data[name]["listing_id"].is_unique
+
+
+def test_listing_id_unique_across_holdout_and_market(data):
+    ids = pd.concat([data["eval_holdout"]["listing_id"], data["market_data"]["listing_id"]])
+    assert ids.is_unique
+
+
+def test_no_overlap_between_holdout_and_other_files(data):
+    hold = set(data["eval_holdout"]["listing_id"])
+    assert not hold & set(data["market_data"]["listing_id"])
+    assert not hold & set(data["active_listings"]["listing_id"])
+    hold_groups = set(data["eval_holdout"]["dedup_group_id"])
+    assert not hold_groups & set(data["market_data"]["dedup_group_id"])
+    assert not hold_groups & set(data["active_listings"]["dedup_group_id"])
+
+
+def test_split_sizes_and_active_subset(data):
+    assert len(data["eval_holdout"]) == pp.HOLDOUT_N
+    assert abs(len(data["active_listings"]) - pp.ACTIVE_N) <= 30
+    assert set(data["active_listings"]["listing_id"]) <= set(data["market_data"]["listing_id"])
+    assert data["active_listings"]["dedup_group_id"].is_unique
+
+
+def test_holdout_rows_have_comparables_and_are_not_outliers(data):
+    hold, market = data["eval_holdout"], data["market_data"]
+    assert not hold["is_price_outlier"].any()
+    counts = Counter(zip(market["make"], market["model"], market["year"]))
+    for row in hold.itertuples():
+        n = sum(counts[(row.make, row.model, y)] for y in (row.year - 1, row.year, row.year + 1))
+        assert n >= pp.MIN_COMPARABLES, (row.make, row.model, row.year, n)
+
+
+def test_popular_models_represented(data):
+    active = data["active_listings"]
+    for make, model in pp.POPULAR_MODELS:
+        assert ((active["make"] == make) & (active["model"] == model)).sum() >= pp.POPULAR_MIN_ACTIVE
+
+
+AD_URL_RE = re.compile(r"for-sale-in-[a-z-]+-\d{6,}|pakwheels\.com/+used-cars/[a-z0-9-]+-\d{6,}")
+
+
+@pytest.mark.parametrize("name", FILES)
+def test_no_private_or_source_identifiers(data, name):
+    df = data[name]
+    assert not {"url", "Ad Reference", "Owner nam", "owner", "owner_name"} & set(df.columns)
+    text_cols = df.select_dtypes(include=["object", "string"]).columns.drop("features", errors="ignore")
+    for col in text_cols:
+        assert not df[col].astype(str).str.contains(AD_URL_RE).any(), col
+
+
+def test_report_and_issue_log_have_no_listing_urls():
+    for path in [PROCESSED / "data_report.md", PROCESSED / "parse_issues.csv"]:
+        if path.exists():
+            assert not AD_URL_RE.search(path.read_text(encoding="utf-8")), path.name
+
+
+def test_pipeline_is_deterministic(tmp_path, data):
+    """Re-running into a fresh directory reproduces the committed outputs exactly.
+    (Only preprocess's own columns: generate_descriptions.py adds description columns later.)"""
+    pp.run(out_dir=tmp_path, with_report=False)
+    for name in FILES:
+        fresh = pd.read_parquet(tmp_path / f"{name}.parquet")
+        pd.testing.assert_frame_equal(fresh, data[name][pp.OUTPUT_COLUMNS], check_exact=True)

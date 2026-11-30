@@ -1,0 +1,3 @@
+# Secrets: API keys live in .env
+.env
+.env.*

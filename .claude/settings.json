@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(python --version)",
+      "PowerShell(python -c \"import pandas, pyarrow; print\\('pandas', pandas.__version__, 'pyarrow', pyarrow.__version__\\)\")",
+      "PowerShell(python -I \"C:\\\\Users\\\\M3C41~1.AHM\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\05c2bf4ff1c23781\\\\b02fc37d-eb72-4796-9198-f01e787cbc14\\\\scratchpad\\\\inspect_raw.py\" \"data\\\\PakWheels Dataset.csv\")",
+      "PowerShell(python -I \"C:\\\\Users\\\\M3C41~1.AHM\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\05c2bf4ff1c23781\\\\b02fc37d-eb72-4796-9198-f01e787cbc14\\\\scratchpad\\\\inspect_raw2.py\" \"data\\\\PakWheels Dataset.csv\")",
+      "PowerShell(python -I \"C:\\\\Users\\\\M3C41~1.AHM\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\05c2bf4ff1c23781\\\\b02fc37d-eb72-4796-9198-f01e787cbc14\\\\scratchpad\\\\explore_slugs.py\" \"data\\\\raw\\\\pakwheels.csv\")",
+      "PowerShell(python \"C:\\\\Users\\\\M3C41~1.AHM\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\05c2bf4ff1c23781\\\\b02fc37d-eb72-4796-9198-f01e787cbc14\\\\scratchpad\\\\profile_run.py\" \"$PWD\" | Select-Object -Last 40)",
+      "PowerShell(python \"C:\\\\Users\\\\M3C41~1.AHM\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\05c2bf4ff1c23781\\\\b02fc37d-eb72-4796-9198-f01e787cbc14\\\\scratchpad\\\\dryrun_stats.py\" \"$PWD\")",
+      "PowerShell(python data\\\\preprocess.py)",
+      "PowerShell(python -m pytest tests\\\\test_preprocess.py -q 2>&1)",
+      "Skill(claude-api)",
+      "Skill(claude-api:*)",
+      "PowerShell(python data\\\\generate_descriptions.py --dry-run --limit 20)",
+      "PowerShell(python -m pytest tests\\\\test_generate_descriptions.py -q 2>&1)",
+      "PowerShell(python -m pytest tests -q 2>&1)"
+    ]
+  }
+}

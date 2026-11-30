@@ -1,0 +1,32 @@
+name,make_model_slug,issue,kept
+Chevrolet Other 2005,chevrolet-other,generic model 'Other',True
+Datsun Other 1975,datsun-other,generic model 'Other',True
+Honda Other 2007,honda-other,generic model 'Other',True
+Hyundai Other 1993,hyundai-other,generic model 'Other',True
+Hyundai Other 2003,hyundai-other,generic model 'Other',True
+Hyundai Other 2003,hyundai-other,generic model 'Other',True
+Hyundai Other 2007,hyundai-other,generic model 'Other',True
+Isuzu Other 1999,isuzu-other,generic model 'Other',True
+Isuzu Other 2002,isuzu-other,generic model 'Other',True
+Jeep Other 1960,jeep-other,generic model 'Other',True
+Jeep Other 1965,jeep-other,generic model 'Other',True
+Lexus Other 1998,lexus-other,generic model 'Other',True
+MG Other 2021,mg-other,generic model 'Other',True
+MG Other 2025,mg-other,generic model 'Other',True
+Mercedes Benz Other 1996,mercedes-benz-other,generic model 'Other',True
+Mitsubishi Other 1989,mitsubishi-other,generic model 'Other',True
+Mitsubishi Other 2007,mitsubishi-other,generic model 'Other',True
+Nissan Other 1985,nissan-other,generic model 'Other',True
+Nissan Other 1990,nissan-other,generic model 'Other',True
+Nissan Other 1993,nissan-other,generic model 'Other',True
+Nissan Other 2001,nissan-other,generic model 'Other',True
+Nissan Other 2012,nissan-other,generic model 'Other',True
+Nissan Other 2019,nissan-other,generic model 'Other',True
+Peugeot Other 2007,peugeot-other,generic model 'Other',True
+Subaru Other 1986,subaru-other,generic model 'Other',True
+Subaru Other 1993,subaru-other,generic model 'Other',True
+Subaru Other 1996,subaru-other,generic model 'Other',True
+Subaru Other 2009,subaru-other,generic model 'Other',True
+Toyota Other 1980,toyota-other,generic model 'Other',True
+Toyota Other 1994,toyota-other,generic model 'Other',True
+Toyota Other 1998,toyota-other,generic model 'Other',True
