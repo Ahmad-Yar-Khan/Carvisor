@@ -1,0 +1,34 @@
+# Mandi AI - common tasks. Typical first run:
+#   make up db-reset seed embed test
+# Quick run on a subset:  make db-reset seed LIMIT=200
+# (No make on Windows? Run the python commands below directly.)
+
+PYTHON ?= python
+LIMIT  ?=
+LIMIT_FLAG := $(if $(LIMIT),--limit $(LIMIT),)
+
+.PHONY: up down migrate db-reset seed embed test test-fast
+
+up:            ## start Postgres (pgvector) and Redis
+	docker compose up -d --wait
+
+down:          ## stop containers (data volumes are kept)
+	docker compose down
+
+migrate:       ## apply pending SQL migrations
+	$(PYTHON) db/migrate.py
+
+db-reset:      ## drop every table and re-run all migrations
+	$(PYTHON) db/migrate.py --reset
+
+seed:          ## load users, listings, comparables, messages, reports (no embeddings)
+	$(PYTHON) data/seed.py --skip-embeddings $(LIMIT_FLAG)
+
+embed:         ## embed new or changed listings with Gemini
+	$(PYTHON) data/embed.py $(LIMIT_FLAG)
+
+test:          ## full pytest suite (DB tests skip if Postgres is not reachable)
+	$(PYTHON) -m pytest tests -q
+
+test-fast:     ## offline tests: no database, no API calls
+	$(PYTHON) -m pytest tests/test_seed.py tests/test_generate_descriptions.py -q

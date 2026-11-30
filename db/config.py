@@ -1,0 +1,54 @@
+"""Settings shared by db/, data/seed.py and data/embed.py.
+
+Values come from the environment, then the project's .env file (git-ignored).
+"""
+
+from __future__ import annotations
+
+import os
+import re
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+ENV_PATH = PROJECT_ROOT / ".env"
+
+DEFAULT_DATABASE_URL = "postgresql://mandi:mandi@localhost:5432/mandi"
+DEFAULT_EMBED_MODEL = "gemini-embedding-2"
+DEFAULT_EMBED_DIM = 768
+MAX_HNSW_DIM = 2000  # pgvector's HNSW limit for the `vector` type
+
+
+def load_env(path: Path = ENV_PATH) -> None:
+    """Load KEY=VALUE lines from .env without overriding variables already set."""
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$", line)
+        if not m or line.lstrip().startswith("#"):
+            continue
+        value = m.group(2)
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "'\"":
+            value = value[1:-1]
+        os.environ.setdefault(m.group(1), value)
+
+
+def database_url() -> str:
+    load_env()
+    return os.environ.get("DATABASE_URL") or DEFAULT_DATABASE_URL
+
+
+def embed_model() -> str:
+    load_env()
+    return os.environ.get("MANDI_EMBED_MODEL") or DEFAULT_EMBED_MODEL
+
+
+def embed_dim() -> int:
+    load_env()
+    raw = os.environ.get("MANDI_EMBED_DIM") or str(DEFAULT_EMBED_DIM)
+    try:
+        dim = int(raw)
+    except ValueError:
+        raise SystemExit(f"MANDI_EMBED_DIM must be an integer, got {raw!r}")
+    if not 1 <= dim <= MAX_HNSW_DIM:
+        raise SystemExit(f"MANDI_EMBED_DIM must be 1-{MAX_HNSW_DIM} (pgvector HNSW limit), got {dim}")
+    return dim

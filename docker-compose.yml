@@ -1,0 +1,40 @@
+# Local infrastructure: Postgres 16 + pgvector, and Redis.
+# Usage: docker compose up -d   (then: make db-reset seed)
+# Credentials are for local development only; override them in .env.
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: mandi-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-mandi}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mandi}
+      POSTGRES_DB: ${POSTGRES_DB:-mandi}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-mandi} -d ${POSTGRES_DB:-mandi}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: mandi-redis
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  redisdata:

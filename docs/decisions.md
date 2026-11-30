@@ -129,3 +129,78 @@ Every significant choice: what was chosen, why, and what else was considered. Ne
 - **Chosen:** git-ignore `.env`, `data/raw/`, `data/processed/*.parquet`, `__pycache__`, `.venv`. Commit `descriptions.jsonl`, `data_report.md` and `parse_issues.csv`.
 - **Why:** parquet files are reproducible from the script; descriptions are slow to regenerate; the report documents every cleaning step.
 - **Alternatives:** Git LFS for data (extra setup for little gain at this size).
+- **Note:** the two commits made before this decision still contain the raw CSV and parquet files in history. They are only untracked from the third commit on.
+
+---
+
+## Phase 1b: database and seed data
+
+### D20. Plain SQL migrations with a small runner
+
+- **Chosen:** numbered `.sql` files in `db/migrations/`, applied in order by `db/migrate.py`, each in a transaction and recorded in `schema_migrations` with a checksum. `--reset` drops the `public` schema.
+- **Why:** the schema is the contract the MCP servers are built against, so it should be readable SQL. No ORM is needed because agents never touch the database directly.
+- **Alternatives:** Alembic (autogenerate needs SQLAlchemy models we don't otherwise have); a single `schema.sql` (no upgrade path).
+
+### D21. Embedding model: `gemini-embedding-2` at 768 dimensions
+
+- **Chosen:** `gemini-embedding-2` (GA, checked against the API's model list on 2026-12-01), `output_dimensionality=768`. Model and size come from `MANDI_EMBED_MODEL` / `MANDI_EMBED_DIM`; the migration runner writes the size into `vector(N)`.
+- **Why:** it is the current Gemini embedding model, it is on the free tier, and it is multimodal, so listing photos can later share a vector space with the text. 768 dimensions are one of the recommended sizes. They keep the HNSW index small, and pgvector's HNSW limit for `vector` is 2,000 dimensions, which rules out the 3,072 default. The model renormalises truncated vectors; the script normalises anyway, so `gemini-embedding-001` works as a drop-in.
+- **Gotchas found while testing:** `gemini-embedding-2` merges a plain list of strings into *one* embedding; each text must be its own `Content` to get one vector per text. It has no `task_type`; the task goes into the text instead: documents as `title: … | text: …` and queries as `task: search result | query: …` (`embed.query_input`). The buyer agent must use the same query format.
+- **Alternatives:** `gemini-embedding-001` (text-only, needs manual normalisation); 1,536 or 3,072 dims (`halfvec` or no HNSW index, for little gain on 3k short ads); a local model such as bge-m3 (better offline, but a heavy dependency and slow on a laptop CPU).
+
+### D22. What is embedded, and when to re-embed
+
+- **Chosen:** title + city + registration + mileage + transmission + fuel + engine/battery + assembly + body + colour + features + description. **Price is not embedded.** Each row stores `embedding_hash` = hash(model, dim, text); `embed.py` re-embeds only rows whose hash differs.
+- **Why:** price is a hard filter in SQL and changes often; leaving it out means a price edit doesn't need a new embedding. The hash makes re-runs cheap and catches description edits, model changes and dimension changes without a separate "dirty" flag.
+- **Alternatives:** re-embedding when `embedding IS NULL` only (misses edits); embedding the description alone (loses attributes such as "Islamabad registered" that buyers search for).
+
+### D23. Full-text search with the `simple` configuration, as a generated column
+
+- **Chosen:** `search_tsv` is `GENERATED ALWAYS AS (setweight(to_tsvector('simple', title), 'A') || setweight(to_tsvector('simple', description), 'B')) STORED`.
+- **Why:** descriptions are English, Roman Urdu and a mix of both. The English stemmer would mangle Roman Urdu ("gari", "chali") and drop English stopwords that don't exist in Urdu, while exact tokens (model codes such as "GLi", "VVTi", "1.8") are what keyword search is best at. Semantic search covers morphology. A generated column can't drift from the text.
+- **Alternatives:** the `english` configuration; a trigger-maintained column.
+
+### D24. Listing IDs and labels
+
+- **Chosen:** `listings.id` is the `ML-…` ID from preprocessing, so eval datasets can refer to listings by ID. `listings` has no `is_price_outlier` or `dedup_group_id` columns. `market_comparables` keeps `is_price_outlier` with a column comment saying no MCP tool may return it. `eval_holdout` IDs are checked against the inputs before seeding and against the database in tests.
+- **Why:** project rule: eval labels must never be readable by agents.
+- **Planned:** enforce this in the database too, by giving the `market` MCP server a Postgres role without SELECT on that column (Phase 1b, MCP servers).
+
+### D25. Fake users: 501 sellers (138 dealers), 200 buyers, 3 moderators
+
+- **Chosen:**
+  - Each listing goes to a seller in its own city.
+  - Listings whose synthetic description is dealer-style ("available at our showroom") go to dealer accounts (business names such as "Al-Madina Motors"); the rest go to private sellers. `users.seller_type` records which, an addition to the requested columns.
+  - Per city there is about one dealer per 8 dealer-style listings; the number of private sellers is tuned so the total is close to 500.
+  - Every seller has at least one listing; the rest are spread with a mild, capped skew (private sellers: median 6, max 28).
+- **Why:** dealer-style text under a private account would be an accidental scam signal. With 3,004 listings and ~500 sellers, private sellers hold several cars each; that is a limit of the requested size, not a design goal.
+- **Alternatives:** random assignment within the city (breaks the dealer/private match); more sellers (the plan asked for ~500).
+
+### D26. Fake phone numbers in the 039x range
+
+- **Chosen:** `039X-XXXXXXX`, unique, seeded.
+- **Why:** it looks like a Pakistani mobile number (so phone-number detection in the gateway can be tested realistically), but no Pakistani operator uses the 039x prefixes, so a seeded number can't belong to a real person.
+- **Alternatives:** random 03xx numbers (could hit real people); obviously fake numbers like 0000-0000000 (unrealistic for detection tests).
+
+### D27. Bad-history sellers: 5%, via new accounts and prior reports
+
+- **Chosen:** 25 private sellers. About half have accounts 0-6 days old, with their listings created after sign-up. About half (plus some of the new ones) have 1-2 prior reports from buyers (advance payment, off-platform contact, suspected scam, wrong details), open or reviewed by a moderator. Three dismissed reports on normal sellers' listings are added so that a report alone doesn't prove anything.
+- **Why:** gives the trust & safety agent realistic seller-history signals without a label column. Scam listings (Phase 1b, next step) can then be attached to these accounts or to clean ones, so that history is a useful signal but not a give-away.
+- **Alternatives:** a `bad_history` boolean on users (a label leak).
+
+### D28. Timestamps relative to a reference date
+
+- **Chosen:** `seed.py --as-of YYYY-MM-DD` (default: today). Listings are spread over the 60 days before it, and accounts and messages are placed relative to it. All offsets come from fixed seeds.
+- **Why:** the demo should look current ("listed 3 days ago"), and the same `--as-of` reproduces identical rows. `account_age_days` is as of the seed date.
+- **Alternatives:** a fixed date (the demo looks stale over time); `now()` with random offsets (not reproducible).
+
+### D29. Idempotent seeding by fixed IDs
+
+- **Chosen:** users, messages and reports get explicit IDs from the generator; identity sequences are moved past them. Without `--reset`, rows are inserted or (for listings and comparables) refreshed by ID. A listing's status, `created_at` and embedding are kept. A second run produces byte-identical tables. Market comparables are loaded with `COPY` in batches of 5,000 through a staging table.
+- **Why:** re-running a script must not duplicate data or wipe moderation state; the full seed takes ~25 s.
+- **Alternatives:** truncate and reload every time (destroys app-created rows and embeddings).
+
+### D30. No Docker on the development machine yet
+
+- **Chosen:** `docker-compose.yml` uses `pgvector/pgvector:pg16` and `redis:7-alpine`. The schema, seed and tests were verified against a local Postgres 16.2 + pgvector 0.6.2 started with the `pgserver` Python package, since Docker isn't installed on this machine yet.
+- **Why:** to verify the migrations and seed against a real Postgres without blocking on a Docker install.
