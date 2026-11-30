@@ -1,3 +1,21 @@
 # Secrets: API keys live in .env
 .env
 .env.*
+!.env.example
+
+# Raw source data (PakWheels dump); not redistributed
+data/raw/
+data/PakWheels Dataset.csv
+
+# Reproducible from data/preprocess.py
+data/processed/*.parquet
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Local tool settings
+.claude/settings.local.json
