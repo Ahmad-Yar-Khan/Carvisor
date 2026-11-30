@@ -116,6 +116,10 @@ def test_validator_accepts_consistent_text(text):
     ("Call 0300-1234567 for details", "contact"),
     ("Imported car in mint condition", "imported"),
     ("Unregistered, fresh car", "unregistered"),
+    ("Excellent condition with all features", "condition claim"),
+    ("Gari bilkul mint hai", "condition claim"),
+    ("Gari bohot achi condition mein hai", "condition claim"),
+    ("Zabardast gari hai", "condition claim"),
 ])
 def test_validator_catches_contradictions(text, fragment):
     errors = gd.check_description(text, make_row(), CITIES)
@@ -135,6 +139,9 @@ def test_validator_special_cases():
     ev = make_row(fuel="electric", engine_cc=None, battery_kwh=71.0, transmission="automatic")
     assert gd.check_description("Electric, 71 kWh battery, automatic.", ev, CITIES) == []
     assert gd.check_description("Petrol backup, 1300cc", ev, CITIES)
+    # Condition wording is fine when it is one of the listing's own details.
+    engine_ok = make_row(details=["engine and gearbox in good condition"])
+    assert gd.check_description("Engine aur gearbox achi condition mein hain.", engine_ok, CITIES) == []
     # One-liners must stay short.
     assert gd.check_description("word " * 30, make_row(length="one_line"), CITIES)
 
@@ -275,8 +282,8 @@ def test_cached_descriptions_are_consistent_with_rows():
     cities = gd.known_city_names(PROCESSED / "market_data.parquet", active)
     cache = gd.Cache(cache_path)
     for lid, rec in cache.records.items():
-        if lid in rows:
-            row = rows[lid] | {"length": rec["length"]}
+        if lid in rows and rec.get("prompt_version") == gd.PROMPT_VERSION:
+            row = rows[lid] | {"length": rec["length"], "details": rec["details"]}
             assert gd.check_description(rec["description"], row, cities) == [], (lid, rec["description"])
     if "description_source" in active.columns:
         has = active["description"].notna()

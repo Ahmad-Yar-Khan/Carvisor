@@ -55,7 +55,7 @@ ACTIVE_PATH = PROCESSED / "active_listings.parquet"
 CACHE_PATH = PROCESSED / "descriptions.jsonl"
 
 SEED = 42
-PROMPT_VERSION = "v1"
+PROMPT_VERSION = "v3"   # v2: details paraphrased, no generic praise; v3: dealers aren't owners
 DEFAULT_PROVIDER = "gemini"
 DEFAULT_MODELS = {"gemini": "gemini-3.5-flash-lite", "anthropic": "claude-haiku-5-5"}
 DEFAULT_RPM = {"gemini": 10, "anthropic": 0}
@@ -94,18 +94,19 @@ Facts are fixed:
 - Price: if you mention it, use the given price in lakh. Say it is negotiable or final only if that is in the details list.
 - The car is for sale in the given city. "registration" says where it is registered; "unregistered" means it has no registration yet. Don't mention any other city.
 - Features: you may mention a few from the features list. Never mention a feature that isn't listed.
-- Details: weave in every item in "details" naturally. Make no other claims about the car's condition, history, ownership, accidents, repairs, paperwork or maintenance.
+- Details: "details" are the seller's notes, not text to copy. Include every one, but say it in your own words and in the ad's language. In Roman Urdu, for example: "first owner" -> "pehla owner hoon"; "suspension needs minor work" -> "suspension ka thora kaam hai"; "never been in an accident" -> "koi accident nahi hua".
+- Make no other claims about the car's condition, history, ownership, accidents, repairs, paperwork or maintenance. That includes general praise such as "excellent condition", "mint", "like new", "10/10" or "all features working".
 - You may add harmless seller chatter: urgent sale, serious buyers only, message for details, reason for selling (upgrading, moving abroad).
 - Never include phone numbers, names, emails, links or addresses.
 
 Style:
 - language "english": plain English as Pakistanis write it.
-- language "roman_urdu": Urdu written in Latin script, the way people type it on their phones ("gari sale karni hai", "serious buyers hi rabta karein"). Car terms stay in English (AC, km, model, auto).
-- language "mixed": switch between English and Roman Urdu within the ad.
+- language "roman_urdu": the whole ad in Urdu written in Latin script, the way people type it on their phones ("gari sale karni hai", "serious buyers hi rabta karein"). Only car terms and feature names stay in English (AC, km, model, ABS, alloy rims).
+- language "mixed": switch naturally between English and Roman Urdu within the ad, the way people actually talk, not English phrases pasted into Urdu sentences.
 - length "one_line": a single line, at most 15 words.
 - length "short": 2-3 sentences.
 - length "detailed": 5-8 short lines or sentences; line breaks are fine.
-- seller "private" writes casually in first person; seller "dealer" writes like a small showroom ("available at our showroom").
+- seller "private" writes casually in first person; seller "dealer" writes like a small showroom ("available at our showroom"). A dealer is not the owner: ownership details describe the car ("first owner gari", "second owner car"), never "main owner hoon" or "I am the owner".
 - Sound like a real person: casual punctuation and common abbreviations are fine. No markdown, no hashtags, no emojis, no headings.
 """
 
@@ -285,6 +286,11 @@ _FUEL_FORBIDDEN = {
     "lpg": ["diesel", "cng", "hybrid", "electric"],
     "electric": ["petrol", "diesel", "cng", "lpg", "hybrid"],
 }
+_PRAISE_RE = re.compile(
+    r"\b(?:excellent|mint|like new|brand new|10/10|zero meter|scratch-?less|all features working|"
+    r"perfect condition|top condition|good condition|great condition|"           # English
+    r"ach+[ie] condition|bohot ach+[ie]|zabardast|behtr?e+n|first class|"         # Roman Urdu
+    r"lajawab|shandaa?r|bilkul new|new jaisi)\b")
 # Cities whose names are also everyday words are not checked ("koi kasur nahi" = no fault).
 _CITY_STOPWORDS = {"kasur"}
 
@@ -391,6 +397,12 @@ def check_description(text: str, row: dict, known_cities: set[str]) -> list[str]
 
     if _PHONE_RE.search(text) or _CONTACT_RE.search(low):
         errors.append("contains contact details")
+    praise = [m.group(0) for m in _PRAISE_RE.finditer(low)]
+    if any("condition" in d for d in row.get("details") or []):
+        # e.g. "engine and gearbox in good condition" is an allowed detail
+        praise = [p for p in praise if "condition" not in p]
+    if praise:
+        errors.append(f"adds a condition claim that isn't in the details ('{praise[0]}')")
     if row["length"] == "one_line" and (len(text.split()) > 25 or "\n" in text.strip()):
         errors.append("one-line ad is too long")
     return errors
@@ -617,7 +629,7 @@ def process_group(provider, cfg: Config, group: list[dict], rows: dict[str, dict
             for facts in facts_list:
                 lid = facts["listing_id"]
                 text = got.items.get(lid)
-                row = rows[lid] | {"length": facts["length"]}
+                row = rows[lid] | {"length": facts["length"], "details": facts["details"]}
                 errors = check_description(text, row, known_cities) if text else ["no description returned"]
                 if errors:
                     next_pending.append((facts, "; ".join(errors)))
