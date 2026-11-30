@@ -111,6 +111,8 @@ Every significant choice: what was chosen, why, and what else was considered. Ne
 - **Chosen:** a rule-based checker rejects descriptions that state a different year, mileage, price, engine size, transmission, fuel, assembly, city or registration, that include contact details, or that add condition claims not in the details. Failures are retried individually with the error spelled out (up to 3 attempts); descriptions that still fail are not cached.
 - **Why:** a description that contradicts its listing would corrupt both search results and scam-detection evals (e.g. a fake "mileage mismatch").
 - **Alternatives:** an LLM judge (slower, uses quota, not deterministic); no check.
+- **Result:** 80 of 3,004 descriptions (2.7%) were rejected at least once; the final set re-checks with 0 failures. The last 2 listings were blocked by a checker false positive (the "Pindi" alias for Rawalpindi matched inside "Pindi Bhattian" and "Pindi Gheb"). The checker now blanks out the car's own city and registration before looking for other cities.
+- **Stats** are written into `data_report.md` by the generator itself (also on `--merge-only`), so they stay reproducible from the committed cache.
 
 ### D18. Descriptions tied to a facts hash
 

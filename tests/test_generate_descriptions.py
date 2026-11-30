@@ -135,6 +135,11 @@ def test_validator_special_cases():
     unreg = make_row(registered_in="unregistered", assembly="imported", city="Karachi")
     assert gd.check_description("Fresh import, not yet registered, Karachi.", unreg, CITIES) == []
     assert gd.check_description("Karachi registered, imported.", unreg, CITIES)
+    # A known city inside the car's own city name is not a different city.
+    bhattian = make_row(city="Pindi Bhattian", registered_in="Punjab")
+    assert gd.check_description("Corolla for sale in Pindi Bhattian.", bhattian, CITIES) == []
+    assert gd.check_description("Pindi Bhattian mein hai, Lahore se bhi dekh sakte hain.",
+                                bhattian, CITIES)
     # Electric cars: no cc, no petrol.
     ev = make_row(fuel="electric", engine_cc=None, battery_kwh=71.0, transmission="automatic")
     assert gd.check_description("Electric, 71 kWh battery, automatic.", ev, CITIES) == []
@@ -288,3 +293,15 @@ def test_cached_descriptions_are_consistent_with_rows():
     if "description_source" in active.columns:
         has = active["description"].notna()
         assert (active.loc[has, "description_source"] == "synthetic").all()
+
+
+def test_report_section_is_replaced_not_duplicated(tmp_path):
+    report = tmp_path / "data_report.md"
+    report.write_text("# Report\n\nbody\n", encoding="utf-8")
+    first = f"{gd.REPORT_BEGIN}\n\n## Synthetic descriptions\n\nv1\n\n{gd.REPORT_END}\n"
+    second = first.replace("v1", "v2")
+    gd.write_report_section(report, first)
+    gd.write_report_section(report, second)
+    text = report.read_text(encoding="utf-8")
+    assert text.count(gd.REPORT_BEGIN) == 1 and "v2" in text and "v1" not in text
+    assert text.startswith("# Report\n\nbody\n")
