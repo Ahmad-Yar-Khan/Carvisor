@@ -173,3 +173,37 @@ def test_vector_helpers():
     v = embed.normalise([3.0, 4.0])
     assert v == pytest.approx([0.6, 0.8])
     assert embed.vector_literal([0.5, -0.25]) == "[0.5,-0.25]"
+
+
+def test_embedding_cache_round_trip(tmp_path):
+    path = tmp_path / "cache.parquet"
+    cache = embed.EmbeddingCache(path)
+    assert len(cache) == 0
+    cache.add({"h1": [0.6, 0.8], "h2": [1.0, 0.0]})
+    cache.save()
+    again = embed.EmbeddingCache(path)
+    assert len(again) == 2 and "h1" in again and "nope" not in again
+    assert again.get("h1") == pytest.approx([0.6, 0.8], rel=1e-6)   # stored as float32
+    assert not list(tmp_path.glob("*.tmp")), "atomic save leaves no temp file"
+    assert len(embed.EmbeddingCache(None)) == 0                       # --no-cache
+
+
+def test_daily_quota_stops_without_retrying(monkeypatch):
+    from google.genai import errors
+
+    class FakeModels:
+        calls = 0
+
+        def embed_content(self, **kwargs):
+            FakeModels.calls += 1
+            raise errors.ClientError(429, {"error": {"code": 429, "status": "RESOURCE_EXHAUSTED",
+                "message": "Quota exceeded for quotaId EmbedContentRequestsPerDayPerUserPerProjectPerModel-FreeTier. "
+                           "Please retry in 21h41m59.08s."}})
+
+    e = embed.Embedder.__new__(embed.Embedder)
+    e.model, e.dim, e.interval, e._last = "gemini-embedding-2", 768, 0.0, 0.0
+    e.client = type("C", (), {"models": FakeModels()})()
+    monkeypatch.setattr(embed.time, "sleep", lambda s: pytest.fail("must not back off on a daily quota"))
+    with pytest.raises(embed.QuotaExhausted, match="resets in 21h41m"):
+        e.embed(["text"])
+    assert FakeModels.calls == 1

@@ -204,3 +204,11 @@ Every significant choice: what was chosen, why, and what else was considered. Ne
 
 - **Chosen:** `docker-compose.yml` uses `pgvector/pgvector:pg16` and `redis:7-alpine`. The schema, seed and tests were verified against a local Postgres 16.2 + pgvector 0.6.2 started with the `pgserver` Python package, since Docker isn't installed on this machine yet.
 - **Why:** to verify the migrations and seed against a real Postgres without blocking on a Docker install.
+
+### D31. Local embedding cache, because the free tier counts every text
+
+- **Found:** the first full `embed.py` run stopped at exactly 1,000 listings with `429 RESOURCE_EXHAUSTED` (`EmbedContentRequestsPerDayPerUserPerProjectPerModel-FreeTier`, limit 1,000). The free tier counts **each text** as a request, even when 50 are sent in one call, so batching saves round-trips but not quota. 3,004 listings take three days of free quota.
+- **Chosen:** every vector is also written to `data/processed/embeddings_cache.parquet` (git-ignored, ~3.7 MB per 1,000), keyed by `embedding_hash`. `embed.py` restores cached vectors into the database before calling the API, and copies any database embeddings missing from the cache into it. A daily-quota 429 stops the run at once and reports when the quota resets; per-minute 429s still back off and retry.
+- **Why:** `make db-reset seed embed` would otherwise cost three more days of quota. With the cache, a reset restores everything in seconds and only new or edited listings use the API. The same quota will be shared by scam listings, buyer queries and nightly evals.
+- **Alternatives:** enabling billing (cheap, but the project is meant to run on the free tier); a local embedding model (no quota, but a ~1 GB dependency, slow on CPU, weaker on Roman Urdu); committing the cache to git (could be done later if a reviewer should skip embedding entirely; ~11 MB of binary for the full set).
+- **Bug fixed at the same time:** per-batch commits used `conn.transaction()`, which is only a savepoint once a transaction is open, so nothing was committed until the script exited. Batches now call `conn.commit()`; `tests/test_db.py::test_embed_commits_each_batch` guards it.

@@ -15,6 +15,13 @@ A row is skipped when its stored `embedding_hash` matches the hash of (model, di
 text), so re-runs only embed new or changed listings. Progress is committed per batch; if
 the free-tier quota runs out, re-run later to continue.
 
+Every vector is also kept in a local cache (data/processed/embeddings_cache.parquet,
+git-ignored), keyed by the same hash. After `make db-reset seed`, this script restores
+embeddings from the cache without any API calls; only listings whose text is new or changed
+go to the API. The free tier allows 1,000 embedding requests per day and counts each text
+as one request, so the cache matters. Embeddings already in the database are copied into
+the cache on every run. Pass --no-cache to bypass it.
+
 Config (environment, then .env):
     GEMINI_API_KEY       Google AI Studio key
     MANDI_EMBED_MODEL    default gemini-embedding-2
@@ -33,8 +40,10 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import math
 import os
+import re
 import sys
 import time
 from pathlib import Path
@@ -44,6 +53,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 from db import config, migrate  # noqa: E402
 
+CACHE_PATH = PROJECT_ROOT / "data" / "processed" / "embeddings_cache.parquet"
 DEFAULT_BATCH = 50
 DEFAULT_RPM = 10
 MAX_RETRIES = 5
@@ -148,6 +158,12 @@ class Embedder:
                 retryable = e.code == 429 or (e.code or 0) >= 500
                 if not retryable:
                     raise
+                if e.code == 429 and "PerDay" in str(e):
+                    # Daily quota: retrying within minutes can't help. The free tier counts
+                    # every text as one request, even inside a batch.
+                    reset = re.search(r"retry in ([0-9hms.]+?)\d*\.?\d*s", str(e))
+                    raise QuotaExhausted("daily free-tier quota used up"
+                                         + (f"; resets in {reset.group(1)}" if reset else "")) from None
                 if attempt == MAX_RETRIES - 1:
                     if e.code == 429:
                         raise QuotaExhausted(str(e)[:200]) from None
@@ -161,6 +177,68 @@ class Embedder:
         if any(len(v) != self.dim for v in vectors):
             raise RuntimeError(f"API returned a dimension other than {self.dim}")
         return [normalise(v) for v in vectors]
+
+
+# --------------------------------------------------------------------------- cache
+class EmbeddingCache:
+    """embedding_hash -> vector, stored as a parquet file. The hash already covers the
+    model, dimension and text, so a hit is always safe to reuse."""
+
+    def __init__(self, path: Path | None):
+        self.path = path
+        self.vectors: dict[str, list[float]] = {}
+        if path is not None and path.exists():
+            import pyarrow.parquet as pq
+            table = pq.read_table(path)
+            self.vectors = dict(zip(table.column("embedding_hash").to_pylist(),
+                                    table.column("vector").to_pylist()))
+
+    def __contains__(self, h: str) -> bool:
+        return h in self.vectors
+
+    def __len__(self) -> int:
+        return len(self.vectors)
+
+    def get(self, h: str) -> list[float]:
+        return self.vectors[h]
+
+    def add(self, items: dict[str, list[float]]) -> None:
+        self.vectors.update(items)
+
+    def save(self) -> None:
+        if self.path is None:
+            return
+        import pyarrow as pa
+        import pyarrow.parquet as pq
+        keys = sorted(self.vectors)
+        table = pa.table({"embedding_hash": pa.array(keys, pa.string()),
+                          "vector": pa.array([self.vectors[k] for k in keys], pa.list_(pa.float32()))})
+        tmp = self.path.with_suffix(".tmp")
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        pq.write_table(table, tmp)
+        tmp.replace(self.path)  # atomic: a crash never leaves a half-written cache
+
+
+def backfill_cache(conn, cache: EmbeddingCache) -> int:
+    """Copy embeddings that are in the database but not yet in the cache."""
+    rows = conn.execute("SELECT embedding_hash, embedding::text FROM listings "
+                        "WHERE embedding IS NOT NULL AND embedding_hash IS NOT NULL").fetchall()
+    new = {h: json.loads(v) for h, v in rows if h not in cache}
+    if new:
+        cache.add(new)
+        cache.save()
+    return len(new)
+
+
+def write_vectors(conn, rows: list[tuple[str, str, list[float]]], model: str) -> None:
+    """rows: (listing_id, embedding_hash, vector). Commits."""
+    conn.cursor().executemany(
+        "UPDATE listings SET embedding = %s::vector, embedding_model = %s, "
+        "embedding_hash = %s, embedded_at = now() WHERE id = %s",
+        [(vector_literal(v), model, h, lid) for lid, h, v in rows])
+    # Commit every batch. (conn.transaction() would only be a savepoint here,
+    # because the reads above already opened a transaction.)
+    conn.commit()
 
 
 # --------------------------------------------------------------------------- main
@@ -185,52 +263,63 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--force", action="store_true", help="re-embed listings that are up to date")
     parser.add_argument("--batch-size", type=int, help=f"texts per request (default {DEFAULT_BATCH})")
     parser.add_argument("--rpm", type=int, help=f"requests per minute (default {DEFAULT_RPM})")
+    parser.add_argument("--no-cache", action="store_true", help="don't read or write the local cache")
     args = parser.parse_args(argv)
 
     config.load_env()
     model, dim = config.embed_model(), config.embed_dim()
     batch = args.batch_size or int(os.environ.get("MANDI_EMBED_BATCH") or DEFAULT_BATCH)
     rpm = args.rpm if args.rpm is not None else int(os.environ.get("MANDI_EMBED_RPM") or DEFAULT_RPM)
+    cache = EmbeddingCache(None if args.no_cache else CACHE_PATH)
 
     with migrate.connect() as conn:
         col_dim = migrate.embedding_column_dim(conn)
         if col_dim != dim:
             raise SystemExit(f"listings.embedding is vector({col_dim}) but MANDI_EMBED_DIM={dim}; "
                              "run `make db-reset seed` to rebuild with the new size")
+        if not args.no_cache:
+            added = backfill_cache(conn, cache)
+            if added:
+                print(f"cache: saved {added:,} embeddings from the database")
         todo = pending_rows(conn, model, dim, args.force)
         total = conn.execute("SELECT count(*) FROM listings").fetchone()[0]
+        cached = [] if args.force else [t for t in todo if t[2] in cache]
+        api_todo = [t for t in todo if args.force or t[2] not in cache]
         print(f"{model} ({dim} dims): {total - len(todo):,} of {total:,} listings up to date, "
-              f"{len(todo):,} to embed")
+              f"{len(cached):,} to restore from cache, {len(api_todo):,} to embed via API")
         if args.limit is not None:
-            todo = todo[: args.limit]
+            api_todo = api_todo[: args.limit]
         if args.dry_run:
-            if todo:
-                print("\n--- sample input ---\n" + todo[0][1])
+            if api_todo:
+                print("\n--- sample input ---\n" + api_todo[0][1])
             return 0
-        if not todo:
+
+        for start in range(0, len(cached), 500):
+            write_vectors(conn, [(lid, h, cache.get(h)) for lid, _, h in cached[start:start + 500]], model)
+        if cached:
+            print(f"restored {len(cached):,} embeddings from the cache (no API calls)")
+        if not api_todo:
             return 0
 
         embedder = Embedder(model, dim, rpm)
         done = 0
         try:
-            for start in range(0, len(todo), batch):
-                chunk = todo[start:start + batch]
+            for start in range(0, len(api_todo), batch):
+                chunk = api_todo[start:start + batch]
                 vectors = embedder.embed([t for _, t, _ in chunk])
-                with conn.transaction():
-                    conn.cursor().executemany(
-                        "UPDATE listings SET embedding = %s::vector, embedding_model = %s, "
-                        "embedding_hash = %s, embedded_at = now() WHERE id = %s",
-                        [(vector_literal(v), model, h, lid) for (lid, _, h), v in zip(chunk, vectors)])
+                write_vectors(conn, [(lid, h, v) for (lid, _, h), v in zip(chunk, vectors)], model)
+                cache.add({h: v for (_, _, h), v in zip(chunk, vectors)})
+                cache.save()
                 done += len(chunk)
-                print(f"  embedded {done:,} / {len(todo):,}", flush=True)
+                print(f"  embedded {done:,} / {len(api_todo):,}", flush=True)
         except QuotaExhausted as e:
-            print(f"\nRate limit or daily quota reached after {done:,} listings ({e}). "
+            print(f"\nStopped after {done:,} listings: {e}. "
                   "Progress is saved; run the same command later to continue.", file=sys.stderr)
             return 2
         except KeyboardInterrupt:
             print(f"\nInterrupted after {done:,} listings; progress is saved.", file=sys.stderr)
             return 130
-    print(f"done: {done:,} listings embedded")
+    print(f"done: {done:,} listings embedded via API")
     return 0
 
 

@@ -78,7 +78,7 @@ Python 3.11+, LangGraph (Postgres checkpointer), MCP Python SDK, LangChain MCP a
 
 - [x] Phase 1a: data inspection, cleaning, split, synthetic descriptions, 76 tests passing
 - [ ] Phase 1b: git setup, docker compose, schema + seed, embeddings, scam listings, four MCP servers
-  - [x] git, docker compose, migrations (`db/`), seed (`data/seed.py`), embeddings (`data/embed.py`, gemini-embedding-2 @ 768), 101 tests
+  - [x] git, docker compose, migrations (`db/`), seed (`data/seed.py`), embeddings (`data/embed.py`, gemini-embedding-2 @ 768, local cache), 104 tests; 1,000 of 3,004 listings embedded (free-tier daily quota)
   - [ ] scam listings, four MCP servers
 - [ ] Phase 2: supervisor, listing agent, pricing agent
 - [ ] Phase 3: buyer agent with hybrid RAG and memory (MVP checkpoint)

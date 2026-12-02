@@ -120,3 +120,23 @@ def test_embedded_rows_are_well_formed(conn):
                        AND (embedding_model IS NULL OR embedding_hash IS NULL
                             OR abs(vector_norm(embedding) - 1) > 0.01)""")
     assert bad == 0
+
+
+def test_embed_commits_each_batch(conn):
+    """Regression: writes must be visible to other connections right away, not only when
+    the script exits (conn.transaction() inside an open transaction is just a savepoint)."""
+    sys.path.insert(0, str(ROOT / "data"))
+    import embed
+    row = conn.execute("SELECT id, embedding_hash, embedding::text, embedding_model FROM listings "
+                       "WHERE embedding IS NOT NULL LIMIT 1").fetchone()
+    if row is None:
+        pytest.skip("no embeddings yet (python data/embed.py)")
+    lid, h, vec, model = row
+    conn.commit()
+    with psycopg.connect(config.database_url()) as writer, psycopg.connect(config.database_url()) as reader:
+        writer.execute("SELECT 1")  # open a transaction first, like embed.main does
+        before = one(reader, "SELECT embedded_at FROM listings WHERE id = %s", (lid,))
+        reader.commit()
+        embed.write_vectors(writer, [(lid, h, __import__("json").loads(vec))], model)  # same vector back
+        after = one(reader, "SELECT embedded_at FROM listings WHERE id = %s", (lid,))
+        assert after > before
