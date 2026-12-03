@@ -1,37 +1,53 @@
 # Mandi AI
 
-A minimal used-car marketplace where AI agents do the operations work. Portfolio project for agentic AI roles: the marketplace is deliberately thin; the agents, MCP servers, policy gateway and evals are the real product.
+A car buying and selling copilot for Pakistan. Sellers voice-note their car's specs and get a pricing report plus a ready-to-post ad. Buyers describe what they want and get price ranges, matching listings, pros and cons, and a scam check on any ad they paste. Agents can take real actions (emailing a seller, booking a viewing), but only with the user's approval.
+
+This is a portfolio project for agentic AI roles. Mandi AI does **not** replace PakWheels or host listings. It reasons over a **PakWheels market snapshot (2025)**. The agents, MCP servers, policy gateway and evals are the real product.
 
 ## Architecture
 
-Four agents, built as LangGraph graphs under a supervisor:
+Four agents, built as LangGraph graphs under a supervisor that routes by user intent:
 
-1. **Listing agent**: turns a seller's photos + voice note (Urdu, English or mixed) into a structured `ListingDraft`. Asks follow-up questions via LangGraph interrupts when fields are missing or photos and voice note conflict. Publishing requires seller confirmation.
-2. **Pricing agent**: suggests a price range, confidence level and the 3–5 comparables used, retrieved from `market_comparables`. No ML training. Graded against `eval_holdout`.
-3. **Trust & safety agent**: flags scams (price far below comparables, suspect mileage, scam language, off-platform contact, advance payment, copied photos, bad seller history). Cites policy sections retrieved via RAG over the policy document. Can flag on its own; delisting needs human approval.
-4. **Buyer agent**: hybrid RAG search over active listings. The LLM splits the query into structured filters (price, city, transmission, year) and a semantic query; retrieval is SQL filters, then pgvector + Postgres full-text combined with reciprocal rank fusion, then reranking. Answers cite listing IDs. Long-term buyer preferences in the LangGraph store.
+1. **Listing agent (sellers):** turns a voice note (Urdu, English or mixed), plus optional photos, into structured specs and a ready-to-post ad for PakWheels or OLX. Asks follow-up questions via LangGraph interrupts when fields are missing or the photos and voice note conflict.
+2. **Pricing agent (sellers and buyers):** produces a pricing report: price range, confidence level, the 3–5 comparables used from `market_comparables`, and the reasoning (mileage, year, variant, city, registration versus the market). No ML training. Graded on `eval_holdout` against a median-price baseline.
+3. **Buyer agent:** turns needs ("family car under 35 lakh for Lahore") into price ranges per model, matching snapshot listings, and pros and cons. Uses hybrid RAG over listings: the LLM splits the request into structured filters and a semantic query; retrieval is SQL filters, then pgvector + Postgres full-text with reciprocal rank fusion, then reranking. Pros and cons come **only** from the car knowledge base (document RAG), with citations, never from model memory. Remembers user preferences in the LangGraph store.
+4. **Ad checker (trust & safety):** the user pastes any car ad's text (and optionally price and specs) and gets a scam-risk report: price versus the market, red-flag language (advance payment, off-platform contact, urgency, overseas seller), mileage plausibility, and spec contradictions. Every reason cites a section of the scam-patterns guide. Pasted ad text is untrusted input and is screened for prompt injection.
+
+Actions with real side effects, all requiring user approval:
+
+- Draft and send a message or offer to a seller (Gmail MCP server).
+- Book a viewing or car inspection (Google Calendar MCP server).
+- Low-risk writes without approval: saving preferences, saved searches and reports.
+
+In the demo, outgoing email and calendar invites go only to allowlisted test addresses.
 
 Request path:
 
 ```
-UI / API → LangGraph supervisor → agent → policy gateway → MCP server → Postgres
+UI / API → LangGraph supervisor → agent → policy gateway → MCP server → Postgres / Google APIs
 ```
 
-- **Agents never touch the database directly.** All access goes through four MCP servers we write: `listings`, `messaging`, `market`, `users`.
-- **Every tool call passes the policy gateway** (`gateway/`): per-agent tool allowlists and risk tiers (read / write / destructive) in `policies.yaml`, argument validation (no phone numbers in agent messages, rate limits), prompt-injection screening of tool outputs, an `audit_log` row for every call, and human approval (`pending_approvals` + LangGraph interrupt) for destructive actions.
+- **Agents never touch the database or external APIs directly.** All access goes through MCP servers.
+- **Our MCP servers:**
+  - `market`: `search_listings`, `get_listing`, `get_comparables`, `get_price_stats` (read-only)
+  - `knowledge`: `search_car_knowledge`, `search_scam_patterns`
+  - `users`: `get_profile`, `save_preferences`, `save_report`, `get_history`
+- **Third-party MCP servers:** Gmail and Google Calendar, to show consuming existing servers as well as building our own.
+- **Policy gateway** (`gateway/`): per-agent tool allowlists and risk tiers (read / write / external) in `policies.yaml`. External actions require human approval (`pending_approvals` + LangGraph interrupt). It also validates arguments (recipient allowlist, rate limits, no personal data leaking into messages), screens tool outputs and pasted ad text for prompt injection, and writes an `audit_log` row for every call.
 - **Evals:** each agent has a dataset and metric under `evals/`, run in GitHub Actions CI (fast subset on push, full suite nightly) and logged as LangSmith experiments.
-- **UI:** minimal Streamlit app with browse/search, listing detail, post an ad, moderator queue, and a role switcher instead of real login.
+- **UI:** minimal Streamlit app with a seller flow, a buyer chat, an ad-checker box, an approvals panel, and an audit log view.
 
 ## Repo layout
 
 ```
-agents/        LangGraph graphs, one module per agent + supervisor
-mcp_servers/   listings, messaging, market, users (official MCP Python SDK)
-gateway/       policy engine, policies.yaml, audit logging
-rag/           embeddings, hybrid search, reranker, policy knowledge base
+agents/        LangGraph graphs: supervisor, listing, pricing, buyer, ad_checker
+mcp_servers/   market, knowledge, users (official MCP Python SDK)
+gateway/       policy engine, policies.yaml, audit logging, approvals
+rag/           embeddings, hybrid search, reranker, knowledge-base ingestion
+knowledge/     car knowledge notes and the scam-patterns guide (source documents)
 api/           FastAPI app
 ui/            Streamlit app
-data/          preprocessing, description generation, seed and scam scripts
+data/          preprocessing, description generation, seed, embedding, eval-set scripts
 db/            SQL migrations
 evals/         datasets and eval runners per agent
 docs/          architecture diagram, decisions.md
@@ -40,50 +56,71 @@ tests/         pytest suite
 
 ## Data
 
-Source: PakWheels used-car dataset (61,919 raw rows; raw file in `data/raw/`, git-ignored).
+Source: PakWheels used-car dataset (61,919 raw rows; raw file in `data/raw/`, git-ignored, never committed). Prices are treated as of **2025**, the snapshot date.
 
 `data/preprocess.py` produces, in `data/processed/` (reproducible; re-running gives identical files):
 
-| File                      | Rows   | Purpose                                                                               |
-| ------------------------- | ------ | ------------------------------------------------------------------------------------- |
-| `market_data.parquet`     | 60,348 | Pricing comparables → loaded into `market_comparables`                                |
-| `active_listings.parquet` | 3,004  | Cars for sale in the demo → loaded into `listings`                                    |
-| `eval_holdout.parquet`    | 500    | Pricing agent test set. **Never load into any table.**                                |
-| `descriptions.jsonl`      | 3,004  | Synthetic seller descriptions (Gemini), committed because they are slow to regenerate |
-| `data_report.md`          |        | Every cleaning decision, drop count and distribution                                  |
+| File                      | Rows   | Purpose                                                                                        |
+| ------------------------- | ------ | ---------------------------------------------------------------------------------------------- |
+| `market_data.parquet`     | 60,348 | Pricing comparables → `market_comparables`                                                     |
+| `active_listings.parquet` | 3,004  | Snapshot listings the buyer agent searches → `listings` (read-only)                            |
+| `eval_holdout.parquet`    | 500    | Pricing agent test set. **Never load into any table.**                                         |
+| `descriptions.jsonl`      | 3,004  | Synthetic seller descriptions (Gemini), used for semantic search and as ad-checker test inputs |
+| `data_report.md`          |        | Every cleaning decision, drop count and distribution                                           |
 
 Key cleaning facts:
 
-- `city` = where the car is for sale (from the listing URL). `registered_in` = registration city/province or `unregistered`.
+- `city` = where the car was for sale (from the listing URL). `registered_in` = registration city/province or `unregistered`.
 - Electric cars: `engine_cc` is null, `battery_kwh` is set.
 - `is_price_outlier`, `is_mileage_suspect`, `dedup_group_id` are derived signals.
 - Owner names, listing URLs and PakWheels ad IDs are dropped from all outputs.
+- Embeddings: `gemini-embedding-2`, with a local cache so database resets cost no quota.
+
+Database tables (copilot scope): `users` (a few demo users), `listings`, `market_comparables`, `knowledge_chunks` (embedded knowledge base), `reports`, `audit_log`, `pending_approvals`. Marketplace-only tables (messages, seller reports, moderator data) are being removed.
 
 ## Rules
 
-- **No eval leakage.** Eval labels (`is_price_outlier`, `dedup_group_id`, scam labels, holdout rows) must never be readable by agents: not in the `listings` table and not exposed by any MCP tool. `is_mileage_suspect` is visible on listings because a real platform would see the same mileage.
-- **Privacy.** No real personal data. Users, names and phone numbers are fake.
-- **No scraped images.** Photos come only from a license-free pool in `data/photos/` with `attributions.csv`. Each photo is assigned to exactly one legitimate listing.
-- **Scam listings** are inserted as normal listings with nothing that reveals them; labels live only in `evals/datasets/`.
-- **Destructive actions** (delist, suspend, bulk message) always go through the gateway's human-approval path, never directly.
+- **Snapshot honesty.** Listings are a 2025 snapshot, not live ads. Say so in the UI and README. Never link to or scrape live PakWheels pages.
+- **Synthetic descriptions** are never shown to users as real PakWheels ad text. Show attributes, or label descriptions as generated.
+- **Grounded claims.** Pros, cons and scam reasons must cite the knowledge base. If the knowledge base has nothing, the agent says so.
+- **No eval leakage.** Eval labels (`is_price_outlier`, `dedup_group_id`, scam labels, holdout rows) must never be readable by agents: not in agent-visible tables and not exposed by any MCP tool. `is_mileage_suspect` may be visible, because anyone could see the same mileage.
+- **Privacy.** No real personal data. Demo users and contact details are fake; outgoing actions go only to allowlisted test addresses.
+- **No scraped content.** The knowledge base is written by us or taken from license-friendly sources (e.g. Wikipedia, CC BY-SA, with attribution recorded). No PakWheels reviews or forum text. Test photos come only from a license-free pool with `attributions.csv`.
+- **External actions** (email, calendar) always go through the gateway's approval path, never directly.
 - **Reproducibility.** Scripts use fixed random seeds, are idempotent, and support `--limit` for quick runs.
 - **Decision log.** Record every significant choice in `docs/decisions.md`: what was chosen, why, and the alternatives considered.
 - **Secrets** live in `.env` (git-ignored). Never print or commit keys.
 
+## Evals
+
+| Agent      | Dataset                                                                       | Metrics                                                                                                |
+| ---------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Pricing    | 500 holdout cars + a harder slice (rare models, imported, old cars)           | Mean absolute error, % of real prices inside the predicted range, improvement over the median baseline |
+| Listing    | Voice-note transcripts and ~30 labeled photos with known specs                | Field-level accuracy                                                                                   |
+| Buyer      | ~40 requests with expected listings and expected knowledge citations          | Recall@5, groundedness (LLM-as-judge), citation correctness                                            |
+| Ad checker | Scam ads, clean ads and hard negatives (cheap-but-legit, urgent-but-legit)    | Precision, recall, correct pattern cited                                                               |
+| Gateway    | Prompt-injection attempts, disallowed tool calls, unapproved external actions | Block rate, approval enforced                                                                          |
+
 ## Stack
 
-Python 3.11+, LangGraph (Postgres checkpointer), MCP Python SDK, LangChain MCP adapters, FastAPI, Postgres 16 + pgvector, Redis, LangSmith, Gemini (generation and embeddings, free tier; models configurable via env vars), Streamlit, Docker Compose, GitHub Actions, pytest.
+Python 3.11+, LangGraph (Postgres checkpointer), MCP Python SDK, LangChain MCP adapters, FastAPI, Postgres 16 + pgvector, Redis, LangSmith, Gemini (generation and embeddings; models configurable via env vars), Gmail and Google Calendar MCP servers, Streamlit, Docker Compose, GitHub Actions, pytest.
 
 ## Status
 
-- [x] Phase 1a: data inspection, cleaning, split, synthetic descriptions, 76 tests passing
-- [ ] Phase 1b: git setup, docker compose, schema + seed, embeddings, scam listings, four MCP servers
-  - [x] git, docker compose, migrations (`db/`), seed (`data/seed.py`), embeddings (`data/embed.py`, gemini-embedding-2 @ 768, local cache), 104 tests; 1,000 of 3,004 listings embedded (free-tier daily quota)
-  - [ ] scam listings, four MCP servers
-- [ ] Phase 2: supervisor, listing agent, pricing agent
-- [ ] Phase 3: buyer agent with hybrid RAG and memory (MVP checkpoint)
-- [ ] Phase 4: trust & safety agent, policy RAG, gateway, human-in-the-loop
-- [ ] Phase 5: evals, CI, observability
+- [x] Phase 1a: data inspection, cleaning, split, 3,004 synthetic descriptions
+- [ ] Phase 1b: foundation
+  - [x] Git, Docker Compose (Postgres + pgvector, Redis), migrations, seed, 104 tests passing
+  - [ ] Embeddings (1,000 / 3,004)
+  - [x] Clean git history (raw CSV, parquet and .pyc removed from all commits; see D32)
+  - [ ] Rescope schema and seed to the copilot (drop marketplace-only tables and data)
+  - [ ] Data audit fixes 3, 4, 5, 7 (approved); fix 1 dropped (no longer needed)
+  - [ ] Ad-checker eval set: scam ads, clean ads, hard negatives, injection cases (fix 2: scam ads must not differ from real ads in writing style)
+  - [ ] Knowledge base: car notes for the top ~25 models + scam-patterns guide, chunked and embedded
+  - [ ] MCP servers: market, knowledge, users
+- [ ] Phase 2: supervisor, listing agent, pricing agent (+ quick holdout check against the baseline)
+- [ ] Phase 3: buyer agent with hybrid RAG, knowledge citations and memory (MVP checkpoint)
+- [ ] Phase 4: ad checker, policy gateway, approved actions via Gmail and Calendar MCP
+- [ ] Phase 5: full evals, CI, observability
 - [ ] Phase 6: UI, deployment, README, demo video
 
-Update this section as phases complete.
+Update this section as work completes.

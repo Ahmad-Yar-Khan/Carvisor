@@ -129,7 +129,7 @@ Every significant choice: what was chosen, why, and what else was considered. Ne
 - **Chosen:** git-ignore `.env`, `data/raw/`, `data/processed/*.parquet`, `__pycache__`, `.venv`. Commit `descriptions.jsonl`, `data_report.md` and `parse_issues.csv`.
 - **Why:** parquet files are reproducible from the script; descriptions are slow to regenerate; the report documents every cleaning step.
 - **Alternatives:** Git LFS for data (extra setup for little gain at this size).
-- **Note:** the two commits made before this decision still contain the raw CSV and parquet files in history. They are only untracked from the third commit on.
+- **Note:** the two commits made before this decision originally contained the raw CSV and parquet files. They were removed from all of history in D32.
 
 ---
 
@@ -212,3 +212,15 @@ Every significant choice: what was chosen, why, and what else was considered. Ne
 - **Why:** `make db-reset seed embed` would otherwise cost three more days of quota. With the cache, a reset restores everything in seconds and only new or edited listings use the API. The same quota will be shared by scam listings, buyer queries and nightly evals.
 - **Alternatives:** enabling billing (cheap, but the project is meant to run on the free tier); a local embedding model (no quota, but a ~1 GB dependency, slow on CPU, weaker on Roman Urdu); committing the cache to git (could be done later if a reviewer should skip embedding entirely; ~11 MB of binary for the full set).
 - **Bug fixed at the same time:** per-batch commits used `conn.transaction()`, which is only a savepoint once a transaction is open, so nothing was committed until the script exited. Batches now call `conn.commit()`; `tests/test_db.py::test_embed_commits_each_batch` guards it.
+
+---
+
+## Repository: history rewrite
+
+### D32. Raw data removed from all of git history (all commit hashes changed)
+
+- **Chosen:** before the first push, `git filter-repo --invert-paths` removed `data/raw/`, `data/PakWheels Dataset.csv`, `data/processed/*.parquet` and every `__pycache__/` / `*.pyc` from all 6 commits. The commit count and messages are unchanged, and the current tree is identical, but **every commit hash changed** (e.g. HEAD `3b6e67b` → `bee5ce1`). The repository went from 8.3 MB to 416 KB (`.git`).
+- **Why:** the first two commits held the raw PakWheels CSV (two identical copies, 23 MB each), `market_data.parquet` (60k cleaned PakWheels rows) and `eval_holdout.parquet`. Untracking them in a later commit (D19) left them readable in history. Publishing that would redistribute the raw scrape (D1) and expose the pricing holdout, breaking the no-eval-leakage rule. With no remote yet, rewriting cost nothing beyond the hash change.
+- **Audit before the rewrite:** `.env` was never committed, and no history revision contains `AIza` (the Gemini key prefix). The only key-like line is the placeholder in `.env.example`. `parse_issues.csv` (31 rows of model names, no raw data) and the synthetic `descriptions.jsonl` were kept.
+- **Safety:** a full `git bundle` of the old history and copies of the raw CSVs and parquet files were stored outside the repository before rewriting. Gotcha: `filter-repo` ends with `git reset --hard`, which discarded an uncommitted edit; it was restored from the backup copy.
+- **Alternatives:** leaving history as is (the raw data stays public forever once pushed); BFG Repo-Cleaner (needs Java, and filter-repo is the tool the git project recommends); squashing everything into one fresh commit (loses the project's history).
