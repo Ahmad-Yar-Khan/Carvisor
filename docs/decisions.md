@@ -324,3 +324,13 @@ Every significant choice: what was chosen, why, and what else was considered. Ne
   - Two more groups of news pieces are excluded: those written by PakWheels staff (e.g. Dawn 1343601 and 1299599, by a PakWheels writer; 1299599 was also sponsored), and sponsored posts (e.g. a sponsored ProPakistani Hilux page).
 - **Open point:** the only non-PakWheels source found for the October 2026 Corolla facelift is a Daily Pakistan report (6 October 2026). It says Indus Motor had not yet announced the refresh, so the facelift is only reported, not officially confirmed.
 - **Alternatives:** trust Wikipedia as a whole (simpler, but breaks the no-PakWheels rule in substance); drop Wikipedia for Pakistan-specific facts entirely (loses many well-sourced facts that cite manufacturer pages or newspapers).
+
+### D42. Scam-patterns guide: sourcing and unsourced guidance
+
+- **Chosen:**
+  - Each SP section follows a fixed template: Description, Red-flag signals, Example ad phrases (English and Roman Urdu), Legitimate look-alikes, How a buyer can verify, Severity. A test checks the order, the fields and the citations.
+  - **Sources:** Pakistani official guidance where it could be read, mostly through news coverage of it: the NCCIA online-shopping advisory, FIA and State Bank warnings, CPLC, and the Punjab Excise department. FIA car-fraud cases reported by Pakistani newspapers. FBI IC3 and US FTC guidance, which are US government works, for patterns with no Pakistani source.
+  - **Not sourced:** example phrases (our own writing), look-alikes and severity levels (Mandi AI's guidance for weighing signals). The guide states this at the top. Any other uncited check or signal is marked *(our guidance)* instead of being passed off as sourced.
+  - **Excluded:** a Tribune story on an FIA bank-fraud network (not about cars), and the NTISB advisory PDF (could not be read as text, and it links to a suspicious third-party domain).
+- **Pages that could not be read:** the NCCIA advisories page, the SBP warnings index, Sindh and Islamabad Excise sites, Scamwatch, NHTSA's odometer page, gov.uk and the FTC private-seller page. Facts from them are not cited. The NCCIA helpline 1799 rests on one news report and is marked "(single source)".
+- **Alternatives:** citing only Pakistani sources (would leave copied photos and payment methods unsourced); writing practical checks without marking them (simpler, but breaks the "every claim has a source" rule).

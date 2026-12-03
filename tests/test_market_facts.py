@@ -131,3 +131,25 @@ def test_note_template():
         cited = set(re.findall(r"\[(S\d+)\]", text.split("## Sources")[0]))
         assert cited <= ids, (path.name, cited - ids)
         assert ids <= cited, (path.name, "sources never cited", ids - cited)
+
+
+def test_scam_guide_template():
+    """The scam guide has SP-1..SP-12 in order, each with every template field, and clean citations."""
+    text = (ROOT / "knowledge" / "scam_patterns.md").read_text(encoding="utf-8")
+    fm = yaml.safe_load(text.split("---")[1])
+    assert fm["review_status"] in {"draft", "reviewed"}
+    headings = re.findall(r"^## (.+)$", text, flags=re.M)
+    assert headings[-1] == "Sources"
+    ids = [re.match(r"SP-(\d+)\. ", h).group(1) for h in headings[:-1]]
+    assert ids == [str(i) for i in range(1, len(ids) + 1)] and len(ids) >= 12
+    fields = ["**Description.**", "**Red-flag signals.**", "**Example ad phrases.**",
+              "**Legitimate look-alikes.**", "**How a buyer can verify.**", "**Severity:**"]
+    for section in re.split(r"^## SP-", text.split("## Sources")[0], flags=re.M)[1:]:
+        positions = [section.find(f) for f in fields]
+        assert -1 not in positions and positions == sorted(positions), section[:30]
+        assert re.search(r"\*\*Severity:\*\* (low|medium|high)", section), section[:30]
+        assert "English:" in section and "Roman Urdu:" in section, section[:30]
+    src_ids = {s["id"] for s in fm["sources"]}
+    cited = set(re.findall(r"\[(S\d+)\]", text.split("## Sources")[0]))
+    assert cited == src_ids, (cited ^ src_ids)
+    assert all("pakwheels" not in s["url"].lower() for s in fm["sources"])

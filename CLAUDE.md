@@ -122,7 +122,7 @@ Python 3.11+, LangGraph (Postgres checkpointer), MCP Python SDK, LangChain MCP a
   - [ ] Knowledge base: car notes for 26 models (knowledge/models.yaml, D37) + scam-patterns guide, chunked and embedded
     - [x] Model list; market facts script (data/build_market_facts.py, D38)
     - [ ] Car notes: 26 / 26 drafted (Corolla approved as template; batches 1-5 awaiting review)
-    - [ ] Scam-patterns guide: outline (SP-1 to SP-12), sections not yet written
+    - [ ] Scam-patterns guide: SP-1 to SP-12 written with 25 cited sources (draft, awaiting review; D42)
     - [ ] Ingestion (rag/ingest_knowledge.py)
   - [ ] MCP servers: market, knowledge, users
 - [ ] Phase 2: supervisor, listing agent, pricing agent (+ quick holdout check against the baseline)
