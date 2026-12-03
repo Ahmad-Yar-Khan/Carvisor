@@ -16,6 +16,7 @@ DEFAULT_DATABASE_URL = "postgresql://mandi:mandi@localhost:5432/mandi"
 DEFAULT_EMBED_MODEL = "gemini-embedding-2"
 DEFAULT_EMBED_DIM = 768
 MAX_HNSW_DIM = 2000  # pgvector's HNSW limit for the `vector` type
+DEFAULT_DEMO_EMAILS = "demo.ali@example.com,demo.sana@example.com,demo.bilal@example.com"
 
 
 def load_env(path: Path = ENV_PATH) -> None:
@@ -40,6 +41,19 @@ def database_url() -> str:
 def embed_model() -> str:
     load_env()
     return os.environ.get("MANDI_EMBED_MODEL") or DEFAULT_EMBED_MODEL
+
+
+def demo_emails() -> list[str]:
+    """DEMO_EMAIL_ALLOWLIST: comma-separated test addresses. Demo users get these emails, and
+    the gateway only lets outgoing email and calendar invites go to them. The default uses
+    example.com, which is reserved (RFC 2606) and can never reach a real inbox."""
+    load_env()
+    raw = os.environ.get("DEMO_EMAIL_ALLOWLIST") or DEFAULT_DEMO_EMAILS
+    emails = [e.strip().lower() for e in raw.split(",") if e.strip()]
+    bad = [e for e in emails if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", e)]
+    if bad:
+        raise SystemExit(f"DEMO_EMAIL_ALLOWLIST has invalid addresses: {', '.join(bad)}")
+    return list(dict.fromkeys(emails))  # unique, order kept
 
 
 def embed_dim() -> int:

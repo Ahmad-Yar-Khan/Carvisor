@@ -166,7 +166,7 @@ Every significant choice: what was chosen, why, and what else was considered. Ne
 - **Why:** project rule: eval labels must never be readable by agents.
 - **Planned:** enforce this in the database too, by giving the `market` MCP server a Postgres role without SELECT on that column (Phase 1b, MCP servers).
 
-### D25. Fake users: 501 sellers (138 dealers), 200 buyers, 3 moderators
+### D25. Fake users: 501 sellers (138 dealers), 200 buyers, 3 moderators (superseded by D33)
 
 - **Chosen:**
   - Each listing goes to a seller in its own city.
@@ -176,19 +176,19 @@ Every significant choice: what was chosen, why, and what else was considered. Ne
 - **Why:** dealer-style text under a private account would be an accidental scam signal. With 3,004 listings and ~500 sellers, private sellers hold several cars each; that is a limit of the requested size, not a design goal.
 - **Alternatives:** random assignment within the city (breaks the dealer/private match); more sellers (the plan asked for ~500).
 
-### D26. Fake phone numbers in the 039x range
+### D26. Fake phone numbers in the 039x range (superseded by D33)
 
 - **Chosen:** `039X-XXXXXXX`, unique, seeded.
 - **Why:** it looks like a Pakistani mobile number (so phone-number detection in the gateway can be tested realistically), but no Pakistani operator uses the 039x prefixes, so a seeded number can't belong to a real person.
 - **Alternatives:** random 03xx numbers (could hit real people); obviously fake numbers like 0000-0000000 (unrealistic for detection tests).
 
-### D27. Bad-history sellers: 5%, via new accounts and prior reports
+### D27. Bad-history sellers: 5%, via new accounts and prior reports (superseded by D33)
 
 - **Chosen:** 25 private sellers. About half have accounts 0-6 days old, with their listings created after sign-up. About half (plus some of the new ones) have 1-2 prior reports from buyers (advance payment, off-platform contact, suspected scam, wrong details), open or reviewed by a moderator. Three dismissed reports on normal sellers' listings are added so that a report alone doesn't prove anything.
 - **Why:** gives the trust & safety agent realistic seller-history signals without a label column. Scam listings (Phase 1b, next step) can then be attached to these accounts or to clean ones, so that history is a useful signal but not a give-away.
 - **Alternatives:** a `bad_history` boolean on users (a label leak).
 
-### D28. Timestamps relative to a reference date
+### D28. Timestamps relative to a reference date (superseded by D33)
 
 - **Chosen:** `seed.py --as-of YYYY-MM-DD` (default: today). Listings are spread over the 60 days before it, and accounts and messages are placed relative to it. All offsets come from fixed seeds.
 - **Why:** the demo should look current ("listed 3 days ago"), and the same `--as-of` reproduces identical rows. `account_age_days` is as of the seed date.
@@ -200,7 +200,7 @@ Every significant choice: what was chosen, why, and what else was considered. Ne
 - **Why:** re-running a script must not duplicate data or wipe moderation state; the full seed takes ~25 s.
 - **Alternatives:** truncate and reload every time (destroys app-created rows and embeddings).
 
-### D30. No Docker on the development machine yet
+### D30. No Docker on the development machine yet (since resolved: Docker Desktop is installed)
 
 - **Chosen:** `docker-compose.yml` uses `pgvector/pgvector:pg16` and `redis:7-alpine`. The schema, seed and tests were verified against a local Postgres 16.2 + pgvector 0.6.2 started with the `pgserver` Python package, since Docker isn't installed on this machine yet.
 - **Why:** to verify the migrations and seed against a real Postgres without blocking on a Docker install.
@@ -224,3 +224,21 @@ Every significant choice: what was chosen, why, and what else was considered. Ne
 - **Audit before the rewrite:** `.env` was never committed, and no history revision contains `AIza` (the Gemini key prefix). The only key-like line is the placeholder in `.env.example`. `parse_issues.csv` (31 rows of model names, no raw data) and the synthetic `descriptions.jsonl` were kept.
 - **Safety:** a full `git bundle` of the old history and copies of the raw CSVs and parquet files were stored outside the repository before rewriting. Gotcha: `filter-repo` ends with `git reset --hard`, which discarded an uncommitted edit; it was restored from the backup copy.
 - **Alternatives:** leaving history as is (the raw data stays public forever once pushed); BFG Repo-Cleaner (needs Java, and filter-repo is the tool the git project recommends); squashing everything into one fresh commit (loses the project's history).
+
+---
+
+## Copilot pivot
+
+### D33. Database rescoped to the copilot (migrations 004 and 005)
+
+- **Chosen:** two new migrations; 001-003 are unchanged, so an existing database upgrades in place and a fresh one runs all five.
+  - **Dropped:** `messages`, the seller `reports` table and `listing_photos`. `users` loses `phone`, `role`, `seller_type` and `account_age_days`, and all 704 seeded sellers, buyers and moderators are deleted.
+  - **`listings`** becomes a read-only snapshot: `seller_id`, `status` and `updated_at` are dropped, `created_at` is renamed to `listed_at`, and the "drafts may be incomplete" check is replaced by a plain core-facts check. The migration only ALTERs `listings`, so the table, its embedding columns, the HNSW and GIN indexes and the 1,000 existing embeddings survive (checked by an md5 over every `id || embedding` before and after: identical).
+  - **`users`** is demo users only: `id, name, email, city, created_at`. `data/seed.py` inserts 3 of them with the first three addresses on `DEMO_EMAIL_ALLOWLIST`. The email unique constraint is deferred, so reordering the allowlist and re-seeding doesn't trip it mid-update. Without the variable, the seed uses `@example.com` addresses, a domain reserved by RFC 2606 that can't reach a real inbox.
+  - **New `saved_reports`** (`kind` in pricing / buyer / ad_check, `input` and `output` as jsonb) replaces the old `reports` name, which meant buyer complaints against sellers.
+  - **New `knowledge_chunks`**, empty for now, with HNSW and GIN indexes. Ids are stable text keys (e.g. `car/toyota-corolla#reliability-1`), not a sequence, because agents cite chunk ids and the buyer eval stores expected citations; re-ingesting must not renumber them. It also has `embedding_model`, `embedding_hash` and `embedded_at`, beyond the requested columns, so the knowledge base can reuse the hash-based re-embedding and local cache of D22/D31. `search_tsv` uses the `simple` configuration like listings (D23), so one tsquery works on both tables.
+  - **`pending_approvals`** gains `action_type` (send_email | create_event), `target` and `payload`. `audit_log` is unchanged.
+- **Listing dates:** the seed now owns every listing column, and `listed_at` is a fixed per-listing date in the 60 days before 2025-12-31 (`--as-of` changes the window). Before, dates were relative to the day of seeding (D28), so a 2025 snapshot showed "listed 3 days ago" in December 2026, which contradicts the snapshot-honesty rule. Dates no longer depend on a seller's sign-up or on `--limit`. `listed_at` is not part of the embedding text, so the change didn't invalidate any embedding.
+- **Why:** Mandi AI no longer hosts listings (see CLAUDE.md). Sellers, messages, moderators and reports against sellers only made sense for a marketplace, and keeping them would leave dead tables and fake personal data the copilot never uses.
+- **Alternatives:** editing 002/003 and resetting (simpler SQL, but it would throw away the embeddings already paid for, and break the "migrations are append-only" contract of D20); keeping `status` with a single 'snapshot' value (a column that can never change says nothing).
+- **Supersedes:** D25-D28 (sellers, phone numbers, bad-history sellers, timestamps relative to the seeding date). With no seller accounts there is no seller history; the ad checker works from the pasted ad text alone.

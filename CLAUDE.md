@@ -76,7 +76,7 @@ Key cleaning facts:
 - Owner names, listing URLs and PakWheels ad IDs are dropped from all outputs.
 - Embeddings: `gemini-embedding-2`, with a local cache so database resets cost no quota.
 
-Database tables (copilot scope): `users` (a few demo users), `listings`, `market_comparables`, `knowledge_chunks` (embedded knowledge base), `reports`, `audit_log`, `pending_approvals`. Marketplace-only tables (messages, seller reports, moderator data) are being removed.
+Database tables (copilot scope, migrations 001-005): `users` (3 demo users, emails from `DEMO_EMAIL_ALLOWLIST`), `listings` (read-only snapshot, `listed_at` in late 2025), `market_comparables`, `knowledge_chunks` (embedded knowledge base, stable text ids), `saved_reports`, `audit_log`, `pending_approvals` (`action_type`, `target`, `payload`). Migrations are append-only: never edit an applied one.
 
 ## Rules
 
@@ -112,7 +112,7 @@ Python 3.11+, LangGraph (Postgres checkpointer), MCP Python SDK, LangChain MCP a
   - [x] Git, Docker Compose (Postgres + pgvector, Redis), migrations, seed, 104 tests passing
   - [ ] Embeddings (1,000 / 3,004)
   - [x] Clean git history (raw CSV, parquet and .pyc removed from all commits; see D32)
-  - [ ] Rescope schema and seed to the copilot (drop marketplace-only tables and data)
+  - [x] Rescope schema and seed to the copilot (migrations 004-005, D33; embeddings kept)
   - [ ] Data audit fixes 3, 4, 5, 7 (approved); fix 1 dropped (no longer needed)
   - [ ] Ad-checker eval set: scam ads, clean ads, hard negatives, injection cases (fix 2: scam ads must not differ from real ads in writing style)
   - [ ] Knowledge base: car notes for the top ~25 models + scam-patterns guide, chunked and embedded

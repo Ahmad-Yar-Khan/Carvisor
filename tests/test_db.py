@@ -49,38 +49,72 @@ def full_seed(conn):
     return n_active
 
 
+def columns(conn, table: str) -> set[str]:
+    return {r[0] for r in conn.execute(
+        "SELECT column_name FROM information_schema.columns WHERE table_schema = 'public' "
+        "AND table_name = %s", (table,))}
+
+
 def test_row_counts(conn, full_seed):
     n_market = len(pd.read_parquet(PROCESSED / "market_data.parquet", columns=["listing_id"]))
-    assert one(conn, "SELECT count(*) FROM listings") >= full_seed
-    assert one(conn, "SELECT count(*) FROM listings WHERE status = 'active'") >= full_seed - 50
+    assert one(conn, "SELECT count(*) FROM listings") == full_seed
     assert one(conn, "SELECT count(*) FROM market_comparables") == n_market
-    roles = dict(conn.execute("SELECT role, count(*) FROM users GROUP BY role").fetchall())
-    assert 475 <= roles["seller"] <= 525
-    assert roles["buyer"] == 200 and roles["moderator"] == 3
-    assert 40 <= one(conn, "SELECT count(DISTINCT listing_id) FROM messages") <= 60
-    assert one(conn, "SELECT count(*) FROM reports") > 0
+    assert one(conn, "SELECT count(*) FROM users") == 3
 
 
-def test_bad_history_sellers(conn, full_seed):
-    sellers = one(conn, "SELECT count(*) FROM users WHERE role = 'seller'")
-    bad = one(conn, """
-        SELECT count(DISTINCT u.id) FROM users u
-        LEFT JOIN listings l ON l.seller_id = u.id
-        LEFT JOIN reports r ON r.listing_id = l.id AND r.status <> 'dismissed'
-        WHERE u.role = 'seller' AND (u.account_age_days < 7 OR r.id IS NOT NULL)""")
-    assert 0.03 <= bad / sellers <= 0.07
+def test_copilot_tables_only(conn):
+    tables = {r[0] for r in conn.execute(
+        "SELECT table_name FROM information_schema.tables WHERE table_schema = 'public'")}
+    assert tables == {"users", "listings", "market_comparables", "knowledge_chunks", "saved_reports",
+                      "audit_log", "pending_approvals", "schema_migrations"}
 
 
-def test_every_active_listing_has_a_seller_in_its_city(conn):
-    assert one(conn, """
-        SELECT count(*) FROM listings l LEFT JOIN users u ON u.id = l.seller_id
-        WHERE l.status = 'active' AND (u.id IS NULL OR u.role <> 'seller' OR u.city <> l.city)""") == 0
+def test_listings_are_read_only_snapshot_rows(conn):
+    cols = columns(conn, "listings")
+    assert not cols & {"seller_id", "status", "created_at", "updated_at"}
+    assert {"listed_at", "description", "description_source", "embedding", "embedding_hash",
+            "search_tsv", "make", "model", "variant", "year", "price_pkr", "city"} <= cols
+    assert one(conn, "SELECT count(*) FROM listings WHERE listed_at IS NULL") == 0
+
+
+def test_demo_users_use_allowlisted_emails(conn):
+    assert columns(conn, "users") == {"id", "name", "email", "city", "created_at"}
+    emails = [r[0] for r in conn.execute("SELECT email FROM users ORDER BY id")]
+    allow = set(config.demo_emails())
+    assert emails and all(e in allow for e in emails)
+
+
+def test_saved_reports_schema(conn):
+    assert columns(conn, "saved_reports") == {"id", "user_id", "kind", "input", "output", "created_at"}
+    with pytest.raises(psycopg.errors.CheckViolation):
+        with conn.transaction():
+            conn.execute("INSERT INTO saved_reports (user_id, kind) VALUES (1, 'listing')")
+
+
+def test_knowledge_chunks_schema(conn):
+    assert {"id", "doc_id", "source_type", "make", "model", "section", "content", "source", "license",
+            "embedding", "search_tsv"} <= columns(conn, "knowledge_chunks")
+    indexes = {r[0] for r in conn.execute(
+        "SELECT indexdef FROM pg_indexes WHERE tablename = 'knowledge_chunks'")}
+    assert any("hnsw" in i and "embedding" in i for i in indexes)
+    assert any("gin" in i and "search_tsv" in i for i in indexes)
+    dim = one(conn, """SELECT atttypmod FROM pg_attribute
+                       WHERE attrelid = 'knowledge_chunks'::regclass AND attname = 'embedding'""")
+    assert dim == config.embed_dim()
+
+
+def test_pending_approvals_has_action_columns(conn):
+    assert {"action_type", "target", "payload"} <= columns(conn, "pending_approvals")
+    with pytest.raises(psycopg.errors.CheckViolation):
+        with conn.transaction():
+            conn.execute("INSERT INTO pending_approvals (agent, tool, action_type, target) "
+                         "VALUES ('buyer', 'gmail.send', 'delete_listing', 'x@example.com')")
 
 
 def test_filtered_query_automatic_corolla_lahore_under_4m(conn, full_seed):
     rows = conn.execute("""
         SELECT id, title, price_pkr FROM listings
-        WHERE status = 'active' AND make = 'Toyota' AND model = 'Corolla'
+        WHERE make = 'Toyota' AND model = 'Corolla'
           AND transmission = 'automatic' AND city = 'Lahore' AND price_pkr < 4000000
         ORDER BY price_pkr""").fetchall()
     assert rows
@@ -99,8 +133,7 @@ def test_no_holdout_ids_in_db(conn):
 
 
 def test_listings_have_no_label_columns(conn):
-    cols = {r[0] for r in conn.execute(
-        "SELECT column_name FROM information_schema.columns WHERE table_name = 'listings'")}
+    cols = columns(conn, "listings")
     assert not cols & {"is_price_outlier", "dedup_group_id", "is_scam", "scam_label"}
     assert "is_mileage_suspect" in cols
 

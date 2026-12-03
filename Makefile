@@ -21,7 +21,7 @@ migrate:       ## apply pending SQL migrations
 db-reset:      ## drop every table and re-run all migrations
 	$(PYTHON) db/migrate.py --reset
 
-seed:          ## load users, listings, comparables, messages, reports (no embeddings)
+seed:          ## load demo users, snapshot listings and market comparables (no embeddings)
 	$(PYTHON) data/seed.py --skip-embeddings $(LIMIT_FLAG)
 
 embed:         ## embed new or changed listings with Gemini

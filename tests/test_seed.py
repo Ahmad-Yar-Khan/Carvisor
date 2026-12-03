@@ -5,9 +5,7 @@ Run: python -m pytest tests/test_seed.py
 
 from __future__ import annotations
 
-import re
 import sys
-from collections import Counter
 from pathlib import Path
 
 import pandas as pd
@@ -21,7 +19,8 @@ for p in (ROOT, ROOT / "data"):
 seed = pytest.importorskip("seed", reason="data/seed.py needs psycopg (pip install -r requirements.txt)")
 import embed  # noqa: E402
 
-AS_OF = seed.parse_as_of("2026-12-01")
+AS_OF = seed.parse_as_of(None)
+EMAILS = ["a@example.com", "b@example.com", "c@example.com"]
 
 
 @pytest.fixture(scope="module")
@@ -32,71 +31,54 @@ def frames():
 
 
 @pytest.fixture(scope="module")
-def built(frames):
+def listings(frames):
     active, _ = frames
-    styles = seed.load_seller_styles()
-    users, assignment = seed.build_users(active, styles, AS_OF)
-    listings = seed.listing_rows(active, users, assignment, AS_OF)
-    return active, users, assignment, listings
+    return seed.listing_rows(active, AS_OF)
 
 
-def test_user_counts(built):
-    _, users, _, _ = built
-    roles = Counter(u.role for u in users)
-    assert abs(roles["seller"] - seed.TARGET_SELLERS) <= 25
-    assert roles["buyer"] == seed.N_BUYERS and roles["moderator"] == 3
-    bad = sum(u.bad_history for u in users)
-    assert abs(bad / roles["seller"] - seed.BAD_HISTORY_SHARE) < 0.01
-    assert [u.id for u in users] == list(range(1, len(users) + 1))
+def test_default_as_of_is_snapshot_end():
+    assert AS_OF.date() == seed.SNAPSHOT_END and AS_OF.year == 2025
 
 
-def test_every_listing_has_a_seller_in_its_city(built):
-    active, users, assignment, listings = built
-    by_id = {u.id: u for u in users}
-    assert set(assignment) == set(active["listing_id"])
-    for row in listings:
-        seller = by_id[row["seller_id"]]
-        assert seller.role == "seller" and seller.city == row["city"]
-        assert row["created_at"] >= seller.created_at
-        assert AS_OF - pd.Timedelta(days=seed.LISTING_WINDOW_DAYS) <= row["created_at"] <= AS_OF
-    assert all(u.listings for u in users if u.role == "seller"), "every seller has a listing"
+def test_demo_users_get_allowlisted_emails():
+    users = seed.demo_users(EMAILS + ["d@example.com"], AS_OF)
+    assert [u["id"] for u in users] == [1, 2, 3]
+    assert [u["email"] for u in users] == EMAILS
+    assert all(set(u) == set(seed.USER_COLS) for u in users)
+    with pytest.raises(SystemExit, match="at least 3"):
+        seed.demo_users(EMAILS[:2], AS_OF)
 
 
-def test_dealer_style_listings_go_to_dealers(built):
-    _, users, _, listings = built
-    styles = seed.load_seller_styles()
-    by_id = {u.id: u for u in users}
-    for row in listings:
-        assert by_id[row["seller_id"]].seller_type == styles.get(row["id"], "private")
+def test_demo_email_allowlist_parsing(monkeypatch):
+    from db import config
+    monkeypatch.setattr(config, "load_env", lambda *a, **k: None)
+    monkeypatch.setenv("DEMO_EMAIL_ALLOWLIST", " A@Example.com, b@example.com,,a@example.com ")
+    assert config.demo_emails() == ["a@example.com", "b@example.com"]
+    monkeypatch.setenv("DEMO_EMAIL_ALLOWLIST", "a@example.com,not-an-email")
+    with pytest.raises(SystemExit, match="not-an-email"):
+        config.demo_emails()
+    monkeypatch.delenv("DEMO_EMAIL_ALLOWLIST")
+    defaults = config.demo_emails()
+    assert len(defaults) >= 3 and all(e.endswith("@example.com") for e in defaults)
 
 
-def test_new_bad_history_accounts_list_after_signup(built):
-    _, users, _, listings = built
-    new = {u.id: u for u in users if u.bad_history and u.account_age_days < 7}
-    assert new
-    for row in listings:
-        if row["seller_id"] in new:
-            assert row["created_at"] >= new[row["seller_id"]].created_at
+def test_listing_rows_are_snapshot_rows(frames, listings):
+    active, _ = frames
+    assert [r["id"] for r in listings] == sorted(active["listing_id"])
+    assert all(set(r) == set(seed.LISTING_COLS) for r in listings)
+    assert not {"seller_id", "status", "created_at", "updated_at"} & set(seed.LISTING_COLS)
+    window = pd.Timedelta(days=seed.LISTING_WINDOW_DAYS)
+    assert all(AS_OF - window <= r["listed_at"] < AS_OF for r in listings)
 
 
-def test_phones_are_fake_and_unique(built):
-    _, users, _, _ = built
-    phones = [u.phone for u in users]
-    assert len(set(phones)) == len(phones)
-    assert all(re.fullmatch(r"039\d-\d{7}", p) for p in phones)
+def test_listing_dates_are_deterministic_and_independent_of_limit(frames, listings):
+    active, _ = frames
+    assert seed.listing_rows(active, AS_OF) == listings
+    assert seed.listing_rows(active.head(20), AS_OF) == listings[:20]
 
 
-def test_seeding_is_deterministic(frames, built):
-    active, users, assignment, listings = built
-    users2, assignment2 = seed.build_users(active, seed.load_seller_styles(), AS_OF)
-    assert assignment2 == assignment
-    assert [(u.name, u.phone, u.city, u.created_at) for u in users2] == \
-           [(u.name, u.phone, u.city, u.created_at) for u in users]
-    assert seed.build_messages(listings, users, AS_OF) == seed.build_messages(listings, users2, AS_OF)
-
-
-def test_listing_rows_carry_no_labels(built):
-    active, _, _, listings = built
+def test_listing_rows_carry_no_labels(frames, listings):
+    active, _ = frames
     assert {"is_price_outlier", "dedup_group_id"} <= set(active.columns)  # present in the file...
     assert not seed.FORBIDDEN_LISTING_COLS & set(listings[0])           # ...but never loaded
     assert not seed.FORBIDDEN_LISTING_COLS & set(seed.LISTING_COLS)
@@ -104,23 +86,8 @@ def test_listing_rows_carry_no_labels(built):
 
 
 def test_titles():
-    assert seed.make_title({"year": 2016, "make": "Toyota", "model": "Corolla", "variant": "GLi 1.3"}) \
-        == "2016 Toyota Corolla GLi 1.3"
-    assert seed.make_title({"year": 2021, "make": "Toyota", "model": "Yaris Hatchback", "variant": None}) \
-        == "2021 Toyota Yaris Hatchback"
-
-
-def test_messages_and_reports(built):
-    _, users, _, listings = built
-    msgs = seed.build_messages(listings, users, AS_OF)
-    reports = seed.build_reports(listings, users, AS_OF)
-    assert len({m["listing_id"] for m in msgs}) == seed.N_THREADS
-    assert not any(re.search(r"\d{4}-?\d{7}", m["body"]) for m in msgs), "no phone numbers"
-    by_id = {u.id: u for u in users}
-    listing_seller = {l["id"]: l["seller_id"] for l in listings}
-    flagged = [r for r in reports if r["status"] != "dismissed"]
-    assert flagged and all(by_id[listing_seller[r["listing_id"]]].bad_history for r in flagged)
-    assert all(r["created_at"] <= AS_OF for r in reports)
+    assert seed.make_title({"year": 2016, "make": "Toyota", "model": "Corolla", "variant": "GLi 1.3"})         == "2016 Toyota Corolla GLi 1.3"
+    assert seed.make_title({"year": 2021, "make": "Toyota", "model": "Yaris Hatchback", "variant": None})         == "2021 Toyota Yaris Hatchback"
 
 
 def test_holdout_never_loaded(frames):
