@@ -16,7 +16,12 @@ DEFAULT_DATABASE_URL = "postgresql://mandi:mandi@localhost:5432/mandi"
 DEFAULT_EMBED_MODEL = "gemini-embedding-2"
 DEFAULT_EMBED_DIM = 768
 MAX_HNSW_DIM = 2000  # pgvector's HNSW limit for the `vector` type
-DEFAULT_DEMO_EMAILS = "demo.ali@example.com,demo.sana@example.com,demo.bilal@example.com"
+# Prices in the PakWheels snapshot are treated as of this year (audit fix 7). Pricing
+# reports and the UI quote PRICE_BASIS, e.g. "PKR 32-35 lakh, based on 2025 market data".
+PRICE_DATE_YEAR = 2025
+PRICE_BASIS = f"based on {PRICE_DATE_YEAR} market data"
+
+DEFAULT_DEMO_EMAILS ="demo.ali@example.com,demo.sana@example.com,demo.bilal@example.com"
 
 
 def load_env(path: Path = ENV_PATH) -> None:

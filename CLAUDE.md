@@ -62,9 +62,9 @@ Source: PakWheels used-car dataset (61,919 raw rows; raw file in `data/raw/`, gi
 
 | File                      | Rows   | Purpose                                                                                        |
 | ------------------------- | ------ | ---------------------------------------------------------------------------------------------- |
-| `market_data.parquet`     | 60,348 | Pricing comparables → `market_comparables`                                                     |
+| `market_data.parquet`     | 58,881 | Pricing comparables → `market_comparables`                                                     |
 | `active_listings.parquet` | 3,004  | Snapshot listings the buyer agent searches → `listings` (read-only)                            |
-| `eval_holdout.parquet`    | 500    | Pricing agent test set. **Never load into any table.**                                         |
+| `eval_holdout.parquet`    | 496    | Pricing agent test set (500 drawn; audit fixes, D34). **Never load into any table.**           |
 | `descriptions.jsonl`      | 3,004  | Synthetic seller descriptions (Gemini), used for semantic search and as ad-checker test inputs |
 | `data_report.md`          |        | Every cleaning decision, drop count and distribution                                           |
 
@@ -72,7 +72,9 @@ Key cleaning facts:
 
 - `city` = where the car was for sale (from the listing URL). `registered_in` = registration city/province or `unregistered`.
 - Electric cars: `engine_cc` is null, `battery_kwh` is set.
-- `is_price_outlier`, `is_mileage_suspect`, `dedup_group_id` are derived signals.
+- `is_price_outlier` (per variant group, D34), `is_mileage_suspect`, `dedup_group_id` are derived signals.
+- Market data has no junk prices or mileages and one row per relisting group (D34). Active listings are frozen: never change their membership or IDs.
+- Price date: `PRICE_DATE_YEAR = 2025` in `db/config.py`; reports quote `PRICE_BASIS` ("based on 2025 market data").
 - Owner names, listing URLs and PakWheels ad IDs are dropped from all outputs.
 - Embeddings: `gemini-embedding-2`, with a local cache so database resets cost no quota.
 
@@ -109,11 +111,11 @@ Python 3.11+, LangGraph (Postgres checkpointer), MCP Python SDK, LangChain MCP a
 
 - [x] Phase 1a: data inspection, cleaning, split, 3,004 synthetic descriptions
 - [ ] Phase 1b: foundation
-  - [x] Git, Docker Compose (Postgres + pgvector, Redis), migrations, seed, 104 tests passing
+  - [x] Git, Docker Compose (Postgres + pgvector, Redis), migrations, seed, 112 tests passing
   - [ ] Embeddings (1,000 / 3,004)
   - [x] Clean git history (raw CSV, parquet and .pyc removed from all commits; see D32)
   - [x] Rescope schema and seed to the copilot (migrations 004-005, D33; embeddings kept)
-  - [ ] Data audit fixes 3, 4, 5, 7 (approved); fix 1 dropped (no longer needed)
+  - [x] Data audit fixes 3, 4, 5, 7 (D34; holdout 496); fix 1 dropped; fix 6 waits for the pricing agent
   - [ ] Ad-checker eval set: scam ads, clean ads, hard negatives, injection cases (fix 2: scam ads must not differ from real ads in writing style)
   - [ ] Knowledge base: car notes for the top ~25 models + scam-patterns guide, chunked and embedded
   - [ ] MCP servers: market, knowledge, users

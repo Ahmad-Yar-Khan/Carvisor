@@ -40,7 +40,7 @@ MARKET_PATH = PROCESSED / "market_data.parquet"
 HOLDOUT_PATH = PROCESSED / "eval_holdout.parquet"
 
 SEED = 42
-SNAPSHOT_END = date(2025, 12, 31)   # listing dates fall in the window before this date
+SNAPSHOT_END = date(config.PRICE_DATE_YEAR, 12, 31)   # listing dates fall in the window before this
 LISTING_WINDOW_DAYS = 60
 MARKET_BATCH = 5_000
 
@@ -140,12 +140,15 @@ def write_listings(cur, rows: list[dict]) -> None:
     cur.executemany(_upsert_sql("listings", LISTING_COLS, [c for c in LISTING_COLS if c != "id"]), rows)
 
 
-def write_market(cur, rows: list[tuple], batch: int = MARKET_BATCH) -> None:
+def write_market(cur, rows: list[tuple], batch: int = MARKET_BATCH, prune: bool = False) -> int:
+    """Upsert market comparables. With prune=True (full runs only), rows no longer in the
+    data file are deleted, e.g. after preprocessing drops junk rows. Returns rows deleted."""
     cols = ", ".join(MARKET_COLS)
     types = ["text", "text", "text", "text", "smallint", "integer", "integer", "real", "text",
              "text", "text", "text", "text", "text[]", "text", "text", "bigint", "boolean", "boolean"]
     assert len(types) == len(MARKET_COLS)
     cur.execute("CREATE TEMP TABLE IF NOT EXISTS market_stage (LIKE market_comparables) ON COMMIT DROP")
+    cur.execute("CREATE TEMP TABLE IF NOT EXISTS market_seen (id text PRIMARY KEY) ON COMMIT DROP")
     for start in range(0, len(rows), batch):
         cur.execute("TRUNCATE market_stage")
         with cur.copy(f"COPY market_stage ({cols}) FROM STDIN") as cp:
@@ -155,7 +158,13 @@ def write_market(cur, rows: list[tuple], batch: int = MARKET_BATCH) -> None:
         update = ", ".join(f"{c} = EXCLUDED.{c}" for c in MARKET_COLS if c != "id")
         cur.execute(f"INSERT INTO market_comparables ({cols}) SELECT {cols} FROM market_stage "
                     f"ON CONFLICT (id) DO UPDATE SET {update}")
+        cur.execute("INSERT INTO market_seen SELECT id FROM market_stage ON CONFLICT DO NOTHING")
         print(f"  market_comparables: {min(start + batch, len(rows)):,} / {len(rows):,}", flush=True)
+    if not prune:
+        return 0
+    cur.execute("DELETE FROM market_comparables m WHERE NOT EXISTS "
+                "(SELECT 1 FROM market_seen s WHERE s.id = m.id)")
+    return cur.rowcount
 
 
 # --------------------------------------------------------------------------- main
@@ -208,9 +217,10 @@ def main(argv: list[str] | None = None) -> int:
         with conn.transaction(), conn.cursor() as cur:
             write_users(cur, users)
             write_listings(cur, listings)
-            write_market(cur, market_rows(market))
+            pruned = write_market(cur, market_rows(market), prune=args.limit is None)
         print(f"seeded (listing dates up to {as_of.date()}): {len(users)} demo users; "
-              f"{len(listings):,} listings; {len(market):,} market comparables")
+              f"{len(listings):,} listings; {len(market):,} market comparables"
+              + (f" ({pruned:,} stale comparables removed)" if pruned else ""))
 
     if args.skip_embeddings:
         print("skipping embeddings (run python data/embed.py)")

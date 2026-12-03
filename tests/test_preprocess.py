@@ -147,7 +147,7 @@ def test_no_overlap_between_holdout_and_other_files(data):
 
 
 def test_split_sizes_and_active_subset(data):
-    assert len(data["eval_holdout"]) == pp.HOLDOUT_N
+    assert 480 <= len(data["eval_holdout"]) <= pp.HOLDOUT_N  # fixes prune it; below 480 needs a decision
     assert abs(len(data["active_listings"]) - pp.ACTIVE_N) <= 30
     assert set(data["active_listings"]["listing_id"]) <= set(data["market_data"]["listing_id"])
     assert data["active_listings"]["dedup_group_id"].is_unique
@@ -193,3 +193,59 @@ def test_pipeline_is_deterministic(tmp_path, data):
     for name in FILES:
         fresh = pd.read_parquet(tmp_path / f"{name}.parquet")
         pd.testing.assert_frame_equal(fresh, data[name][pp.OUTPUT_COLUMNS], check_exact=True)
+
+
+# --------------------------------------------------------------------------- audit fixes 3-5, 7
+def test_active_listings_match_committed_descriptions(data):
+    """Active listings must never change: descriptions.jsonl (committed) and the embeddings
+    are keyed by these listing_ids."""
+    import json
+    with (PROCESSED / "descriptions.jsonl").open(encoding="utf-8") as f:
+        described = {json.loads(line)["listing_id"] for line in f if line.strip()}
+    assert set(data["active_listings"]["listing_id"]) == described
+
+
+def test_market_has_one_row_per_relisting_group(data):
+    assert data["market_data"]["dedup_group_id"].is_unique
+
+
+def test_no_junk_rows_outside_active_listings(data):
+    market, active = data["market_data"], set(data["active_listings"]["listing_id"])
+    # Rules are judged on the full clean set, so recompute with the holdout included.
+    both = pd.concat([market, data["eval_holdout"]], ignore_index=True)
+    junk = pp.junk_rules(both).any(axis=1)
+    assert both.loc[junk, "listing_id"].isin(active).all()
+
+
+def test_junk_rules():
+    df = pd.DataFrame({
+        "make": ["Suzuki"] * 6, "model": ["Alto"] * 6, "year": [2020] * 6,
+        "price_pkr": [2_000_000, 2_100_000, 2_050_000, 1_950_000, 21_000_000, 2_000_000],
+        "mileage_km": [50_000, 11_111, 123_456, 2_000_000, 60_000, 100_000]})
+    j = pp.junk_rules(df)
+    assert list(j["price_vs_median"]) == [False, False, False, False, True, False]
+    assert list(j["mileage_repeated_digit"]) == [False, True, False, False, False, False]
+    assert list(j["mileage_sequential"]) == [False, False, True, False, False, False]
+    assert list(j["mileage_per_year"]) == [False, False, False, True, False, False]  # 2M km in 6 years
+
+
+def test_outliers_use_variant_group_with_fallback():
+    # 8 GLi rows around 30 lakh and 8 Altis rows around 60 lakh: at model level the spread
+    # is wide, but within each variant a 45 lakh GLi is clearly out of line.
+    rows = [("GLi", 3_000_000 + i * 10_000) for i in range(8)] +            [("Altis", 6_000_000 + i * 10_000) for i in range(8)] + [("GLi", 4_500_000), ("XLi", 3_100_000)]
+    df = pd.DataFrame({"make": "Toyota", "model": "Corolla", "year": 2018,
+                       "variant": [v for v, _ in rows], "price_pkr": [p for _, p in rows]})
+    ledger = pp.Ledger()
+    flag = pp.flag_price_outliers(df, pd.Series(True, index=df.index), ledger)
+    assert flag.iloc[16]                      # the 45 lakh GLi, judged within GLi
+    assert not flag.iloc[:16].any()           # base and top variants are not outliers
+    assert not flag.iloc[17]                  # lone XLi falls back to the model-level group
+    assert ledger.notes["outlier_rows_fallback"] == 1
+
+
+def test_price_date_is_2025():
+    from db import config
+    assert config.PRICE_DATE_YEAR == 2025 and config.PRICE_BASIS == "based on 2025 market data"
+    report = PROCESSED / "data_report.md"
+    if report.exists():
+        assert "Price date: 2025" in report.read_text(encoding="utf-8")

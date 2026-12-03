@@ -127,7 +127,7 @@ def test_full_text_search(conn):
 
 def test_no_holdout_ids_in_db(conn):
     holdout = list(pd.read_parquet(PROCESSED / "eval_holdout.parquet", columns=["listing_id"])["listing_id"])
-    assert len(holdout) == 500
+    assert 480 <= len(holdout) <= 500
     for table in ("listings", "market_comparables"):
         assert one(conn, f"SELECT count(*) FROM {table} WHERE id = ANY(%s)", (holdout,)) == 0, table
 

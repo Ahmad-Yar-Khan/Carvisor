@@ -2,8 +2,8 @@
 
 Reads   data/raw/pakwheels.csv
 Writes  data/processed/eval_holdout.parquet     (500 rows, pricing-agent test set)
-        data/processed/active_listings.parquet  (~3,000 rows shown in the marketplace)
-        data/processed/market_data.parquet      (all clean rows except the holdout)
+        data/processed/active_listings.parquet  (~3,000 snapshot listings the buyer agent searches)
+        data/processed/market_data.parquet      (clean rows except the holdout, junk and relistings)
         data/processed/parse_issues.csv         (names that did not parse cleanly)
         data/processed/data_report.md           (row counts, drop reasons, decisions)
 
@@ -23,6 +23,7 @@ import ast
 import hashlib
 import logging
 import re
+import sys
 from collections import Counter
 from dataclasses import dataclass, field
 from decimal import Decimal
@@ -35,6 +36,9 @@ log = logging.getLogger("preprocess")
 
 # --------------------------------------------------------------------------- config
 ROOT = Path(__file__).resolve().parent
+if str(ROOT.parent) not in sys.path:
+    sys.path.insert(0, str(ROOT.parent))
+from db.config import PRICE_DATE_YEAR, PRICE_BASIS  # noqa: E402
 RAW_PATH = ROOT / "raw" / "pakwheels.csv"
 OUT_DIR = ROOT / "processed"
 
@@ -46,7 +50,14 @@ MILEAGE_MIN, MILEAGE_MAX = 0, 1_000_000
 ENGINE_CC_MIN, ENGINE_CC_MAX = 600, 8_000
 SUSPECT_MILEAGE_KM, SUSPECT_MIN_AGE = 1_000, 2
 
-OUTLIER_MIN_GROUP = 5
+OUTLIER_MIN_GROUP = 5          # make+model+year rows needed to judge a price (fallback group)
+OUTLIER_MIN_VARIANT_GROUP = 8  # make+model+variant+year rows needed to use the variant group
+
+# Audit fix 4: junk rows dropped from market data (never from active listings).
+JUNK_PRICE_MIN_GROUP = 5                 # make+model+year rows needed to judge a price
+JUNK_PRICE_RATIO_LOW, JUNK_PRICE_RATIO_HIGH = 0.2, 5.0   # vs the group median: ~10x typos
+JUNK_KM_PER_YEAR = 100_000               # more than this per year of age is impossible use
+SEQUENTIAL_MILEAGES = {12_345, 123_456, 1_234_567}
 HOLDOUT_N = 500
 ACTIVE_N = 3_000
 MIN_COMPARABLES = 5          # market rows with same make+model and year +-1
@@ -491,7 +502,7 @@ def clean(df: pd.DataFrame, ledger: Ledger) -> tuple[pd.DataFrame, pd.DataFrame]
         df, ["name", "year", "mileage_km", "city", "color_raw", "engine_cc", "battery_kwh",
              "transmission"], length=10)]
 
-    df = flag_price_outliers(df, ledger)
+    df = flag_selection_outliers(df, ledger)
     return df, parse_issues
 
 
@@ -503,7 +514,12 @@ def place_merge_table(raw_slugs: pd.Series, canonical: pd.Series) -> pd.DataFram
     return t[t["kind"] != ""].drop(columns="default_display").sort_values(["canonical", "raw"])
 
 
-def flag_price_outliers(df: pd.DataFrame, ledger: Ledger) -> pd.DataFrame:
+def flag_selection_outliers(df: pd.DataFrame, ledger: Ledger) -> pd.DataFrame:
+    """The original (D11) outlier rule, per make+model+year over all clean rows.
+
+    Used only to select the holdout and active listings, so the 3,004 active listings (and
+    their descriptions and embeddings) stay exactly as first drawn. The published label
+    `is_price_outlier` is recomputed afterwards by flag_price_outliers (audit fix 3)."""
     keys = ["make", "model", "year"]
     stats = df.groupby(keys)["price_pkr"].agg(
         _n="size", _q1=lambda s: s.quantile(0.25), _q3=lambda s: s.quantile(0.75))
@@ -511,12 +527,57 @@ def flag_price_outliers(df: pd.DataFrame, ledger: Ledger) -> pd.DataFrame:
     size, q1, q3 = joined["_n"], joined["_q1"], joined["_q3"]
     iqr = q3 - q1
     eligible = size >= OUTLIER_MIN_GROUP
-    df["is_price_outlier"] = eligible & ((df["price_pkr"] < q1 - 1.5 * iqr) | (df["price_pkr"] > q3 + 1.5 * iqr))
-    ledger.notes["outlier_groups"] = int((df[eligible].groupby(keys).ngroups))
-    ledger.notes["outlier_rows_evaluated"] = int(eligible.sum())
-    ledger.notes["outlier_low"] = int((df["is_price_outlier"] & (df["price_pkr"] < q1)).sum())
-    ledger.notes["outlier_high"] = int((df["is_price_outlier"] & (df["price_pkr"] > q3)).sum())
+    df["_selection_outlier"] = eligible & ((df["price_pkr"] < q1 - 1.5 * iqr) | (df["price_pkr"] > q3 + 1.5 * iqr))
+    ledger.notes["selection_outliers"] = int(df["_selection_outlier"].sum())
     return df
+
+
+def junk_rules(df: pd.DataFrame) -> pd.DataFrame:
+    """Audit fix 4: one boolean column per junk rule (data-entry errors, not unusual cars)."""
+    keys = ["make", "model", "year"]
+    grouped = df.groupby(keys)["price_pkr"]
+    ratio = df["price_pkr"] / grouped.transform("median")
+    km = df["mileage_km"]
+    age = (REFERENCE_YEAR - df["year"]).clip(lower=1)
+    return pd.DataFrame({
+        "price_vs_median": (grouped.transform("size") >= JUNK_PRICE_MIN_GROUP)
+                           & ((ratio < JUNK_PRICE_RATIO_LOW) | (ratio > JUNK_PRICE_RATIO_HIGH)),
+        "mileage_repeated_digit": km.astype(str).map(lambda s: len(s) >= 5 and len(set(s)) == 1),
+        "mileage_sequential": km.isin(SEQUENTIAL_MILEAGES),
+        "mileage_per_year": km / age > JUNK_KM_PER_YEAR,
+    }, index=df.index)
+
+
+def _price_fences(df: pd.DataFrame, base: pd.DataFrame, keys: list[str], min_n: int) -> pd.DataFrame:
+    """Q1/Q3 of `base` per group (groups with >= min_n rows), aligned to df's rows."""
+    stats = base.dropna(subset=keys).groupby(keys)["price_pkr"].agg(
+        _n="size", _q1=lambda s: s.quantile(0.25), _q3=lambda s: s.quantile(0.75))
+    stats = stats[stats["_n"] >= min_n]
+    return df[keys].join(stats, on=keys)
+
+
+def flag_price_outliers(df: pd.DataFrame, use_for_stats: pd.Series, ledger: Ledger) -> pd.Series:
+    """Audit fix 3: Tukey fences per make+model+variant+year when that group has at least
+    OUTLIER_MIN_VARIANT_GROUP rows, else per make+model+year (>= OUTLIER_MIN_GROUP rows),
+    else not judged. Rows without a variant always use the fallback. Quartiles come from
+    the rows in `use_for_stats` (clean rows minus junk)."""
+    base = df[use_for_stats]
+    var = _price_fences(df, base, ["make", "model", "variant", "year"], OUTLIER_MIN_VARIANT_GROUP)
+    yr = _price_fences(df, base, ["make", "model", "year"], OUTLIER_MIN_GROUP)
+    use_variant = var["_n"].notna()
+    q1 = var["_q1"].where(use_variant, yr["_q1"])
+    q3 = var["_q3"].where(use_variant, yr["_q3"])
+    iqr = q3 - q1
+    low = (df["price_pkr"] < q1 - 1.5 * iqr).fillna(False)
+    high = (df["price_pkr"] > q3 + 1.5 * iqr).fillna(False)
+    flag = (low | high).astype(bool)
+    n = ledger.notes
+    n["outlier_rows_variant"] = int(use_variant.sum())
+    n["outlier_rows_fallback"] = int((~use_variant & yr["_n"].notna()).sum())
+    n["outlier_rows_unjudged"] = int(q1.isna().sum())
+    n["outlier_groups_variant"] = int(var.loc[use_variant].drop_duplicates().shape[0])
+    n["outlier_low"], n["outlier_high"] = int(low.sum()), int(high.sum())
+    return flag
 
 
 # --------------------------------------------------------------------------- sampling
@@ -552,9 +613,9 @@ def select_holdout(df: pd.DataFrame, ledger: Ledger) -> pd.Index:
     group_size = df.groupby("dedup_group_id")["listing_id"].transform("size")
     pre_window = pd.Series([window(a, b, c) for a, b, c in zip(df["make"], df["model"], df["year"])],
                            index=df.index)
-    elig = df[~df["is_price_outlier"] & (group_size == 1) & (pre_window - 1 >= MIN_COMPARABLES)].copy()
+    elig = df[~df["_selection_outlier"] & (group_size == 1) & (pre_window - 1 >= MIN_COMPARABLES)].copy()
     ledger.notes["holdout_eligible"] = len(elig)
-    ledger.notes["holdout_excluded_outlier"] = int(df["is_price_outlier"].sum())
+    ledger.notes["holdout_excluded_outlier"] = int(df["_selection_outlier"].sum())
     ledger.notes["holdout_excluded_group"] = int((group_size > 1).sum())
     ledger.notes["holdout_excluded_comparables"] = int((pre_window - 1 < MIN_COMPARABLES).sum())
 
@@ -630,6 +691,100 @@ def select_active(pool: pd.DataFrame, ledger: Ledger) -> pd.Index:
     ledger.notes["active_systematic_n"] = n_sys
     ledger.notes["active_popular_topups"] = topups
     return chosen
+
+
+# --------------------------------------------------------------------------- audit fixes
+def comparable_window(market: pd.DataFrame) -> Counter:
+    return Counter(zip(market["make"], market["model"], market["year"]))
+
+
+def apply_market_fixes(clean_df: pd.DataFrame, holdout_idx: pd.Index, active_idx: pd.Index,
+                       ledger: Ledger) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Audit fixes 3-5, applied after the split so active listings are never changed.
+
+    - fix 3: `is_price_outlier` recomputed per variant group (flag_price_outliers).
+    - fix 4: junk rows (junk_rules) are dropped from market data and the holdout. Active
+      listings that match a rule are kept everywhere and only reported.
+    - fix 5: market data keeps one row per dedup_group_id (the active listing if the group
+      has one, else the first row in a seeded hash order, which is neutral on price).
+    - the holdout loses junk rows (dropped) and rows that are now outliers or have fewer
+      than MIN_COMPARABLES comparables left (moved to market data). It is not refilled.
+
+    Returns (market, holdout). Sets clean_df["is_price_outlier"].
+    """
+    n = ledger.notes
+    is_active = pd.Series(clean_df.index.isin(active_idx), index=clean_df.index)
+    is_hold = pd.Series(clean_df.index.isin(holdout_idx), index=clean_df.index)
+    junk = junk_rules(clean_df)
+    is_junk = junk.any(axis=1)
+
+    # fix 3
+    before = clean_df["_selection_outlier"]
+    clean_df["is_price_outlier"] = flag_price_outliers(clean_df, ~is_junk, ledger)
+    n["outliers_before"] = int(before.sum())
+    n["outliers_before_active"] = int((before & is_active).sum())
+    n["outlier_label_flips_active"] = int((before != clean_df["is_price_outlier"])[is_active].sum())
+
+    # fix 4
+    n["junk_rules"] = pd.DataFrame([
+        {"rule": rule, "rows": int(m.sum()), "market (dropped)": int((m & ~is_active & ~is_hold).sum()),
+         "active (kept)": int((m & is_active).sum()), "holdout (dropped)": int((m & is_hold).sum())}
+        for rule, m in junk.items()] + [
+        {"rule": "any rule", "rows": int(is_junk.sum()),
+         "market (dropped)": int((is_junk & ~is_active & ~is_hold).sum()),
+         "active (kept)": int((is_junk & is_active).sum()), "holdout (dropped)": int((is_junk & is_hold).sum())}])
+    hits = clean_df.loc[is_junk & is_active, ["listing_id", "name", "year", "price_pkr", "mileage_km"]].copy()
+    hits["rules"] = [", ".join(r for r in junk.columns if junk.at[i, r]) for i in hits.index]
+    n["junk_active"] = hits.sort_values("listing_id")
+
+    market = clean_df[~is_hold]
+    n["market_before_fixes"] = len(market)
+    drop = is_junk[market.index] & ~is_active[market.index]
+    ledger.record("market_drop_junk", len(market), int((~drop).sum()),
+                  "fix 4: junk price or mileage (active listings kept)",
+                  market.loc[drop, ["name", "price_pkr", "mileage_km"]])
+    market = market[~drop]
+
+    # fix 5
+    order = pd.DataFrame({"active": is_active[market.index], "o": order_key(market["listing_id"], "market-dedup"),
+                          "group": market["dedup_group_id"]}, index=market.index)
+    keep = order.sort_values(["active", "o"], ascending=[False, True]).drop_duplicates("group").index
+    collapsed = ~market.index.isin(keep)
+    n["relisting_groups"] = int(market.loc[collapsed, "dedup_group_id"].nunique())
+    ledger.record("market_collapse_relistings", len(market), len(keep),
+                  "fix 5: one row per dedup_group_id (active listing kept if present)",
+                  market.loc[collapsed, ["name", "price_pkr"]])
+    market = market[~collapsed]
+
+    # holdout
+    hold = clean_df[is_hold]
+    n["holdout_before_fixes"] = len(hold)
+    n["holdout_dropped_junk"] = int(is_junk[hold.index].sum())
+    hold = hold[~is_junk[hold.index]]
+    outlier = hold["is_price_outlier"]
+    n["holdout_moved_outlier"] = int(outlier.sum())
+    moved = [hold[outlier]]
+    hold = hold[~outlier]
+    counts = comparable_window(pd.concat([market, moved[0]]))
+
+    def window(row) -> int:
+        return sum(counts[k] for k in window_keys(row.make, row.model, row.year))
+
+    moved_comparables = 0
+    while True:  # moving a row to market data only adds comparables, so this converges
+        failing = [r for r in hold.sort_values("listing_id").itertuples() if window(r) < MIN_COMPARABLES]
+        if not failing:
+            break
+        first = failing[0]
+        moved.append(hold.loc[[first.Index]])
+        hold = hold.drop(index=first.Index)
+        counts[(first.make, first.model, first.year)] += 1
+        moved_comparables += 1
+    n["holdout_moved_comparables"] = moved_comparables
+    market = pd.concat([market, *moved])
+    ledger.record("holdout_after_fixes", n["holdout_before_fixes"], len(hold),
+                  "junk rows dropped; new outliers and rows without comparables moved to market data")
+    return market, hold
 
 
 OUTPUT_COLUMNS = [
@@ -708,13 +863,16 @@ def write_report(path: Path, ledger: Ledger, clean_df: pd.DataFrame,
     add("# Mandi AI - data report\n")
     add("Generated by `python data/preprocess.py` from `data/raw/pakwheels.csv` "
         "(a copy of `data/PakWheels Dataset.csv`). Deterministic: re-running produces identical files.\n")
+    add(f"**Price date: {PRICE_DATE_YEAR}.** All prices are treated as of {PRICE_DATE_YEAR}, the snapshot "
+        f"date (`PRICE_DATE_YEAR` in `db/config.py`). Pricing reports say \"{PRICE_BASIS}\".\n")
 
     add("## Outputs\n")
     add(md_table(pd.DataFrame([
         {"file": "data/processed/market_data.parquet", "rows": len(market),
-         "purpose": "pricing comparables: every clean row except the holdout (includes active listings)"},
+         "purpose": "pricing comparables: clean rows except the holdout, junk rows and repeat "
+                    "relistings (includes every active listing)"},
         {"file": "data/processed/active_listings.parquet", "rows": len(active),
-         "purpose": "listings shown in the marketplace demo (subset of market_data)"},
+         "purpose": "read-only snapshot listings the buyer agent searches (subset of market_data)"},
         {"file": "data/processed/eval_holdout.parquet", "rows": len(hold),
          "purpose": "pricing-agent test set, never used as comparables"},
         {"file": "data/processed/parse_issues.csv", "rows": len(parse_issues),
@@ -839,16 +997,57 @@ def write_report(path: Path, ledger: Ledger, clean_df: pd.DataFrame,
     add(f"- Most common raw colours mapped to `other`: {', '.join(f'{k} ({v})' for k, v in other_top.items())}.")
     add("- `features` is parsed into a sorted list of strings (null -> empty list).\n")
 
-    add("### Price outliers (flagged, not dropped)\n")
-    add(f"- Each make+model+year group with >= {OUTLIER_MIN_GROUP} rows "
-        f"({n['outlier_groups']:,} groups covering {n['outlier_rows_evaluated']:,} rows): "
-        "rows outside [Q1 - 1.5 IQR, Q3 + 1.5 IQR] get `is_price_outlier`.")
+    add("### Price outliers (flagged, not dropped; audit fix 3)\n")
+    add(f"- Rows outside [Q1 - 1.5 IQR, Q3 + 1.5 IQR] of their group get `is_price_outlier`. The group is "
+        f"make+model+variant+year when it has >= {OUTLIER_MIN_VARIANT_GROUP} rows "
+        f"({n['outlier_groups_variant']:,} groups, {n['outlier_rows_variant']:,} rows), otherwise "
+        f"make+model+year with >= {OUTLIER_MIN_GROUP} rows ({n['outlier_rows_fallback']:,} rows; also every row "
+        f"without a variant). {n['outlier_rows_unjudged']:,} rows are in groups too small to judge. Quartiles "
+        "exclude junk rows (fix 4).")
+    add(f"- Why {OUTLIER_MIN_VARIANT_GROUP}: variants of one model differ a lot in price (a Corolla GLi vs "
+        "an Altis Grande), so a model-level group flags every top or base variant. Below "
+        f"{OUTLIER_MIN_VARIANT_GROUP} rows the quartiles of a variant group are too noisy, so the model-level group "
+        "is the better reference.")
     add(f"- Flagged: **{int(clean_df['is_price_outlier'].sum()):,}** ({n['outlier_low']:,} low, "
-        f"{n['outlier_high']:,} high). In outputs: market_data {int(market['is_price_outlier'].sum()):,}, "
-        f"active_listings {int(active['is_price_outlier'].sum())}, eval_holdout {int(hold['is_price_outlier'].sum())}.\n")
+        f"{n['outlier_high']:,} high), was {n['outliers_before']:,} under the make+model+year rule. In outputs: "
+        f"market_data {int(market['is_price_outlier'].sum()):,}, active_listings "
+        f"{int(active['is_price_outlier'].sum())}, eval_holdout {int(hold['is_price_outlier'].sum())}.")
+    add(f"- The split itself still uses the original make+model+year flag ({n['selection_outliers']:,} rows), "
+        "so the holdout draw and the active listings are unchanged. The new label differs from the old one "
+        f"on {n['outlier_label_flips_active']} active listings; it is a label only and is never loaded into "
+        "`listings`.\n")
+
+    add("## Audit fixes to market data\n")
+    add("Applied after the split, to market data and the holdout only. Active listings are never "
+        "dropped or edited: their descriptions and embeddings depend on them.\n")
+    add("### Junk rows (fix 4)\n")
+    add(f"- `price_vs_median`: price below {JUNK_PRICE_RATIO_LOW}x or above {JUNK_PRICE_RATIO_HIGH:g}x the "
+        f"make+model+year median (groups of >= {JUNK_PRICE_MIN_GROUP}), i.e. a missing or extra zero. Milder "
+        "deviations are left to the outlier flag.")
+    add("- `mileage_repeated_digit`: 5+ identical digits (11111, 99999, 999999).")
+    add(f"- `mileage_sequential`: {', '.join(f'{v:,}' for v in sorted(SEQUENTIAL_MILEAGES))}.")
+    add(f"- `mileage_per_year`: more than {JUNK_KM_PER_YEAR:,} km per year of age.")
+    add("- Not junk: low prices on old cars (a 1987 Suzuki FX at 1.4 lakh is real), round mileages "
+        "(100,000 km appears thousands of times) and near-zero odometers on old cars, which stay "
+        "visible as `is_mileage_suspect` (D8).\n")
+    add(md_table(n["junk_rules"]))
+    add(f"\nActive listings that match a rule are kept in active_listings and market_data "
+        f"({len(n['junk_active'])}):\n")
+    add(md_table(n["junk_active"]))
+    add("\n### Repeat relistings (fix 5)\n")
+    collapse = next(s for s in ledger.steps if s["step"] == "market_collapse_relistings")
+    add(f"- market_data keeps one row per `dedup_group_id`: {n['relisting_groups']:,} groups collapsed, "
+        f"{collapse['dropped']:,} rows dropped. The row kept is the active listing if the group has one, "
+        "otherwise the first in a seeded hash order (so the choice doesn't favour the higher or lower price).\n")
+    add("### Holdout\n")
+    add(f"- {n['holdout_before_fixes']} drawn -> **{len(hold)}** after fixes: {n['holdout_dropped_junk']} dropped "
+        f"as junk, {n['holdout_moved_outlier']} moved to market_data as outliers under the new rule, "
+        f"{n['holdout_moved_comparables']} moved for having fewer than {MIN_COMPARABLES} comparables left. "
+        "The holdout is not refilled.")
+    add(f"- market_data: {n['market_before_fixes']:,} -> {len(market):,} rows.\n")
 
     add("## Split\n")
-    add("### eval_holdout (500)\n")
+    add(f"### eval_holdout ({HOLDOUT_N} drawn, {len(hold)} after the audit fixes)\n")
     add(f"- Eligible pool: {n['holdout_eligible']:,} rows. Excluded: price outlier ({n['holdout_excluded_outlier']:,}); "
         f"shares a `dedup_group_id` with another row ({n['holdout_excluded_group']:,}); "
         f"fewer than {MIN_COMPARABLES} other rows with the same make+model and year +-1 "
@@ -858,7 +1057,8 @@ def write_report(path: Path, ledger: Ledger, clean_df: pd.DataFrame,
         f"removed, every holdout car still has >= {MIN_COMPARABLES} comparables in market_data. "
         f"Picks moved to the next row by this check: {n['holdout_skipped_for_comparables']}.\n")
     add("### active_listings (~3,000)\n")
-    add("- Drawn from market_data, at most one row per `dedup_group_id`. Stratified by make, city group "
+    add("- Drawn from the clean rows outside the holdout (before the audit fixes), at most one row per "
+        "`dedup_group_id`. Stratified by make, city group "
         "and price band (nested, systematic sampling).")
     add(f"- Popular models get a floor of {POPULAR_MIN_ACTIVE} rows each. The main sample is shrunk to "
         f"{n['active_systematic_n']:,} so that the total stays at {len(active):,}. "
@@ -913,10 +1113,12 @@ def run(raw_path: Path = RAW_PATH, out_dir: Path = OUT_DIR, with_report: bool = 
     big_cities = set(city_counts[city_counts >= CITY_STRAT_MIN].index) - {"Unspecified"}
     clean_df["city_group"] = clean_df["city"].where(clean_df["city"].isin(big_cities), "other")
 
+    # The split uses the original outlier rule, so active listings never change; the audit
+    # fixes are applied to market data and the holdout afterwards.
     holdout_idx = select_holdout(clean_df, ledger)
-    holdout = clean_df.loc[holdout_idx]
-    market = clean_df.drop(index=holdout_idx)
-    active = market.loc[select_active(market, ledger)]
+    active_idx = select_active(clean_df.drop(index=holdout_idx), ledger)
+    market, holdout = apply_market_fixes(clean_df, holdout_idx, active_idx, ledger)
+    active = clean_df.loc[active_idx]
 
     outputs = {"eval_holdout": finalize(holdout), "active_listings": finalize(active),
                "market_data": finalize(market)}

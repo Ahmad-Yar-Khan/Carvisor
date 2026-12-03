@@ -66,13 +66,13 @@ Every significant choice: what was chosen, why, and what else was considered. Ne
 - **Why:** search needs a small vocabulary ("white car"); display needs the seller's wording ("Teffeta White").
 - **Alternatives:** an LLM colour normaliser (not deterministic).
 
-### D11. Price outliers flagged, not dropped, and kept away from agents
+### D11. Price outliers flagged, not dropped, and kept away from agents (rule revised in D34)
 
 - **Chosen:** per make+model+year group with >= 5 rows, rows outside 1.5 x IQR get `is_price_outlier` (2,127 rows). The flag is kept in the data files and in `market_comparables`. It is not on `listings`, and no MCP tool returns it to an agent.
 - **Why:** the trust & safety agent must detect underpriced cars from comparables itself; giving it the label would make its eval meaningless. Whether the `market` MCP server may use the flag internally (e.g. to drop outliers from comparables without returning it) is decided when that server is built.
 - **Alternatives:** dropping outliers (removes real market variance and the scam-detection signal); flagging only low outliers.
 
-### D12. Pricing holdout: 500 rows, stratified, with guaranteed comparables
+### D12. Pricing holdout: 500 rows, stratified, with guaranteed comparables (496 after D34)
 
 - **Chosen:** eligible rows are not price outliers, not in any dedup group, and have >= 5 other rows with the same make+model and year +-1. Stratified by make and price band with systematic sampling over a seeded hash. Each pick is checked to keep >= 5 comparables after all holdout rows are removed. The holdout is never loaded into any table.
 - **Why:** a fair test set for the pricing agent needs cars that can actually be priced from comparables, and no near-duplicates of a holdout car may be left in the comparables.
@@ -242,3 +242,18 @@ Every significant choice: what was chosen, why, and what else was considered. Ne
 - **Why:** Mandi AI no longer hosts listings (see CLAUDE.md). Sellers, messages, moderators and reports against sellers only made sense for a marketplace, and keeping them would leave dead tables and fake personal data the copilot never uses.
 - **Alternatives:** editing 002/003 and resetting (simpler SQL, but it would throw away the embeddings already paid for, and break the "migrations are append-only" contract of D20); keeping `status` with a single 'snapshot' value (a column that can never change says nothing).
 - **Supersedes:** D25-D28 (sellers, phone numbers, bad-history sellers, timestamps relative to the seeding date). With no seller accounts there is no seller history; the ad checker works from the pasted ad text alone.
+
+## Data audit fixes
+
+### D34. Audit fixes 3, 4, 5 and 7, applied after the split so active listings never change
+
+- **Constraint:** the 3,004 active listings carry committed descriptions (keyed by `listing_id` and a facts hash) and paid-for embeddings. Recomputing the outlier flag before the split would change which rows are eligible for the holdout, and so the pool and order that active listings are drawn from. So `preprocess.py` still draws the holdout and active listings with the original make+model+year flag (now the internal `_selection_outlier`), then applies the fixes to market data and the holdout only (`apply_market_fixes`). Result: active listings have the same 3,004 IDs, and every column except the `is_price_outlier` label is byte-identical (checked against a pre-fix copy). All 3,004 descriptions re-merged with matching facts hashes, and the 1,000 embeddings are unchanged and still current.
+- **Fix 3, outlier label per variant:** Tukey fences per make+model+variant+year when that group has **>= 8 rows**, otherwise per make+model+year with >= 5 rows, otherwise not judged. Rows without a variant always use the fallback. Quartiles exclude junk rows. 42,300 rows are judged by variant group, 14,858 by the fallback and 3,690 not at all. Flagged rows: 2,127 -> 2,561 (843 low, 1,718 high). Within one model, variants differ a lot in price (Corolla GLi vs Altis Grande), so the model-level fences flagged genuine top and base variants and missed outliers inside a variant. 8 rows is the smallest group where a quartile isn't set by one or two cars. The label changed on 65 active listings; it is never loaded into `listings`, so nothing user-facing changed.
+- **Fix 4, junk rows dropped from market data** (rules approved before applying): price below 0.2x or above 5x the make+model+year median (groups >= 5; a missing or extra zero); mileage of 5+ identical digits (11111, 99999); mileage 12345 / 123456 / 1234567; more than 100,000 km per year of age. 602 clean rows match: **569 dropped from market data**, 1 from the holdout, and **32 active listings kept and reported** in `data_report.md` (they stay in active_listings and in market_data; the pricing agent excludes a listing's own ID anyway). Not applied: "under 10 km on a 2+ year-old car" (375 market rows), which overlaps the visible `is_mileage_suspect` signal (D8). Also not junk: low prices on old cars and round mileages.
+- **Fix 5, one row per relisting group:** market data keeps one row per `dedup_group_id`. 831 groups collapsed, **901 rows dropped**. The active listing is kept when the group has one (36 groups). Otherwise the first row in a seeded hash order is kept, so the choice doesn't favour the higher or lower price.
+- **Holdout:** 500 -> **496** (1 dropped as junk, 3 moved to market data because they are outliers under the new rule, 0 for lost comparables). Not refilled: still above the 480 floor, and refilling would mean re-drawing. Zero ID and zero dedup-group overlap with market data, and no holdout ID in any table.
+- **Market data:** 60,348 -> **58,881** rows. `data/seed.py` now removes comparables that are no longer in the file (1,470 removed) on full runs; `--limit` runs only upsert.
+- **Fix 7, price date:** `PRICE_DATE_YEAR = 2025` and `PRICE_BASIS = "based on 2025 market data"` in `db/config.py`; the top of `data_report.md` states the price date, and the seed's listing-date window derives from it.
+- **Known gap, not changed:** `car_age` still uses `REFERENCE_YEAR = 2026`. Aligning it with the 2025 price date would change `car_age` on every active listing, which the descriptions' facts depend on, and `is_mileage_suspect` on 4 of them. It needs its own decision, with a description re-check.
+- **Alternatives:** re-running the whole split with the new rules (cleaner, but it would replace active listings and orphan descriptions and embeddings); dropping the 32 junk active listings from comparables only (rejected: the instruction was to report, not change); refilling the holdout to 500 (not needed above 480).
+- **Fix 6** (a harder pricing eval slice) waits for the pricing agent.
