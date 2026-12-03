@@ -85,7 +85,7 @@ market snapshot are computed from data, not taken from these sources.
 
 - **Engine:** 658 cc R06A three-cylinder petrol [S2], about 39 hp and 56 Nm [S6]. Wikipedia says it is detuned compared with the Japanese car (lower compression, no variable valve timing) [S1] (single source, uncited).
 - **AGS** is an automated manual gearbox [S1]. It is optional on the VXR and standard on the VXL [S2][S6].
-- **Air conditioning:** the VX had none at launch, while the VXR and VXL did [S4]. Wikipedia says the 2025 facelift added air conditioning to the VX [S1] (single source, uncited).
+- **Air conditioning:** the VX had none at launch, while the VXR and VXL did [S4].
 - **Launch:** three variants priced from Rs 999,000 to Rs 1,295,000, with a 3-year or 60,000 km warranty [S3][S4].
 - **Older 1.0-litre Alto (2000-2012) [S1]:** 970 cc F10A four-cylinder carburettor engine, with a CNG version.
 - **Fuel economy:** No reliable source found. The published claims vary widely and are unverified.

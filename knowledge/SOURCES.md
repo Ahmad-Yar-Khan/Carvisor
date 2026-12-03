@@ -33,7 +33,6 @@ market snapshot and cite no external source.
 | [Suzuki Carry](https://en.wikipedia.org/wiki/Suzuki_Carry) | Wikipedia | CC BY-SA 4.0 | 2026-12-03 | cars/suzuki-bolan.md |
 | [Suzuki Celerio](https://en.wikipedia.org/wiki/Suzuki_Celerio) | Wikipedia | CC BY-SA 4.0 | 2026-12-03 | cars/suzuki-cultus.md |
 | [Suzuki Cultus](https://en.wikipedia.org/wiki/Suzuki_Cultus) | Wikipedia | CC BY-SA 4.0 | 2026-12-03 | cars/suzuki-cultus.md |
-| [Suzuki Every](https://en.wikipedia.org/wiki/Suzuki_Every) | Wikipedia | CC BY-SA 4.0 | 2026-12-03 | cars/suzuki-bolan.md |
 | [Suzuki Mehran](https://en.wikipedia.org/wiki/Suzuki_Mehran) | Wikipedia | CC BY-SA 4.0 | 2026-12-03 | cars/suzuki-mehran.md |
 | [Suzuki Swift](https://en.wikipedia.org/wiki/Suzuki_Swift) | Wikipedia | CC BY-SA 4.0 | 2026-12-03 | cars/suzuki-swift.md |
 | [Toyota Corolla (E100)](https://en.wikipedia.org/wiki/Toyota_Corolla_(E100)) | Wikipedia | CC BY-SA 4.0 | 2026-12-03 | cars/toyota-corolla.md |
@@ -47,6 +46,7 @@ market snapshot and cite no external source.
 | [Pak Suzuki launches 3rd-generation Swift in Pakistan, prices start from Rs2.499mn (Business Recorder, 2022-02-24)](https://www.brecorder.com/news/40156899/pak-suzuki-launches-3rd-generation-swift-in-pakistan-prices-start-from-rs2499mn) | Business Recorder | All rights reserved; facts paraphrased | 2026-12-03 | cars/suzuki-swift.md |
 | [Pak Suzuki slashes prices on Swift models (Business Recorder, 2024-05-03)](https://www.brecorder.com/news/40301545/pak-suzuki-slashes-prices-on-swift-models) | Business Recorder | All rights reserved; facts paraphrased | 2026-12-03 | cars/suzuki-swift.md |
 | [Pak Suzuki to discontinue its Bolan, launch 'Every' in Pakistan (Business Recorder, 2024-10-11)](https://www.brecorder.com/news/40326620/pak-suzuki-to-discontinue-its-bolan-launch-every-in-pakistan) | Business Recorder | All rights reserved; facts paraphrased | 2026-12-03 | cars/suzuki-bolan.md |
+| [Toyota ends 12-Year Corolla Run in Pakistan, then gives Same Car Another Facelift (Daily Pakistan, 2026-10-06)](https://en.dailypakistan.com.pk/06-Oct-2026/toyota-ends-12-year-corolla-run-in-pakistan-then-gives-same-car-another-facelift) | Daily Pakistan | All rights reserved; facts paraphrased | 2026-12-03 | cars/toyota-corolla.md |
 | ['Fuel-efficient' hybrid vehicles in vogue (Dawn, 2015-04-25)](https://www.dawn.com/news/1178072) | Dawn | All rights reserved; facts paraphrased | 2026-12-03 | cars/honda-vezel.md |
 | ['On' the rise: car sales rev up (Dawn, 2020-10-05)](https://www.dawn.com/news/1583278) | Dawn | All rights reserved; facts paraphrased | 2026-12-03 | cars/honda-civic.md, cars/toyota-corolla.md |
 | [Alto 660cc launched (Dawn, 2019-06-16)](https://www.dawn.com/news/1488524) | Dawn | All rights reserved; facts paraphrased | 2026-12-03 | cars/suzuki-alto.md |
@@ -56,6 +56,7 @@ market snapshot and cite no external source.
 | [Imports of used cars in Pakistan jump 70pc (Dawn, 2018-01-26)](https://www.dawn.com/news/1385303) | Dawn | All rights reserved; facts paraphrased | 2026-12-03 | cars/daihatsu-mira.md, cars/honda-vezel.md, cars/suzuki-wagon-r.md, cars/toyota-vitz.md |
 | [Indus Motors issues fourth recall (Dawn, 2018-05-30)](https://www.dawn.com/news/1410867) | Dawn | All rights reserved; facts paraphrased | 2026-12-03 | cars/toyota-corolla.md |
 | [New safety standards for vehicles enforced (Dawn, 2025-10-02)](https://www.dawn.com/news/1946041/new-safety-standards-for-vehicles-enforced) | Dawn | All rights reserved; facts paraphrased | 2026-12-03 | cars/daihatsu-mira.md, cars/honda-city.md, cars/honda-civic.md, cars/honda-vezel.md, cars/suzuki-alto.md, cars/suzuki-cultus.md, cars/suzuki-swift.md, cars/suzuki-wagon-r.md, cars/toyota-corolla.md, cars/toyota-passo.md, cars/toyota-prado.md, cars/toyota-raize.md, cars/toyota-vitz.md |
+| [Suzuki Swift to be discontinued, in business briefs (Dawn, 2020-08-25)](https://www.dawn.com/news/1576272) | Dawn | All rights reserved; facts paraphrased | 2026-12-03 | cars/suzuki-swift.md |
 | [Suzuki to stop taking orders for Cultus from Feb 1 (Dawn, 2017-01-31)](https://www.dawn.com/news/1311877) | Dawn | All rights reserved; facts paraphrased | 2026-12-03 | cars/suzuki-cultus.md |
 | [The car for Every occasion? (Dawn, 2024-10-16)](https://www.dawn.com/news/1865505) | Dawn | All rights reserved; facts paraphrased | 2026-12-03 | cars/suzuki-bolan.md |
 | [Third Corolla recall in a year (Dawn, 2018-02-11)](https://www.dawn.com/news/1388650) | Dawn | All rights reserved; facts paraphrased | 2026-12-03 | cars/toyota-corolla.md |
@@ -75,6 +76,7 @@ market snapshot and cite no external source.
 | [Suzuki Alto Gets a New Cheaper Automatic Variant (ProPakistani, 2022-09-16)](https://propakistani.pk/2022/09/16/suzuki-alto-gets-a-new-cheaper-automatic-variant/) | ProPakistani | All rights reserved; facts paraphrased | 2026-12-03 | cars/suzuki-alto.md |
 | [Suzuki Bolan Discontinued, Every to Launch Soon (ProPakistani, 2024-09-19)](https://propakistani.pk/2024/09/19/suzuki-bolan-discontinued-every-to-launch-soon/) | ProPakistani | All rights reserved; facts paraphrased | 2026-12-03 | cars/suzuki-bolan.md |
 | [Suzuki Cultus Vs. Kia Picanto - Which City Car is the Best [Comparison] (ProPakistani, 2020-10-08)](https://propakistani.pk/2020/10/08/suzuki-cultus-vs-kia-picanto-which-city-car-is-the-best-comparison/) | ProPakistani | All rights reserved; facts paraphrased | 2026-12-03 | cars/suzuki-cultus.md |
+| [Suzuki Discontinues Swift and Suspends Cultus Bookings: Report (ProPakistani, 2021-09-06)](https://propakistani.pk/2021/09/06/suzuki-discontinues-swift-and-suspends-cultus-bookings-report/) | ProPakistani | All rights reserved; facts paraphrased | 2026-12-03 | cars/suzuki-swift.md |
 | [Suzuki Halts Alto Deliveries Due to a Mysterious Issue (ProPakistani, 2021-11-29)](https://propakistani.pk/2021/11/29/suzuki-halts-alto-deliveries-yet-again/) | ProPakistani | All rights reserved; facts paraphrased | 2026-12-03 | cars/suzuki-alto.md |
 | [Suzuki Launches Swift GL 'Limited Edition' in Pakistan (ProPakistani, 2022-10-13)](https://propakistani.pk/2022/10/13/suzuki-launches-swift-gl-limited-edition-in-pakistan/) | ProPakistani | All rights reserved; facts paraphrased | 2026-12-03 | cars/suzuki-swift.md |
 | [Suzuki Mehran: History of the Most Popular Car in Pakistan (ProPakistani, 2018-01-25)](https://propakistani.pk/2018/01/25/suzuki-mehran-history-popular-car-pakistan/) | ProPakistani | All rights reserved; facts paraphrased | 2026-12-03 | cars/suzuki-mehran.md |
@@ -103,4 +105,4 @@ market snapshot and cite no external source.
 | [Where used cars have more lasting value than money (The News, 2022-10-08)](https://www.thenews.com.pk/print/998131-where-used-cars-have-more-lasting-value-than-money) | The News International | All rights reserved; facts paraphrased | 2026-12-03 | cars/honda-civic.md, cars/toyota-corolla.md |
 | [Cumulative Toyota Production in Pakistan Reaches 500,000 Units (Toyota Motor Corporation, 2012-11-05)](https://global.toyota/en/detail/115612) | Toyota Motor Corporation | All rights reserved; facts paraphrased | 2026-12-03 | cars/daihatsu-cuore.md |
 
-88 sources across 17 documents.
+90 sources across 17 documents.

@@ -128,7 +128,7 @@ market snapshot are computed from data, not taken from these sources.
 | RS | 1.5 L L15BG turbo | 178 PS |
 
 - Wikipedia's Pakistan section calls the Standard and Oriel engine a turbo, but its own engine list shows the L15BJ without one [S7]. The Oriel and RS have a sunroof; at launch the RS alone had Honda Sensing [S7].
-- **Tenth generation (2016-2021) [S6]:** i-VTEC and i-VTEC Oriel with a 1.8-litre R18Z1 (140 hp, 174 Nm); VTEC Turbo, later RS and Turbo Oriel, with a 1.5-litre L15B7 turbo (174 hp, 220 Nm). All had a 7-speed CVT.
+- **Tenth generation (2016-2021) [S6]:** i-VTEC and i-VTEC Oriel with a 1.8-litre R18Z1 (140 hp, 174 Nm); VTEC Turbo, later RS and Turbo Oriel, with a 1.5-litre L15B7 turbo (174 hp, 220 Nm). Gearboxes: No reliable source found.
 - **Eighth generation [S4]:** 1.8-litre SOHC i-VTEC with a manual or automatic gearbox (the Prosmatec grades are automatic only). The Oriel added a sunroof, alloy wheels and leather seat covers.
 - **Seventh generation [S3]:** VTi with a D16W9 VTEC engine (130 hp); EXi with a non-VTEC D15Y3 (about 115-117 hp).
 - **Fifth generation [S2]:** 1.5-litre 16-valve carburettor engine with a 5-speed manual.

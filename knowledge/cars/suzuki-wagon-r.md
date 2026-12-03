@@ -67,8 +67,8 @@ market snapshot are computed from data, not taken from these sources.
 
 ## Overview
 
-- The Wagon R is a tall-roofed small hatchback. Pakistan's version was assembled in Karachi by Pak Suzuki from kits imported from Indonesia. It is based on the Indonesian Wagon R, with some features of the Indian one, such as its air-conditioning system [S1].
-- **Local Wagon R (2014-2025):** kits arrived from November 2013 and the car launched in April 2014 in three trims (VX, VXR, VXL) [S1][S3][S5]. The VX was dropped in 2016 [S1]. An AGS automatic VXL with a driver airbag was added in January 2020 [S1][S5].
+- The Wagon R is a tall-roofed small hatchback. Pak Suzuki assembled it in Pakistan from 2014 to 2025 [S3][S5].
+- **Local Wagon R (2014-2025):** launched in 2014 in three trims (VX, VXR, VXL); the base VX was later dropped [S3][S5]. An AGS automatic VXL with a driver airbag was added in January 2020 [S1][S5].
 - **End of sales:** Pak Suzuki permanently stopped bookings for all variants from 11 March 2025 and gave no official reason [S3][S4][S5]. Sales had fallen to 1,608 units in July 2024-February 2025, from 2,285 a year earlier [S4][S5]. In July 2025 company officials said the Wagon R would be phased out, with replacements under development [S6]. Wikipedia dates the discontinuation to March 2025 [S1] (uncited).
 - **Imported Wagon Rs:** Japanese Wagon Rs were among the used cars imported in 2017 [S7]. About a third of Wagon Rs in the market snapshot are imported, and these include hybrids (see Market snapshot).
 
@@ -78,7 +78,7 @@ market snapshot are computed from data, not taken from these sources.
 
 | Variant | Transmission | Notes |
 | ------- | ------------ | ----- |
-| VX (2014-2016) | 5-speed manual | base trim, dropped in 2016 [S1] |
+| VX | 5-speed manual | base trim, later dropped [S3][S5] |
 | VXR | 5-speed manual | [S1][S5] |
 | VXL | 5-speed manual | [S1][S5] |
 | VXL AGS (from 2020) | AGS automated manual | driver-side airbag [S1][S5] |

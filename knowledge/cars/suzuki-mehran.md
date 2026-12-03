@@ -58,7 +58,7 @@ market snapshot are computed from data, not taken from these sources.
 - The Mehran is a small 800 cc hatchback built by Pak Suzuki Motors. It is a rebadged second-generation Suzuki Alto, launched as the successor to the Suzuki FX [S1][S2][S3]. Wikipedia gives the base model as CA/CC71 in one article and CA/CB91 in another [S1][S2].
 - **Launch:** introduced in 1989 at about Rs 90,000 [S1][S4]. Another Wikipedia article says production began in 1988 under the Alto name, and the car was renamed Mehran in 1992 [S3].
 - **Updates:** minor facelifts in 1998 and 2004 [S3]. Fuel injection (EFI) arrived to meet Euro-II emission rules, dated 2012 in one place and 2013 in another [S3]. Until then it was described as possibly the last carburettor car still made anywhere [S3].
-- **End of production:** Pak Suzuki stopped taking bookings in April 2019 [S7], and production ended in March 2019. The eighth-generation Alto replaced it [S1][S2].
+- **End of production:** Pak Suzuki stopped taking bookings in April 2019 [S7]. The eighth-generation Alto replaced it [S2].
 - **Data note:** production ran 1988-2019 [S2], so snapshot listings with model years outside that range are likely data-entry errors.
 - **Local vs imported:** the Mehran was made only in Pakistan [S2].
 
@@ -125,7 +125,7 @@ Typical mileage by age:
 
 - **Very little safety equipment.** No airbags and no ABS [S5][S6]. A 2018 road-safety table showed the Pakistani Swift and Mehran without rear seat belts, seat-belt reminders or pretensioners [S6] (single source; it covered the two cars together). ProPakistani reported that the Mehran did not meet UN vehicle safety regulations [S6].
 - **Outdated design.** An analyst said a car unchanged since the 1980s could not have lasted longer [S7]. Profit described it as unsafe and poorly quality-controlled [S4] (opinion).
-- **No longer made.** Production ended in 2019 [S1], so every Mehran on sale is at least several years old.
+- **No longer made.** Bookings ended in 2019 [S7], so every Mehran on sale is at least several years old.
 - **Crash-test rating:** No reliable source found.
 - **Common mechanical faults:** No reliable source found.
 

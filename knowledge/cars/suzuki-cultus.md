@@ -76,7 +76,7 @@ market snapshot are computed from data, not taken from these sources.
 - In Pakistan the Cultus name covers two different hatchbacks from Pak Suzuki Motors: the old Cultus (2000-2016) and, since 2017, a rebadged second-generation Suzuki Celerio [S1][S2][S3].
 - **Before the hatchback:** the first-generation Cultus was sold as the Suzuki Khyber (1989-2000) [S1][S3]. The Cultus sedan was first imported as the Suzuki Sedan and then made locally as the Margalla until 1998 [S1][S3]. Local Margalla production began in 1991 according to one Wikipedia article and 1992 according to another [S1][S3].
 - **Old Cultus hatchback (2000-2016):** a five-door based on the second-generation Cultus. It started with a three-cylinder 1.0-litre engine, a factory CNG option came in 2002, and a major facelift in 2007 brought a fuel-injected 1.0-litre engine [S1] (single source). Production ended in late 2016, and Pak Suzuki stopped taking orders on 1 February 2017 [S1][S4]. Wikipedia says it was replaced because of poor sales and an outdated exterior [S2] (single source).
-- **Celerio-based Cultus (2017 onward):** launched in April 2017 (Wikipedia gives 22 April) [S1][S5]. ProPakistani described it as a renamed Celerio [S5].
+- **Celerio-based Cultus (2017 onward):** launched in April 2017 [S5]. ProPakistani described it as a renamed Celerio [S5].
 - **Local vs imported:** locally assembled [S2][S3]; the market snapshot shows a small imported share.
 - **Post-snapshot changes:** No reliable source found for a new Cultus model or facelift after 2025.
 

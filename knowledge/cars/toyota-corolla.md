@@ -112,6 +112,12 @@ sources:
     publisher: Profit by Pakistan Today
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
+  - id: S19
+    url: https://en.dailypakistan.com.pk/06-Oct-2026/toyota-ends-12-year-corolla-run-in-pakistan-then-gives-same-car-another-facelift
+    title: "Toyota ends 12-Year Corolla Run in Pakistan, then gives Same Car Another Facelift (Daily Pakistan, 2026-10-06)"
+    publisher: Daily Pakistan
+    license: All rights reserved; facts paraphrased
+    accessed: 2026-12-03
 ---
 
 # Toyota Corolla
@@ -125,12 +131,12 @@ market snapshot are computed from data, not taken from these sources.
 - **Imported era.** The E90 Corolla came in fully built from 1988 until May 1993. Most had the 1.3-litre 2E petrol engine. Reconditioned Japanese imports also arrived, some with diesel engines or converted to diesel, because diesel was the cheaper fuel at the time [S3].
 - **Local assembly** began in May 1993 with the seventh generation (E100) [S3]. The E100 and E120 generations both list Karachi (Toyota Indus) as an assembly plant [S5][S6]. Exact Pakistan launch and end dates for E100 and E120: No reliable source found.
 - **E140 generation:** launched in Pakistan in August 2008 in four trims (XLi, GLi, Altis and a diesel), facelifted in April 2011 [S2].
-- **E170 (eleventh generation):** launched in July 2014 and still the generation on sale in Pakistan. It was facelifted in 2018 and 2021, and again in October 2026 [S1]. The 1.3-litre versions were later discontinued, and five variants were on sale as of November 2025 [S1].
+- **E170 (eleventh generation):** launched in July 2014 and still the generation on sale in Pakistan. It was facelifted in 2021 [S1], and a further facelift was reported in October 2026 [S19]. The 1.3-litre versions were later discontinued, and five variants were on sale as of November 2025 [S1].
 - **Local vs imported:** most Corollas in the market snapshot are locally assembled; imported used Corollas (Japanese-market versions) are a minority (see Market snapshot). Profit's 2019 reporting names the Axio and Assista as examples of imported Corolla versions seen in Pakistan [S13] (single source).
 
 ## Variants and specs
 
-**Current range (E170, Toyota Indus page) [S7]:** the current range reflects the October 2026 facelift [S1]; listings in the 2025 market snapshot are all pre-facelift.
+**Current range (E170, Toyota Indus page) [S7]:** the current range reflects the October 2026 facelift [S19]; listings in the 2025 market snapshot are all pre-facelift.
 
 | Variant | Engine output | Transmission |
 | ------- | ------------- | ------------ |
@@ -249,6 +255,7 @@ Summary based on the sources above.
 - [S16] Dawn, "'On' the rise: car sales rev up (Dawn, 2020-10-05)", https://www.dawn.com/news/1583278, All rights reserved; facts paraphrased, accessed 2026-12-03.
 - [S17] Dawn, "New safety standards for vehicles enforced (Dawn, 2025-10-02)", https://www.dawn.com/news/1946041/new-safety-standards-for-vehicles-enforced, All rights reserved; facts paraphrased, accessed 2026-12-03.
 - [S18] Profit by Pakistan Today, "Pakistani vehicle makers comply with only 18 of 200 global safety standards, NA committee told (Profit, 2025-05-28)", https://profit.pakistantoday.com.pk/2025/05/28/pakistani-vehicle-makers-comply-with-only-18-of-200-global-safety-standards-na-committee-told/, All rights reserved; facts paraphrased, accessed 2026-12-03.
+- [S19] Daily Pakistan, "Toyota ends 12-Year Corolla Run in Pakistan, then gives Same Car Another Facelift (Daily Pakistan, 2026-10-06)", https://en.dailypakistan.com.pk/06-Oct-2026/toyota-ends-12-year-corolla-run-in-pakistan-then-gives-same-car-another-facelift, All rights reserved; facts paraphrased, accessed 2026-12-03.
 
 Wikipedia material is paraphrased from the articles above, licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/); attribution: Wikipedia contributors.
 <!-- sources:end -->
