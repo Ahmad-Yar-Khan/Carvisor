@@ -62,7 +62,7 @@ Source: PakWheels used-car dataset (61,919 raw rows; raw file in `data/raw/`, gi
 
 | File                      | Rows   | Purpose                                                                                        |
 | ------------------------- | ------ | ---------------------------------------------------------------------------------------------- |
-| `market_data.parquet`     | 58,881 | Pricing comparables → `market_comparables`                                                     |
+| `market_data.parquet`     | 58,857 | Pricing comparables → `market_comparables`                                                     |
 | `active_listings.parquet` | 3,004  | Snapshot listings the buyer agent searches → `listings` (read-only)                            |
 | `eval_holdout.parquet`    | 496    | Pricing agent test set (500 drawn; audit fixes, D34). **Never load into any table.**           |
 | `descriptions.jsonl`      | 3,004  | Synthetic seller descriptions (Gemini), used for semantic search and as ad-checker test inputs |
@@ -75,10 +75,11 @@ Key cleaning facts:
 - `is_price_outlier` (per variant group, D34), `is_mileage_suspect`, `dedup_group_id` are derived signals.
 - Market data has no junk prices or mileages and one row per relisting group (D34). Active listings are frozen: never change their membership or IDs.
 - Price date: `PRICE_DATE_YEAR = 2025` in `db/config.py`; reports quote `PRICE_BASIS` ("based on 2025 market data").
+- Car age is always `car_age(year)` in `db/config.py` (= 2025 - model year); no age column is stored (D35).
 - Owner names, listing URLs and PakWheels ad IDs are dropped from all outputs.
 - Embeddings: `gemini-embedding-2`, with a local cache so database resets cost no quota.
 
-Database tables (copilot scope, migrations 001-005): `users` (3 demo users, emails from `DEMO_EMAIL_ALLOWLIST`), `listings` (read-only snapshot, `listed_at` in late 2025), `market_comparables`, `knowledge_chunks` (embedded knowledge base, stable text ids), `saved_reports`, `audit_log`, `pending_approvals` (`action_type`, `target`, `payload`). Migrations are append-only: never edit an applied one.
+Database tables (copilot scope, migrations 001-006): `users` (3 demo users, emails from `DEMO_EMAIL_ALLOWLIST`), `listings` (read-only snapshot, `listed_at` in late 2025), `market_comparables`, `knowledge_chunks` (embedded knowledge base, stable text ids), `saved_reports`, `audit_log`, `pending_approvals` (`action_type`, `target`, `payload`). Migrations are append-only: never edit an applied one.
 
 ## Rules
 
@@ -111,11 +112,12 @@ Python 3.11+, LangGraph (Postgres checkpointer), MCP Python SDK, LangChain MCP a
 
 - [x] Phase 1a: data inspection, cleaning, split, 3,004 synthetic descriptions
 - [ ] Phase 1b: foundation
-  - [x] Git, Docker Compose (Postgres + pgvector, Redis), migrations, seed, 112 tests passing
-  - [ ] Embeddings (1,000 / 3,004)
+  - [x] Git, Docker Compose (Postgres + pgvector, Redis), migrations, seed, 113 tests passing
+  - [ ] Embeddings (2,000 / 3,004)
   - [x] Clean git history (raw CSV, parquet and .pyc removed from all commits; see D32)
   - [x] Rescope schema and seed to the copilot (migrations 004-005, D33; embeddings kept)
   - [x] Data audit fixes 3, 4, 5, 7 (D34; holdout 496); fix 1 dropped; fix 6 waits for the pricing agent
+  - [x] Small fixes: audit risk tiers read/write/external (migration 006, D36); car age from the 2025 price date (D35)
   - [ ] Ad-checker eval set: scam ads, clean ads, hard negatives, injection cases (fix 2: scam ads must not differ from real ads in writing style)
   - [ ] Knowledge base: car notes for the top ~25 models + scam-patterns guide, chunked and embedded
   - [ ] MCP servers: market, knowledge, users

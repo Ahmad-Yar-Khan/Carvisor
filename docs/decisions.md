@@ -257,3 +257,21 @@ Every significant choice: what was chosen, why, and what else was considered. Ne
 - **Known gap, not changed:** `car_age` still uses `REFERENCE_YEAR = 2026`. Aligning it with the 2025 price date would change `car_age` on every active listing, which the descriptions' facts depend on, and `is_mileage_suspect` on 4 of them. It needs its own decision, with a description re-check.
 - **Alternatives:** re-running the whole split with the new rules (cleaner, but it would replace active listings and orphan descriptions and embeddings); dropping the 32 junk active listings from comparables only (rejected: the instruction was to report, not change); refilling the holdout to 500 (not needed above 480).
 - **Fix 6** (a harder pricing eval slice) waits for the pricing agent.
+
+## Small fixes before the knowledge base
+
+### D35. Car age is always PRICE_DATE_YEAR - model year; no stored age column
+
+- **Chosen:** `db/config.py` has `car_age(year) = PRICE_DATE_YEAR - year` (a 2025 car is 0 years old). `preprocess.py` uses it for `is_mileage_suspect` and the junk rule "more than 100,000 km per year of age", and no longer writes a `car_age` column, so nothing can read a stale age. `REFERENCE_YEAR = 2026` is gone. This closes the known gap noted in D34.
+- **Effect on data:** active listings keep the same 3,004 IDs and every column except `is_mileage_suspect`, which flips to false on 4 listings (2024 cars with under 1,000 km are now 1 year old, below the 2-year threshold). All 3,004 descriptions re-merged with matching facts hashes; embeddings are unaffected (the flag is not in the embedding text). The per-year mileage rule is stricter for recent cars, so 24 more junk rows leave market data: **58,881 -> 58,857** (10 of them 2024 cars). The holdout is unchanged (496, same IDs).
+- **Exception, the description generator:** `generate_descriptions.py` uses age only to pick plausible seller remarks ("first owner" up to 15 years, "auction sheet available" for imports up to 6). Those remarks are part of each row's facts hash, and moving the base year to 2025 would change the hash of 300 of the 3,004 cached descriptions, so the next run would regenerate them and `--merge-only` would drop them. The generator derives age from `year` too, but with a frozen `DETAILS_AGE_BASE_YEAR = 2026`. It only affects which remark is offered, never a stated fact.
+- **Explicit ages in descriptions:** a scan of `descriptions.jsonl` for stated ages ("N years old", "N saal purani/purana", "age", "umar", months) found **0**. Only 4 descriptions say "Model year 20XX", which is the row's own year. Nothing was regenerated.
+- **Listing dates:** unchanged, still in the 60 days before 2025-12-31 (D33).
+- **Alternatives:** keeping `car_age` but recomputing it with 2025 (a stored copy can drift again, and the instruction was to stop relying on it); moving the generator to 2025 and regenerating 300 descriptions (costs quota and changes committed test inputs for no factual gain).
+
+### D36. audit_log.risk_tier is read / write / external (migration 006)
+
+- **Chosen:** migration 006 replaces the `risk_tier` check (`read`, `write`, `destructive`) with `read`, `write`, `external`, the gateway's tiers in CLAUDE.md. Applied migrations are never edited (D20), so it is a new migration. It rewrites no data: the gateway doesn't exist yet, so no row can hold `destructive`, and if one did the new constraint would fail and roll the migration back rather than guess a mapping.
+- **Why:** `destructive` came from the marketplace design (moderators deleting listings). In the copilot the risky calls are external actions (email, calendar invites), which need approval.
+- **Alternatives:** mapping `destructive` to `external` in place (no rows to map, and the meanings differ).
+

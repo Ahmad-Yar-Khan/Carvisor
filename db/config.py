@@ -21,6 +21,14 @@ MAX_HNSW_DIM = 2000  # pgvector's HNSW limit for the `vector` type
 PRICE_DATE_YEAR = 2025
 PRICE_BASIS = f"based on {PRICE_DATE_YEAR} market data"
 
+
+def car_age(year):
+    """Age in years at the price date: PRICE_DATE_YEAR - model year (a 2025 car is 0).
+
+    Works on an int or a pandas Series. Always derive age from `year` with this function;
+    no stored age column is kept, so age can't drift from the price date."""
+    return PRICE_DATE_YEAR - year
+
 DEFAULT_DEMO_EMAILS ="demo.ali@example.com,demo.sana@example.com,demo.bilal@example.com"
 
 

@@ -117,13 +117,13 @@ def test_valid_ranges_and_categories(data, name):
     df = data[name]
     assert df["year"].between(pp.YEAR_MIN, pp.YEAR_MAX).all()
     assert df["mileage_km"].between(pp.MILEAGE_MIN, pp.MILEAGE_MAX).all()
-    assert (df["car_age"] == pp.REFERENCE_YEAR - df["year"]).all()
+    assert "car_age" not in df.columns   # age is always derived: db.config.car_age(year)
     assert set(df["transmission"]) <= {"automatic", "manual"}
     assert set(df["assembly"]) <= {"local", "imported"}
     assert set(df["color_base"]) <= set(pp.COLOR_BASES)
     assert set(df["price_band"]) <= set(pp.PRICE_BAND_LABELS)
     assert "N/A" not in set(df["body_type"].dropna())
-    suspect = (df["car_age"] >= pp.SUSPECT_MIN_AGE) & (df["mileage_km"] < pp.SUSPECT_MILEAGE_KM)
+    suspect = (pp.car_age(df["year"]) >= pp.SUSPECT_MIN_AGE) & (df["mileage_km"] < pp.SUSPECT_MILEAGE_KM)
     assert (df["is_mileage_suspect"] == suspect).all()
 
 
@@ -246,6 +246,7 @@ def test_outliers_use_variant_group_with_fallback():
 def test_price_date_is_2025():
     from db import config
     assert config.PRICE_DATE_YEAR == 2025 and config.PRICE_BASIS == "based on 2025 market data"
+    assert config.car_age(2025) == 0 and config.car_age(2015) == 10
     report = PROCESSED / "data_report.md"
     if report.exists():
         assert "Price date: 2025" in report.read_text(encoding="utf-8")

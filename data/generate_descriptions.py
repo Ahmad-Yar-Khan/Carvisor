@@ -56,6 +56,12 @@ ACTIVE_PATH = PROCESSED / "active_listings.parquet"
 CACHE_PATH = PROCESSED / "descriptions.jsonl"
 
 SEED = 42
+# Base year for the age used ONLY to pick plausible seller remarks ("first owner" up to 15
+# years, "auction sheet" up to 6, ...). It is frozen at the year the 3,004 descriptions were
+# generated with: the picked remarks are part of each row's facts hash, so moving it to
+# PRICE_DATE_YEAR (2025) would invalidate 300 cached descriptions and force regeneration
+# (D35). Everywhere else, age is db.config.car_age(year) = PRICE_DATE_YEAR - year.
+DETAILS_AGE_BASE_YEAR = 2026
 PROMPT_VERSION = "v3"   # v2: details paraphrased, no generic praise; v3: dealers aren't owners
 DEFAULT_PROVIDER = "gemini"
 DEFAULT_MODELS = {"gemini": "gemini-3.5-flash-lite", "anthropic": "claude-haiku-5-5"}
@@ -165,7 +171,7 @@ def assign_style(listing_id: str) -> dict:
 
 def candidate_details(row: dict) -> list[tuple[str, str | None]]:
     """(detail, exclusivity group) pairs that are plausible for this row."""
-    age = row["car_age"]
+    age = DETAILS_AGE_BASE_YEAR - row["year"]   # not a stored column; see DETAILS_AGE_BASE_YEAR
     ev = row["fuel"] == "electric"
     registered = row["registered_in"] != "unregistered"
     imported = row["assembly"] == "imported"

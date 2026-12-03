@@ -38,14 +38,13 @@ log = logging.getLogger("preprocess")
 ROOT = Path(__file__).resolve().parent
 if str(ROOT.parent) not in sys.path:
     sys.path.insert(0, str(ROOT.parent))
-from db.config import PRICE_DATE_YEAR, PRICE_BASIS  # noqa: E402
+from db.config import PRICE_DATE_YEAR, PRICE_BASIS, car_age  # noqa: E402
 RAW_PATH = ROOT / "raw" / "pakwheels.csv"
 OUT_DIR = ROOT / "processed"
 
 SEED = 42
-REFERENCE_YEAR = 2026  # car_age = REFERENCE_YEAR - year (fixed, not "today", for idempotency)
 
-YEAR_MIN, YEAR_MAX = 1950, 2026
+YEAR_MIN, YEAR_MAX = 1950, PRICE_DATE_YEAR + 1   # next model year can be on sale early
 MILEAGE_MIN, MILEAGE_MAX = 0, 1_000_000
 ENGINE_CC_MIN, ENGINE_CC_MAX = 600, 8_000
 SUSPECT_MILEAGE_KM, SUSPECT_MIN_AGE = 1_000, 2
@@ -491,10 +490,9 @@ def clean(df: pd.DataFrame, ledger: Ledger) -> tuple[pd.DataFrame, pd.DataFrame]
     df["year"] = df["year"].astype("int64")
     df["price_pkr"] = df["price_pkr"].astype("int64")
     df["mileage_km"] = df["mileage_km"].astype("int64")
-    df["car_age"] = REFERENCE_YEAR - df["year"]
     df["price_lakh"] = (df["price_pkr"] / 100_000).round(2)
     df["price_band"] = price_band(df["price_lakh"])
-    df["is_mileage_suspect"] = (df["car_age"] >= SUSPECT_MIN_AGE) & (df["mileage_km"] < SUSPECT_MILEAGE_KM)
+    df["is_mileage_suspect"] = (car_age(df["year"]) >= SUSPECT_MIN_AGE) & (df["mileage_km"] < SUSPECT_MILEAGE_KM)
 
     # Looser "same physical car" key, used so relistings (e.g. same car at a new price)
     # cannot be split across holdout and market data.
@@ -538,7 +536,7 @@ def junk_rules(df: pd.DataFrame) -> pd.DataFrame:
     grouped = df.groupby(keys)["price_pkr"]
     ratio = df["price_pkr"] / grouped.transform("median")
     km = df["mileage_km"]
-    age = (REFERENCE_YEAR - df["year"]).clip(lower=1)
+    age = car_age(df["year"]).clip(lower=1)
     return pd.DataFrame({
         "price_vs_median": (grouped.transform("size") >= JUNK_PRICE_MIN_GROUP)
                            & ((ratio < JUNK_PRICE_RATIO_LOW) | (ratio > JUNK_PRICE_RATIO_HIGH)),
@@ -788,14 +786,14 @@ def apply_market_fixes(clean_df: pd.DataFrame, holdout_idx: pd.Index, active_idx
 
 
 OUTPUT_COLUMNS = [
-    "listing_id", "name", "make", "model", "variant", "year", "car_age",
+    "listing_id", "name", "make", "model", "variant", "year",
     "price_pkr", "price_lakh", "price_band", "is_price_outlier",
     "mileage_km", "is_mileage_suspect", "fuel", "transmission", "engine_cc", "battery_kwh",
     "assembly", "body_type", "color_raw", "color_base", "city", "registered_in",
     "features", "dedup_group_id",
 ]
 REQUIRED_COLUMNS = [
-    "listing_id", "name", "make", "model", "year", "car_age", "price_pkr", "price_lakh",
+    "listing_id", "name", "make", "model", "year", "price_pkr", "price_lakh",
     "price_band", "is_price_outlier", "mileage_km", "is_mileage_suspect", "fuel", "transmission",
     "assembly", "color_raw", "color_base", "city", "registered_in", "features", "dedup_group_id",
 ]
@@ -920,8 +918,9 @@ def write_report(path: Path, ledger: Ledger, clean_df: pd.DataFrame,
     add(f"- Kept {YEAR_MIN}-{YEAR_MAX}; 1950s-60s classics kept. Dropped: "
         + ", ".join(f"{r.nam} ({r.Year})" for r in ledger.drops.get("drop_year_range", pd.DataFrame(
             columns=["nam", "Year"])).itertuples()) + ".")
-    add(f"- The trailing year is stripped from the name. `car_age` = {REFERENCE_YEAR} - year. "
-        f"{REFERENCE_YEAR} is a fixed constant, so the output does not change with the run date.\n")
+    add(f"- The trailing year is stripped from the name. No age column is stored: age = "
+        f"{PRICE_DATE_YEAR} (the price date) - year, from `car_age()` in `db/config.py`, so it "
+        "never depends on the run date.\n")
 
     add("### Name parsing (make / model / variant)\n")
     add("- Every listing URL contains a make-model slug, e.g. `/used-cars/suzuki-wagon-r-2019-for-sale-in-...`. "
@@ -965,7 +964,7 @@ def write_report(path: Path, ledger: Ledger, clean_df: pd.DataFrame,
 
     add("### Mileage\n")
     add(f"- No rows outside {MILEAGE_MIN:,}-{MILEAGE_MAX:,} km. Low-mileage rows are kept.")
-    add(f"- `is_mileage_suspect` = car_age >= {SUSPECT_MIN_AGE} and mileage_km < {SUSPECT_MILEAGE_KM:,}: "
+    add(f"- `is_mileage_suspect` = age >= {SUSPECT_MIN_AGE} and mileage_km < {SUSPECT_MILEAGE_KM:,}: "
         f"**{int(clean_df['is_mileage_suspect'].sum()):,}** rows "
         f"({int(active['is_mileage_suspect'].sum())} in active listings, "
         f"{int(hold['is_mileage_suspect'].sum())} in holdout).\n")

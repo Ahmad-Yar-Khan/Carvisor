@@ -29,7 +29,7 @@ CITIES = {"Lahore", "Karachi", "Islamabad", "Rawalpindi", "Peshawar", "Faisalaba
 def make_row(**overrides) -> dict:
     row = {
         "listing_id": "ML-test", "name": "Toyota Corolla GLi 1.3 VVTi", "make": "Toyota",
-        "model": "Corolla", "variant": "GLi 1.3 VVTi", "year": 2016, "car_age": 10,
+        "model": "Corolla", "variant": "GLi 1.3 VVTi", "year": 2016,
         "price_pkr": 3_486_000, "price_lakh": 34.86, "mileage_km": 99_000,
         "transmission": "manual", "fuel": "petrol", "engine_cc": 1300, "battery_kwh": None,
         "assembly": "local", "body_type": "Sedan", "color_raw": "Silver", "city": "Lahore",
@@ -75,7 +75,7 @@ def test_details_never_contradict_the_row(active_rows):
             assert "fresh import, not yet registered" not in details
         if row["fuel"] == "electric":
             assert not any("engine" in d or d == "battery recently replaced" for d in details)
-        if row["car_age"] > 15:
+        if gd.DETAILS_AGE_BASE_YEAR - row["year"] > 15:
             assert "first owner" not in details
         if row["assembly"] == "local":
             assert "auction sheet available" not in details

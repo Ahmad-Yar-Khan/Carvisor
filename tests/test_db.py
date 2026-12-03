@@ -103,6 +103,17 @@ def test_knowledge_chunks_schema(conn):
     assert dim == config.embed_dim()
 
 
+def test_audit_log_risk_tiers(conn):
+    for tier in ("read", "write", "external"):
+        with conn.transaction(force_rollback=True):
+            conn.execute("INSERT INTO audit_log (agent, tool, risk_tier, decision) "
+                         "VALUES ('buyer', 'market.search_listings', %s, 'allow')", (tier,))
+    with pytest.raises(psycopg.errors.CheckViolation):
+        with conn.transaction():
+            conn.execute("INSERT INTO audit_log (agent, tool, risk_tier, decision) "
+                         "VALUES ('buyer', 'x', 'destructive', 'allow')")
+
+
 def test_pending_approvals_has_action_columns(conn):
     assert {"action_type", "target", "payload"} <= columns(conn, "pending_approvals")
     with pytest.raises(psycopg.errors.CheckViolation):
