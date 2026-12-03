@@ -130,7 +130,7 @@ market snapshot are computed from data, not taken from these sources.
 
 ## Variants and specs
 
-**Current range (E170, Toyota Indus page) [S7]:**
+**Current range (E170, Toyota Indus page) [S7]:** the current range reflects the October 2026 facelift [S1]; listings in the 2025 market snapshot are all pre-facelift.
 
 | Variant | Engine output | Transmission |
 | ------- | ------------- | ------------ |
@@ -154,8 +154,9 @@ Computed from the Mandi AI market snapshot: 6,918 Toyota Corolla listings in the
 - **Average yearly depreciation:** about 7.4% per year of age, from a fit of median price against age over model years 2010-2025 (16 model years, 4,825 listings). Generation and variant changes are mixed in, so treat it as a rough guide.
 - **Assembly:** local 90.6%, imported 9.4%.
 - **Transmission:** manual 57.5%, automatic 42.5%.
-- **Fuel:** petrol 95.4%, diesel 3.2%, cng 0.9%, hybrid 0.4%, lpg 0.1%.
+- **Fuel:** petrol 95.4%, diesel 3.2%, CNG 0.9%, hybrid 0.4%, LPG 0.1%.
 - **Top cities:** Karachi 16.4%, Lahore 13.4%, Islamabad 13.1%, Peshawar 5.9%, Rawalpindi 5.8%.
+- **Mileage caveat:** cars aged 21+ years show a lower median mileage than cars aged 16-20. Possible causes are odometer rollover, tampering or data-entry errors, so treat stated mileages on older cars with caution.
 
 Median price by model year (model years with at least 10 listings, most recent 15 shown):
 
@@ -219,6 +220,8 @@ Typical mileage by age:
 - **New-car premiums and waiting times:** at times of high demand, new Corollas have carried delivery premiums over list price [S16], and new-car buyers in Pakistan have waited up to a year for delivery [S15]. That pushes up the price of nearly new used cars.
 
 ## Who it suits
+
+Summary based on the sources above.
 
 - **Buyers who care about resale value and easy servicing.** These are the reasons reported for Toyota's resale strength [S12][S15].
 - **Families who want a sedan with modern basic safety equipment** should look at E170 Altis variants rather than base XLi trims. The current range lists dual airbags, ABS and stability control [S7], which base trims of older Corollas lacked [S1][S2].

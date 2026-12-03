@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "data"))
 sys.path.insert(0, str(ROOT))
 import build_market_facts as bmf  # noqa: E402
+import build_sources  # noqa: E402
 
 needs_market = pytest.mark.skipif(not bmf.MARKET_PATH.exists(),
                                   reason="market_data.parquet not built (run data/preprocess.py)")
@@ -95,3 +96,38 @@ def test_sources_md_lists_every_note_source():
             assert s["url"] in sources_md, (path.name, s["url"])
             assert s["license"] and s["accessed"]
             assert "pakwheels" not in s["url"].lower()
+
+
+def test_fuel_labels_and_mileage_caveat():
+    facts = bmf.model_facts(toy_market(), "Toyota", "Corolla")
+    facts["fuel_pct"] = {"petrol": 90.0, "cng": 8.0, "lpg": 2.0}
+    facts["mileage_by_age"] = [
+        {"ages": "0-2", "listings": 50, "median_km": 10_000, "p25_km": 1, "p75_km": 2},
+        {"ages": "3-5", "listings": 50, "median_km": 50_000, "p25_km": 1, "p75_km": 2},
+        {"ages": "6-10", "listings": 50, "median_km": 40_000, "p25_km": 1, "p75_km": 2}]
+    text = bmf.render_section(facts)
+    assert "CNG 8%" in text and "LPG 2%" in text and "cng" not in text
+    assert "cars aged 6-10 years show a lower median mileage than cars aged 3-5" in text
+    facts["mileage_by_age"][2]["median_km"] = 90_000
+    assert "Mileage caveat" not in bmf.render_section(facts)
+
+
+def test_sources_md_is_current():
+    assert build_sources.main(["--check"]) == 0
+
+
+def test_note_template():
+    """Every car note has the approved frontmatter and sections, in order."""
+    sections = ["Overview", "Variants and specs", "Market snapshot (2025)", "Strengths",
+                "Weaknesses and common issues", "Ownership", "Who it suits", "Sources"]
+    for path in (ROOT / "knowledge" / "cars").glob("*.md"):
+        text = path.read_text(encoding="utf-8")
+        fm = yaml.safe_load(text.split("---")[1])
+        assert {"make", "model", "years_covered", "review_status", "sources"} <= set(fm), path.name
+        assert fm["review_status"] in {"draft", "reviewed"}
+        assert re.findall(r"^## (.+)$", text, flags=re.M) == sections, path.name
+        assert "Summary based on the sources above." in text.split("## Who it suits")[1]
+        ids = {s["id"] for s in fm["sources"]}
+        cited = set(re.findall(r"\[(S\d+)\]", text.split("## Sources")[0]))
+        assert cited <= ids, (path.name, cited - ids)
+        assert ids <= cited, (path.name, "sources never cited", ids - cited)

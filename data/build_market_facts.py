@@ -119,8 +119,18 @@ def model_facts(market: pd.DataFrame, make: str, model: str) -> dict:
     }
 
 
-def _pct_list(d: dict[str, float]) -> str:
-    return ", ".join(f"{k} {v:g}%" for k, v in d.items())
+FUEL_LABELS = {"cng": "CNG", "lpg": "LPG"}
+
+
+def _pct_list(d: dict[str, float], labels: dict[str, str] | None = None) -> str:
+    labels = labels or {}
+    return ", ".join(f"{labels.get(k, k)} {v:g}%" for k, v in d.items())
+
+
+def mileage_inversions(bands: list[dict]) -> list[tuple[str, str]]:
+    """(younger, older) age-band pairs where the older band has the LOWER median mileage."""
+    return [(a["ages"], b["ages"]) for a, b in zip(bands, bands[1:])
+            if b["median_km"] < a["median_km"]]
 
 
 def render_section(f: dict) -> str:
@@ -146,8 +156,15 @@ def render_section(f: dict) -> str:
     lines += [
         f"- **Assembly:** {_pct_list(f['assembly_pct'])}.",
         f"- **Transmission:** {_pct_list(f['transmission_pct'])}.",
-        f"- **Fuel:** {_pct_list(f['fuel_pct'])}.",
+        f"- **Fuel:** {_pct_list(f['fuel_pct'], FUEL_LABELS)}.",
         "- **Top cities:** " + ", ".join(f"{c['city']} {c['pct']:g}%" for c in f["top_cities"]) + ".",
+    ]
+    for younger, older in mileage_inversions(f["mileage_by_age"]):
+        lines.append(
+            f"- **Mileage caveat:** cars aged {older} years show a lower median mileage than cars "
+            f"aged {younger}. Possible causes are odometer rollover, tampering or data-entry "
+            "errors, so treat stated mileages on older cars with caution.")
+    lines += [
         "",
         f"Median price by model year (model years with at least {MIN_YEAR_ROWS} listings, most "
         f"recent {MAX_YEARS_SHOWN} shown):",
