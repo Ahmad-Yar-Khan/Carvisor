@@ -6,3 +6,4 @@ openai>=3.60       # Gemini via its OpenAI-compatible endpoint (descriptions)
 anthropic>=2.15    # optional: only for MANDI_LLM_PROVIDER=anthropic
 psycopg[binary]>=3.2   # Postgres driver (db/, data/seed.py, data/embed.py)
 google-genai>=1.30     # Gemini embeddings (data/embed.py)
+pyyaml>=6.0            # knowledge-base frontmatter and model list; gateway policies

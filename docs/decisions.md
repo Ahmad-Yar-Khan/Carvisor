@@ -268,10 +268,21 @@ Every significant choice: what was chosen, why, and what else was considered. Ne
 - **Explicit ages in descriptions:** a scan of `descriptions.jsonl` for stated ages ("N years old", "N saal purani/purana", "age", "umar", months) found **0**. Only 4 descriptions say "Model year 20XX", which is the row's own year. Nothing was regenerated.
 - **Listing dates:** unchanged, still in the 60 days before 2025-12-31 (D33).
 - **Alternatives:** keeping `car_age` but recomputing it with 2025 (a stored copy can drift again, and the instruction was to stop relying on it); moving the generator to 2025 and regenerating 300 descriptions (costs quota and changes committed test inputs for no factual gain).
+- **Approved** (2026-12-03): the generator's base year stays at 2026, because it only affects which remark is offered, not any stated fact.
 
 ### D36. audit_log.risk_tier is read / write / external (migration 006)
 
 - **Chosen:** migration 006 replaces the `risk_tier` check (`read`, `write`, `destructive`) with `read`, `write`, `external`, the gateway's tiers in CLAUDE.md. Applied migrations are never edited (D20), so it is a new migration. It rewrites no data: the gateway doesn't exist yet, so no row can hold `destructive`, and if one did the new constraint would fail and roll the migration back rather than guess a mapping.
 - **Why:** `destructive` came from the marketplace design (moderators deleting listings). In the copilot the risky calls are external actions (email, calendar invites), which need approval.
 - **Alternatives:** mapping `destructive` to `external` in place (no rows to map, and the meanings differ).
+
+## Knowledge base
+
+### D37. Car notes for 26 models; other models get market facts only
+
+- **Chosen:** car notes for 26 models, listed in `knowledge/models.yaml`: the top 25 make+model combinations in `market_data.parquet` by listing count (58,857 rows), minus Suzuki Khyber, plus Toyota Fortuner (#27) and Hyundai Tucson (#31). Together they cover about 72% of market data.
+- **Why:** Khyber's last model year is 2000, so few buyers will ask about it and there is little to source. Fortuner and Tucson are common SUV asks and were already treated as popular models when the active listings were drawn. Santro (to 2014) and Cuore (to 2012) stay. They are still frequent cheap buys, and Wikipedia-based notes are acceptable for discontinued models.
+- **Thin sources:** for Japanese imports with few English sources on Pakistani ownership (Passo, Dayz, Mira, ...), the note says "No reliable source found". It never fills the gap from model memory.
+- **Models without a note:** the buyer and pricing agents still get market facts for any make and model from the `market` MCP server (`get_price_stats`, `get_comparables`, `search_listings`). Only qualitative claims (strengths, weaknesses, ownership, who it suits) depend on the knowledge base. With no note, the agent says the knowledge base has nothing on that model instead of listing pros and cons (grounded-claims rule).
+- **Alternatives:** strictly the top 25 (keeps Khyber, drops two SUVs buyers often ask about); top 30 (more notes to source and review, mostly low-volume models with thin sources).
 

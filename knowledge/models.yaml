@@ -1,0 +1,33 @@
+# Car models with a knowledge-base note (D37).
+# Chosen from the top 25 make+model combinations in market_data.parquet by listing count
+# (data/processed, 58,857 rows), minus Suzuki Khyber (last model year 2000), plus Toyota
+# Fortuner (#27) and Hyundai Tucson (#31). `listings` is the market_data count at selection
+# time, for reference only; data/build_market_facts.py recomputes all numbers.
+# Note file: knowledge/cars/<slug>.md
+models:
+  - {make: Toyota, model: Corolla, slug: toyota-corolla, rank: 1, listings: 6918}
+  - {make: Honda, model: Civic, slug: honda-civic, rank: 2, listings: 4979}
+  - {make: Suzuki, model: Mehran, slug: suzuki-mehran, rank: 3, listings: 4413}
+  - {make: Suzuki, model: Alto, slug: suzuki-alto, rank: 4, listings: 4147}
+  - {make: Honda, model: City, slug: honda-city, rank: 5, listings: 3372}
+  - {make: Suzuki, model: Cultus, slug: suzuki-cultus, rank: 6, listings: 3289}
+  - {make: Suzuki, model: Wagon R, slug: suzuki-wagon-r, rank: 7, listings: 1521}
+  - {make: Toyota, model: Vitz, slug: toyota-vitz, rank: 8, listings: 1420}
+  - {make: Daihatsu, model: Mira, slug: daihatsu-mira, rank: 9, listings: 1090}
+  - {make: Suzuki, model: Bolan, slug: suzuki-bolan, rank: 10, listings: 1028}
+  - {make: Suzuki, model: Swift, slug: suzuki-swift, rank: 11, listings: 1021}
+  - {make: Toyota, model: Passo, slug: toyota-passo, rank: 12, listings: 821}
+  - {make: Toyota, model: Raize, slug: toyota-raize, rank: 13, listings: 790}
+  - {make: Toyota, model: Prado, slug: toyota-prado, rank: 14, listings: 764}
+  - {make: Honda, model: Vezel, slug: honda-vezel, rank: 15, listings: 748}
+  - {make: Daihatsu, model: Cuore, slug: daihatsu-cuore, rank: 16, listings: 732}
+  - {make: Toyota, model: Prius, slug: toyota-prius, rank: 17, listings: 683}
+  - {make: Toyota, model: Hilux, slug: toyota-hilux, rank: 18, listings: 662}
+  - {make: Toyota, model: Land Cruiser, slug: toyota-land-cruiser, rank: 19, listings: 643}
+  - {make: Toyota, model: Aqua, slug: toyota-aqua, rank: 20, listings: 630}
+  - {make: Kia, model: Sportage, slug: kia-sportage, rank: 21, listings: 614}
+  - {make: Toyota, model: Yaris Sedan, slug: toyota-yaris-sedan, rank: 22, listings: 546}
+  - {make: Hyundai, model: Santro, slug: hyundai-santro, rank: 23, listings: 529}
+  - {make: Nissan, model: Dayz, slug: nissan-dayz, rank: 24, listings: 524}
+  - {make: Toyota, model: Fortuner, slug: toyota-fortuner, rank: 27, listings: 405}
+  - {make: Hyundai, model: Tucson, slug: hyundai-tucson, rank: 31, listings: 352}
