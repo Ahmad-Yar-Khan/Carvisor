@@ -78,7 +78,7 @@ def test_listings_are_read_only_snapshot_rows(conn):
 
 
 def test_demo_users_use_allowlisted_emails(conn):
-    assert columns(conn, "users") == {"id", "name", "email", "city", "created_at"}
+    assert columns(conn, "users") == {"id", "name", "email", "city", "created_at", "preferences"}
     emails = [r[0] for r in conn.execute("SELECT email FROM users ORDER BY id")]
     allow = set(config.demo_emails())
     assert emails and all(e in allow for e in emails)

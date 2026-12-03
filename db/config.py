@@ -51,6 +51,16 @@ def database_url() -> str:
     return os.environ.get("DATABASE_URL") or DEFAULT_DATABASE_URL
 
 
+DEFAULT_READONLY_DATABASE_URL = "postgresql://mandi_readonly:mandi_readonly@localhost:5432/mandi"
+
+
+def readonly_database_url() -> str:
+    """Connection for the market and knowledge MCP servers: the mandi_readonly role
+    (migration 008), which can SELECT only non-label columns."""
+    load_env()
+    return os.environ.get("READONLY_DATABASE_URL") or DEFAULT_READONLY_DATABASE_URL
+
+
 def embed_model() -> str:
     load_env()
     return os.environ.get("MANDI_EMBED_MODEL") or DEFAULT_EMBED_MODEL

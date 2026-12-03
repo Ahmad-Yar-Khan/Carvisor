@@ -364,3 +364,26 @@ Every significant choice: what was chosen, why, and what else was considered. Ne
     - Ranking uses `ts_rank_cd` with length normalisation (flag 1). Without it, long chunks that repeat one word (e.g. "accident" in the import notes) tied at the top and buried short, focused chunks such as look-alikes.
     - Query vectors go into the same local cache. Without an embedding (no key, or the quota is used up), search falls back to full-text only.
 - **Alternatives:** fixed-size token windows (cut bullets and citations apart); storing every source of the document on every chunk (agents would cite sources the chunk doesn't support); the `english` text-search configuration (rejected in D23 for Roman Urdu); a separate reranker now (planned for the buyer agent's listing search; not needed for 214 chunks yet).
+
+### D45. Read-only database role for the market and knowledge MCP servers
+
+- **Chosen:** migration 008 creates `mandi_readonly`, a login role with SELECT on `listings`, `market_comparables` and `knowledge_chunks` only, granted **column by column**.
+  - `market_comparables.is_price_outlier` is not granted, so the no-leakage rule is enforced by Postgres itself. Any SQL the market server runs, buggy or not, gets "permission denied" if it touches the label, including `SELECT *`. `dedup_group_id` is in no table; if a later migration adds it, the role still can't read it, because new columns are never granted implicitly.
+  - The role has no access to `users`, `saved_reports`, `audit_log` or `pending_approvals`, and `default_transaction_read_only = on` makes every transaction read-only.
+  - `REVOKE CREATE ON SCHEMA public FROM PUBLIC`: `migrate.py --reset` recreates `public` with ALL for PUBLIC, which would let the role create tables.
+  - Roles are cluster-wide, so `--reset` keeps the role; creation is guarded by `IF NOT EXISTS` and the grants are re-applied on every migrate.
+  - The password (`mandi_readonly`) is a local-development default, like `mandi`/`mandi` in docker-compose; servers read `READONLY_DATABASE_URL`. Outside local development, change it with `ALTER ROLE`.
+  - The MCP server tests connect as this role against a test schema with the same column grants, so a tool that reads a label fails its test.
+- **Alternatives:** a view per table without the label columns (works, but the base tables stay readable to the same connection); filtering in application code only (one forgotten column list leaks the label); one database user for everything (simplest, but nothing stops a read tool from reading labels or writing).
+
+### D46. MCP servers: SDK version, tool shapes, preferences storage
+
+- **Chosen:**
+  - **SDK:** the official MCP Python SDK, pinned `mcp>=1.24,<2`, using `FastMCP`. mcp 2.x renamed FastMCP to `MCPServer`, and `langchain-mcp-adapters` (needed for the agents in Phase 2) still requires `mcp<2`. stdio transport only.
+  - **Three servers** in `mcp_servers/{market,knowledge,users}/server.py`. One short-lived database connection per tool call: simple, and fast enough locally. Read tools are annotated `readOnlyHint=true`, write tools `readOnlyHint=false`.
+  - **Errors:** expected problems raise `ToolError` with one plain sentence ("No user with id 7."). Anything else is logged to stderr with its traceback and returned as a one-line "Internal error (<type>)". stdout is reserved for the protocol, so the embedder's retry messages are redirected to stderr.
+  - **market:** every response has `data_as_of: "2025 market snapshot"`. `search_listings` uses SQL filters plus optional keyword full-text (`plainto_tsquery`); no vector search yet. Results never include the synthetic description. `get_comparables` widens until it has 5 matches: model year ±1, then ±2, then without the city, and returns the steps it applied. Transmission is never relaxed.
+  - **knowledge:** search reuses `rag/search_knowledge.py`. It runs text-only, and says so in `search_mode`, when no chunk has an embedding or the query can't be embedded. Sources are cut down to id, title, publisher and date. `search_scam_patterns` adds the "Legitimate look-alikes" chunk of every matched pattern, so the ad checker always sees the honest explanation next to the red flag.
+  - **Preferences** are stored in a new `users.preferences` jsonb column (migration 009), validated by a typed `Preferences` model (budget, cities, makes, models, body types, transmission, fuel, year, mileage, notes; extra keys rejected). `save_preferences` merges: fields not passed keep their value. `get_preferences` never returns the user's name or email.
+  - The users server connects as the owner role for now. A narrower write role belongs with the policy gateway (Phase 4).
+- **Alternatives:** mcp 2.x (would block `langchain-mcp-adapters`); a separate `user_preferences` table (one more table for one JSON value per user); free-form preference dicts (the model could store anything, including personal data); a long-lived connection pool (not needed at this scale).
