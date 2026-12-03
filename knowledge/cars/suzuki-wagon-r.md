@@ -1,0 +1,177 @@
+---
+make: Suzuki
+model: Wagon R
+years_covered: "1995-2025 in the market snapshot; notes cover the locally assembled Wagon R (2014-2025) and imported Japanese Wagon Rs"
+review_status: draft
+sources:
+  - id: S1
+    url: https://en.wikipedia.org/wiki/Maruti_Suzuki_Wagon_R
+    title: "Maruti Suzuki Wagon R"
+    publisher: Wikipedia
+    license: CC BY-SA 4.0
+    accessed: 2026-12-03
+  - id: S2
+    url: https://en.wikipedia.org/wiki/Pak_Suzuki_Motors
+    title: "Pak Suzuki Motors"
+    publisher: Wikipedia
+    license: CC BY-SA 4.0
+    accessed: 2026-12-03
+  - id: S3
+    url: https://propakistani.pk/2025/03/12/pak-suzuki-stops-wagon-r-bookings-permanently/
+    title: "Pak Suzuki Stops Wagon R Bookings Permanently (ProPakistani, 2025-03-12)"
+    publisher: ProPakistani
+    license: All rights reserved; facts paraphrased
+    accessed: 2026-12-03
+  - id: S4
+    url: https://www.dawn.com/news/1897563
+    title: "WagonR booking suspended (Dawn, 2025-03-13)"
+    publisher: Dawn
+    license: All rights reserved; facts paraphrased
+    accessed: 2026-12-03
+  - id: S5
+    url: https://tribune.com.pk/story/2533892/wagon-r-bookings-permanently-suspended-by-pak-suzuki
+    title: "Wagon R bookings permanently suspended by Pak Suzuki (Express Tribune, 2025-03-12)"
+    publisher: The Express Tribune
+    license: All rights reserved; facts paraphrased
+    accessed: 2026-12-03
+  - id: S6
+    url: https://profit.pakistantoday.com.pk/2025/07/15/pak-suzuki-sounds-alarm-on-tariff-cuts-warns-of-irreversible-damage-to-local-auto-industry/
+    title: "Pak Suzuki sounds alarm on tariff cuts, warns of 'Irreversible' damage to local auto industry (Profit, 2025-07-15)"
+    publisher: Profit by Pakistan Today
+    license: All rights reserved; facts paraphrased
+    accessed: 2026-12-03
+  - id: S7
+    url: https://www.dawn.com/news/1385303
+    title: "Imports of used cars in Pakistan jump 70pc (Dawn, 2018-01-26)"
+    publisher: Dawn
+    license: All rights reserved; facts paraphrased
+    accessed: 2026-12-03
+  - id: S8
+    url: https://profit.pakistantoday.com.pk/2020/09/05/will-chinese-cars-beat-out-the-big-three-dont-bet-on-it
+    title: "Will Chinese cars beat out the Big Three? Don't bet on it. (Profit, 2020-09-05)"
+    publisher: Profit by Pakistan Today
+    license: All rights reserved; facts paraphrased
+    accessed: 2026-12-03
+  - id: S9
+    url: https://www.dawn.com/news/1946041/new-safety-standards-for-vehicles-enforced
+    title: "New safety standards for vehicles enforced (Dawn, 2025-10-02)"
+    publisher: Dawn
+    license: All rights reserved; facts paraphrased
+    accessed: 2026-12-03
+---
+
+# Suzuki Wagon R
+
+Citations in square brackets refer to the Sources list at the end. Prices and shares in the
+market snapshot are computed from data, not taken from these sources.
+
+## Overview
+
+- The Wagon R is a tall-roofed small hatchback. Pakistan's version was assembled in Karachi by Pak Suzuki from kits imported from Indonesia. It is based on the Indonesian Wagon R, with some features of the Indian one, such as its air-conditioning system [S1].
+- **Local Wagon R (2014-2025):** kits arrived from November 2013 and the car launched in April 2014 in three trims (VX, VXR, VXL) [S1][S3][S5]. The VX was dropped in 2016 [S1]. An AGS automatic VXL with a driver airbag was added in January 2020 [S1][S5].
+- **End of sales:** Pak Suzuki permanently stopped bookings for all variants from 11 March 2025 and gave no official reason [S3][S4][S5]. Sales had fallen to 1,608 units in July 2024-February 2025, from 2,285 a year earlier [S4][S5]. In July 2025 company officials said the Wagon R would be phased out, with replacements under development [S6]. Wikipedia dates the discontinuation to March 2025 [S1] (uncited).
+- **Imported Wagon Rs:** Japanese Wagon Rs were among the used cars imported in 2017 [S7]. About a third of Wagon Rs in the market snapshot are imported, and these include hybrids (see Market snapshot).
+
+## Variants and specs
+
+**Local Wagon R:**
+
+| Variant | Transmission | Notes |
+| ------- | ------------ | ----- |
+| VX (2014-2016) | 5-speed manual | base trim, dropped in 2016 [S1] |
+| VXR | 5-speed manual | [S1][S5] |
+| VXL | 5-speed manual | [S1][S5] |
+| VXL AGS (from 2020) | AGS automated manual | driver-side airbag [S1][S5] |
+
+- **Engine:** 996 cc K10B three-cylinder petrol, shared with the Cultus [S2].
+- **Airbags and ABS:** the 2020 AGS version added a driver airbag [S1][S5]. For other variants, and ABS on any variant: No reliable source found.
+- **Prices:** at launch VX Rs 899,000, VXR Rs 1,049,000 and VXL Rs 1,089,000; the AGS was Rs 1,890,000 in 2020. Latest reported prices before the end of sales were VXR Rs 3,214,000, VXL Rs 3,412,000 and AGS Rs 3,741,000 [S5].
+- **Imported Wagon Rs:** specs of the Japanese versions: No reliable source found in this note's sources.
+- **Fuel economy:** No reliable source found.
+
+## Market snapshot (2025)
+
+<!-- market-facts:begin (generated by data/build_market_facts.py; do not edit by hand) -->
+Computed from the Mandi AI market snapshot: 1,521 Suzuki Wagon R listings in the PakWheels used-car data, prices based on 2025 market data. These are snapshot figures, not live ads. Ages are 2025 minus the model year.
+
+- **Listings:** 1,521 (model years 1995-2025); overall median price 24.5 lakh.
+- **Average yearly depreciation:** about 5.1% per year of age, from a fit of median price against age over model years 2012-2024 (13 model years, 1,462 listings). Generation and variant changes are mixed in, so treat it as a rough guide.
+- **Assembly:** local 67.3%, imported 32.7%.
+- **Transmission:** manual 63.1%, automatic 36.9%.
+- **Fuel:** petrol 86.8%, hybrid 13.2%.
+- **Top cities:** Lahore 24%, Karachi 14.2%, Islamabad 13.9%, Rawalpindi 6.4%, Faisalabad 5.2%.
+
+Median price by model year (model years with at least 10 listings, most recent 15 shown):
+
+| Model year | Listings | Median price (lakh) | Median mileage (km) |
+| ---------- | -------- | ------------------- | ------------------- |
+| 2024 | 25 | 35 | 18,000 |
+| 2023 | 56 | 35.1 | 14,714 |
+| 2022 | 206 | 32.5 | 31,000 |
+| 2021 | 184 | 29 | 51,524 |
+| 2020 | 80 | 27 | 66,500 |
+| 2019 | 156 | 24.4 | 93,500 |
+| 2018 | 253 | 23.1 | 90,000 |
+| 2017 | 188 | 22 | 100,000 |
+| 2016 | 76 | 20.1 | 115,000 |
+| 2015 | 97 | 22 | 110,000 |
+| 2014 | 99 | 22.5 | 113,000 |
+| 2013 | 21 | 23.5 | 112,000 |
+| 2012 | 21 | 22 | 110,000 |
+| 2011 | 10 | 21.7 | 119,000 |
+| 2007 | 11 | 16.2 | 140,000 |
+
+Typical mileage by age:
+
+| Age (years) | Listings | Median km | Middle half (km) |
+| ----------- | -------- | --------- | ---------------- |
+| 0-2 | 87 | 16,000 | 6,863-28,500 |
+| 3-5 | 470 | 47,000 | 25,000-67,000 |
+| 6-10 | 770 | 96,783 | 77,000-126,000 |
+| 11-15 | 158 | 112,500 | 83,350-140,000 |
+| 16-20 | 28 | 140,500 | 109,750-168,637 |
+<!-- market-facts:end -->
+
+## Strengths
+
+- **Shares parts with other Suzukis.** It uses the same K10B engine as the Cultus [S2]. Profit reported that parts for the big three brands, Suzuki included, are easy to find [S8] (single source).
+- **Automatic option.** The VXL AGS, added in 2020, has an automated manual gearbox [S1].
+- **Resale.** Profit reported that cars from the big three assemblers, Suzuki included, keep their resale value [S8] (single source). Wagon R-specific resale data: No reliable source found.
+
+## Weaknesses and common issues
+
+- **Discontinued.** Bookings ended in March 2025 [S3][S4][S5]. Parts and after-sales commitments for existing owners: No reliable source found.
+- **Falling sales before it ended.** 1,608 units in July 2024-February 2025, down from 2,285 a year earlier [S4][S5].
+- **Limited safety equipment.** A driver airbag is reported only for the 2020 AGS version [S1][S5].
+- **Safety standards.** UN WP-29 standards became mandatory for local assemblers, with a compliance deadline of 30 June 2026 [S9]. The Wagon R ended before then.
+- **Common mechanical faults:** No reliable source found.
+
+## Ownership
+
+- **Parts availability:** the engine is shared with the Cultus [S2]; parts for the big three brands are easy to find [S8] (single source). Parts supply after the end of production: No reliable source found.
+- **Maintenance cost level:** No reliable source found.
+- **Resale strength:** No reliable source found for the Wagon R specifically.
+
+## Who it suits
+
+Summary based on the sources above.
+
+- **Buyers who want a roomy small hatchback with Cultus mechanicals** [S1][S2].
+- **Buyers who want an automatic** can look for the VXL AGS (2020 onward), which also has a driver airbag [S1][S5].
+- **Buyers worried about long-term support** should note that the local model ended in 2025 [S3][S4].
+
+## Sources
+
+<!-- sources:begin (generated by data/build_sources.py from the frontmatter) -->
+- [S1] Wikipedia, "Maruti Suzuki Wagon R", https://en.wikipedia.org/wiki/Maruti_Suzuki_Wagon_R, CC BY-SA 4.0, accessed 2026-12-03.
+- [S2] Wikipedia, "Pak Suzuki Motors", https://en.wikipedia.org/wiki/Pak_Suzuki_Motors, CC BY-SA 4.0, accessed 2026-12-03.
+- [S3] ProPakistani, "Pak Suzuki Stops Wagon R Bookings Permanently (ProPakistani, 2025-03-12)", https://propakistani.pk/2025/03/12/pak-suzuki-stops-wagon-r-bookings-permanently/, All rights reserved; facts paraphrased, accessed 2026-12-03.
+- [S4] Dawn, "WagonR booking suspended (Dawn, 2025-03-13)", https://www.dawn.com/news/1897563, All rights reserved; facts paraphrased, accessed 2026-12-03.
+- [S5] The Express Tribune, "Wagon R bookings permanently suspended by Pak Suzuki (Express Tribune, 2025-03-12)", https://tribune.com.pk/story/2533892/wagon-r-bookings-permanently-suspended-by-pak-suzuki, All rights reserved; facts paraphrased, accessed 2026-12-03.
+- [S6] Profit by Pakistan Today, "Pak Suzuki sounds alarm on tariff cuts, warns of 'Irreversible' damage to local auto industry (Profit, 2025-07-15)", https://profit.pakistantoday.com.pk/2025/07/15/pak-suzuki-sounds-alarm-on-tariff-cuts-warns-of-irreversible-damage-to-local-auto-industry/, All rights reserved; facts paraphrased, accessed 2026-12-03.
+- [S7] Dawn, "Imports of used cars in Pakistan jump 70pc (Dawn, 2018-01-26)", https://www.dawn.com/news/1385303, All rights reserved; facts paraphrased, accessed 2026-12-03.
+- [S8] Profit by Pakistan Today, "Will Chinese cars beat out the Big Three? Don't bet on it. (Profit, 2020-09-05)", https://profit.pakistantoday.com.pk/2020/09/05/will-chinese-cars-beat-out-the-big-three-dont-bet-on-it, All rights reserved; facts paraphrased, accessed 2026-12-03.
+- [S9] Dawn, "New safety standards for vehicles enforced (Dawn, 2025-10-02)", https://www.dawn.com/news/1946041/new-safety-standards-for-vehicles-enforced, All rights reserved; facts paraphrased, accessed 2026-12-03.
+
+Wikipedia material is paraphrased from the articles above, licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/); attribution: Wikipedia contributors.
+<!-- sources:end -->
