@@ -121,9 +121,9 @@ Python 3.11+, LangGraph (Postgres checkpointer), MCP Python SDK, LangChain MCP a
   - [ ] Ad-checker eval set: scam ads, clean ads, hard negatives, injection cases (fix 2: scam ads must not differ from real ads in writing style)
   - [ ] Knowledge base: car notes for 26 models (knowledge/models.yaml, D37) + scam-patterns guide, chunked and embedded
     - [x] Model list; market facts script (data/build_market_facts.py, D38)
-    - [ ] Car notes: 26 / 26 drafted (Corolla approved as template; batches 1-5 awaiting review)
+    - [ ] Car notes: 26 / 26 drafted (Corolla approved as template; batches 1-5 awaiting review; checkpoint-2 corrections applied, D43)
     - [ ] Scam-patterns guide: SP-1 to SP-12 written with 25 cited sources (draft, awaiting review; D42)
-    - [ ] Ingestion (rag/ingest_knowledge.py)
+    - [ ] Ingestion: rag/ingest_knowledge.py + rag/search_knowledge.py (hybrid, RRF), migration 007, D44; 214 chunks loaded with search_tsv; embeddings 0 / 214 (daily quota used up; run `make ingest` to resume)
   - [ ] MCP servers: market, knowledge, users
 - [ ] Phase 2: supervisor, listing agent, pricing agent (+ quick holdout check against the baseline)
 - [ ] Phase 3: buyer agent with hybrid RAG, knowledge citations and memory (MVP checkpoint)

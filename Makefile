@@ -7,7 +7,7 @@ PYTHON ?= python
 LIMIT  ?=
 LIMIT_FLAG := $(if $(LIMIT),--limit $(LIMIT),)
 
-.PHONY: up down migrate db-reset seed embed test test-fast
+.PHONY: up down migrate db-reset seed embed ingest test test-fast
 
 up:            ## start Postgres (pgvector) and Redis
 	docker compose up -d --wait
@@ -27,8 +27,11 @@ seed:          ## load demo users, snapshot listings and market comparables (no 
 embed:         ## embed new or changed listings with Gemini
 	$(PYTHON) data/embed.py $(LIMIT_FLAG)
 
+ingest:        ## chunk the knowledge base, upsert it and embed new or changed chunks
+	$(PYTHON) rag/ingest_knowledge.py $(LIMIT_FLAG)
+
 test:          ## full pytest suite (DB tests skip if Postgres is not reachable)
 	$(PYTHON) -m pytest tests -q
 
 test-fast:     ## offline tests: no database, no API calls
-	$(PYTHON) -m pytest tests/test_seed.py tests/test_generate_descriptions.py -q
+	$(PYTHON) -m pytest tests/test_seed.py tests/test_generate_descriptions.py tests/test_market_facts.py -q

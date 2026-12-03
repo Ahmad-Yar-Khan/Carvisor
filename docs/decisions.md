@@ -347,3 +347,20 @@ Every significant choice: what was chosen, why, and what else was considered. Ne
   - **Hilux:** Wikipedia's "early 2017" sentence cites a February 2017 ProPakistani report. The note had wrongly called it uncited; this is corrected.
   - **Corolla facelift:** cited to ProPakistani (14 October 2026; introductory ex-factory prices Rs 6.099-7.749 million for cars invoiced 16 October to 31 December 2026) and the Toyota Indus Corolla page, which lists the refreshed range including a 1.6 CVT-i Special Edition. It is no longer described as unannounced.
 - **Alternatives:** picking the most authoritative source in each disagreement (hides real uncertainty from agents and users); dropping undated official pages (loses manufacturer specs).
+
+### D44. Knowledge-base ingestion and hybrid search
+
+- **Chosen:**
+  - **`rag/ingest_knowledge.py`** chunks the car notes and the scam guide as agreed in D39.
+    - One chunk per `##` section. A section over ~400 tokens (estimated at 4 characters a token) is split at bullet boundaries into balanced chunks. A lead-in line ending in ":" stays with the lines it introduces.
+    - Each chunk starts "<Make Model> — <Section>:", or "SP-<n> <title> — <parts>:" in the scam guide. The Sources section is not embedded.
+    - Market snapshot: only the generated summary bullets.
+    - **Other tables** (variant and price tables) become one bullet per row ("Variant: 2.7 G; Price: Rs 14,929,000"). This keeps the facts without embedding markdown tables.
+    - **Scam guide:** the template parts of each SP section are packed into body chunks, and the look-alikes part is always a separate chunk (`chunk_kind = 'lookalike'`, id `scam/SP-<n>#lookalike`). This lets the ad checker retrieve the "honest explanation" for a signal on its own.
+  - **Metadata** (migration 007): `sp_id`, `chunk_kind`, `chunk_index`, `review_status`, `content_hash`, `ingested_at`, and `sources`. `sources` is a JSON list of only the sources the chunk cites through its [S#] tags, each with url, title, publisher, published date, accessed date, license and, for foreign sources, `scope`. The `license` column holds the knowledge base's own license (CC BY-SA 4.0).
+  - **Embeddings** reuse `data/embed.py`: the same model, dimension, "title: ... | text: ..." input, hash scheme, quota handling and local cache as the listings. A changed chunk loses its stale vector on upsert and is re-embedded. Unchanged chunks are never re-embedded. When the daily quota runs out, the script stops with exit code 2, and the next run continues.
+  - **`rag/search_knowledge.py`** does hybrid search. Vector search (cosine, HNSW) and full-text search are fused with reciprocal rank fusion (k = 60). Optional filters are make, model, source_type, sp_id and chunk_kind.
+    - Full-text keeps the `simple` configuration (D23). The query becomes an OR of its non-stopword terms with prefix matching, with a trailing plural "s" removed.
+    - Ranking uses `ts_rank_cd` with length normalisation (flag 1). Without it, long chunks that repeat one word (e.g. "accident" in the import notes) tied at the top and buried short, focused chunks such as look-alikes.
+    - Query vectors go into the same local cache. Without an embedding (no key, or the quota is used up), search falls back to full-text only.
+- **Alternatives:** fixed-size token windows (cut bullets and citations apart); storing every source of the document on every chunk (agents would cite sources the chunk doesn't support); the `english` text-search configuration (rejected in D23 for Roman Urdu); a separate reranker now (planned for the buyer agent's listing search; not needed for 214 chunks yet).

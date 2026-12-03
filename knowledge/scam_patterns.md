@@ -186,7 +186,8 @@ sources:
 
 The ad checker cites these sections by ID. **IDs are stable:** a section keeps its ID forever,
 new patterns get the next free number, and a retired ID is never reused. Chunk IDs in
-`knowledge_chunks` are `scam/SP-<n>`.
+`knowledge_chunks` are `scam/SP-<n>#<i>`, and the look-alikes part of each section is its own
+chunk, `scam/SP-<n>#lookalike`.
 
 Citations in square brackets refer to the Sources list at the end. Every section uses the same
 template:
