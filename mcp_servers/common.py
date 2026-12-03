@@ -5,6 +5,7 @@ stdio servers talk JSON-RPC over stdout, so nothing else may print there: logs g
 
 import functools
 import logging
+import os
 import sys
 
 import psycopg
@@ -16,7 +17,8 @@ READ = ToolAnnotations(readOnlyHint=True, destructiveHint=False, openWorldHint=F
 WRITE = ToolAnnotations(readOnlyHint=False, destructiveHint=False, openWorldHint=False)
 
 log = logging.getLogger("mandi.mcp")
-logging.basicConfig(stream=sys.stderr, level=logging.INFO,
+# MANDI_MCP_LOG_LEVEL: agents launch the servers with WARNING so each request isn't logged.
+logging.basicConfig(stream=sys.stderr, level=os.environ.get("MANDI_MCP_LOG_LEVEL", "INFO").upper(),
                     format="%(asctime)s %(name)s %(levelname)s %(message)s")
 
 

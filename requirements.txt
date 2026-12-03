@@ -8,3 +8,7 @@ psycopg[binary]>=3.2   # Postgres driver (db/, data/seed.py, data/embed.py)
 google-genai>=1.30     # Gemini embeddings (data/embed.py)
 pyyaml>=6.0            # knowledge-base frontmatter and model list; gateway policies
 mcp>=1.24,<2           # MCP Python SDK (FastMCP servers); langchain-mcp-adapters needs <2
+langgraph>=1.2             # agent graphs, interrupts, checkpointers
+langchain-mcp-adapters>=0.3   # MultiServerMCPClient: agents call our MCP servers over stdio
+langchain-google-genai>=4.5   # Gemini chat models for the agents
+langsmith>=0.16            # tracing (enabled by LANGSMITH_TRACING in .env)

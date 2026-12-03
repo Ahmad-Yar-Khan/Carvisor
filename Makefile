@@ -7,7 +7,7 @@ PYTHON ?= python
 LIMIT  ?=
 LIMIT_FLAG := $(if $(LIMIT),--limit $(LIMIT),)
 
-.PHONY: up down migrate db-reset seed embed ingest test test-fast
+.PHONY: up down migrate db-reset seed embed ingest test test-fast pricing-check
 
 up:            ## start Postgres (pgvector) and Redis
 	docker compose up -d --wait
@@ -34,4 +34,9 @@ test:          ## full pytest suite (DB tests skip if Postgres is not reachable)
 	$(PYTHON) -m pytest tests -q
 
 test-fast:     ## offline tests: no database, no API calls
-	$(PYTHON) -m pytest tests/test_seed.py tests/test_generate_descriptions.py tests/test_market_facts.py -q
+	$(PYTHON) -m pytest tests/test_seed.py tests/test_generate_descriptions.py tests/test_market_facts.py \
+		tests/test_graph.py tests/test_compute_range.py tests/test_parse_specs.py \
+		tests/test_fetch_comparables.py -q
+
+pricing-check: ## pricing agent on 10 holdout cars vs the median baseline (20 Gemini requests)
+	$(PYTHON) evals/pricing_quick_check.py $(LIMIT_FLAG)
