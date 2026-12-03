@@ -7,30 +7,35 @@ sources:
   - id: S1
     url: https://en.wikipedia.org/wiki/Daihatsu_Mira
     title: "Daihatsu Mira"
+    published: null
     publisher: Wikipedia
     license: CC BY-SA 4.0
     accessed: 2026-12-03
   - id: S2
     url: https://en.wikipedia.org/wiki/Toyota_Indus
     title: "Toyota Indus"
+    published: null
     publisher: Wikipedia
     license: CC BY-SA 4.0
     accessed: 2026-12-03
   - id: S3
     url: https://global.toyota/en/detail/115612
     title: "Cumulative Toyota Production in Pakistan Reaches 500,000 Units (Toyota Motor Corporation, 2012-11-05)"
+    published: "2012-11-05"
     publisher: Toyota Motor Corporation
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S4
     url: https://tribune.com.pk/story/358784/indus-motor-pulls-the-plug-on-coure
     title: "Indus Motor pulls the plug on Coure (Express Tribune, 2012-04-02)"
+    published: "2012-04-02"
     publisher: The Express Tribune
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S5
     url: https://tribune.com.pk/story/527997/best-seller-indus-motor-to-unveil-new-corolla-by-end-2014
     title: "Best seller: Indus Motor to unveil new Corolla by end-2014 (Express Tribune, 2013-03-29)"
+    published: "2013-03-29"
     publisher: The Express Tribune
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
@@ -45,7 +50,7 @@ market snapshot are computed from data, not taken from these sources.
 
 - The Pakistani Cuore is the L500-series Daihatsu Mira kei car, assembled in Karachi by Indus Motor Company (Toyota Indus) [S1][S2].
 - **Production:** started in 2000 [S2][S3][S4]; Wikipedia gives March 2000 [S1][S2].
-- **End of production:** the sources differ on the month. Wikipedia gives January 2012 [S2]. Toyota's own timeline gives March 2012 [S3]. The Express Tribune reported in early April 2012 that the plant had just been shut down [S4].
+- **End of production:** sources differ on the month. Wikipedia reports January 2012 [S2]; Toyota's own timeline reports March 2012 [S3]; the Express Tribune reported on 2 April 2012 that the line had just been shut down [S4].
 - **Why it ended:** Indus Motor's CEO, Parvez Ghias, said the car had reached the end of its product life cycle and that the newer European-market model was not financially viable for Pakistan [S4].
 - **Volumes:** about 75,000 cars were made in total [S4]. Sales were about 12,000 a year before it ended [S5], but fell 31% in July-December 2011 [S4].
 - **No replacement:** Indus Motor could not find a replacement, which left the Suzuki Mehran without a rival in the 800 cc class [S5].

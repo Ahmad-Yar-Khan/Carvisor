@@ -7,54 +7,63 @@ sources:
   - id: S1
     url: https://en.wikipedia.org/wiki/Honda_HR-V
     title: "Honda HR-V"
+    published: null
     publisher: Wikipedia
     license: CC BY-SA 4.0
     accessed: 2026-12-03
   - id: S2
     url: https://www.dawn.com/news/1178072
     title: "'Fuel-efficient' hybrid vehicles in vogue (Dawn, 2015-04-25)"
+    published: "2015-04-25"
     publisher: Dawn
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S3
     url: https://www.dawn.com/news/1385303
     title: "Imports of used cars in Pakistan jump 70pc (Dawn, 2018-01-26)"
+    published: "2018-01-26"
     publisher: Dawn
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S4
     url: https://profit.pakistantoday.com.pk/2022/07/29/honda-to-release-hr-v-ckd-in-market/
     title: "Honda to release HR-V CKD in market (Profit, 2022-07-29)"
+    published: "2022-07-29"
     publisher: Profit by Pakistan Today
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S5
     url: https://propakistani.pk/2022/10/21/all-new-honda-hr-v-officially-launched-at-lower-price-than-sportage-and-tucson/
     title: "All-New Honda HR-V Officially Launched at Lower Price Than Sportage and Tucson (ProPakistani, 2022-10-21)"
+    published: "2022-10-21"
     publisher: ProPakistani
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S6
     url: https://propakistani.pk/2025/07/10/honda-is-launching-hr-v-hybrid-in-pakistan/
     title: "Honda is Launching HR-V Hybrid in Pakistan (ProPakistani, 2025-07-10)"
+    published: "2025-07-10"
     publisher: ProPakistani
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S7
     url: https://www.dawn.com/news/1745605
     title: "Does it make sense to buy costly hybrid vehicles? (Dawn, 2023-04-03)"
+    published: "2023-04-03"
     publisher: Dawn
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S8
     url: https://www.dawn.com/news/1946041/new-safety-standards-for-vehicles-enforced
     title: "New safety standards for vehicles enforced (Dawn, 2025-10-02)"
+    published: "2025-10-02"
     publisher: Dawn
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S9
     url: https://profit.pakistantoday.com.pk/2026/06/24/pakistans-commerce-ministry-allows-japan-issued-inspection-certificates-for-used-vehicle-imports
     title: "Pakistan's commerce ministry allows Japan-issued inspection certificates for used vehicle imports (Profit, 2026-06-24)"
+    published: "2026-06-24"
     publisher: Profit by Pakistan Today
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03

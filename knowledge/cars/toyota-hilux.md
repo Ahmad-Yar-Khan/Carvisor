@@ -7,30 +7,35 @@ sources:
   - id: S1
     url: https://en.wikipedia.org/wiki/Toyota_Hilux
     title: "Toyota Hilux"
+    published: null
     publisher: Wikipedia
     license: CC BY-SA 4.0
     accessed: 2026-12-03
   - id: S2
     url: https://propakistani.pk/2016/09/29/toyota-launches-hilux-revo-pakistan/
     title: "Toyota Launches Hilux Revo in Pakistan (ProPakistani, 2016-09-29)"
+    published: "2016-09-29"
     publisher: ProPakistani
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S3
     url: https://profit.pakistantoday.com.pk/2020/09/05/will-chinese-cars-beat-out-the-big-three-dont-bet-on-it
     title: "Will Chinese cars beat out the Big Three? Don't bet on it. (Profit, 2020-09-05)"
+    published: "2020-09-05"
     publisher: Profit by Pakistan Today
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S4
     url: https://profit.pakistantoday.com.pk/2025/05/28/pakistani-vehicle-makers-comply-with-only-18-of-200-global-safety-standards-na-committee-told/
     title: "Pakistani vehicle makers comply with only 18 of 200 global safety standards, NA committee told (Profit, 2025-05-28)"
+    published: "2025-05-28"
     publisher: Profit by Pakistan Today
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S5
     url: https://www.dawn.com/news/1946041/new-safety-standards-for-vehicles-enforced
     title: "New safety standards for vehicles enforced (Dawn, 2025-10-02)"
+    published: "2025-10-02"
     publisher: Dawn
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
@@ -46,7 +51,7 @@ market snapshot are computed from data, not taken from these sources.
 - The Hilux is Toyota's pickup truck. In Pakistan it is assembled in Karachi by Indus Motor Company (IMC) [S1].
 - **Seventh generation (Hilux Vigo):** also assembled by IMC [S1].
 - **Eighth generation (Hilux Revo):** sold in Pakistan under the Revo name [S1].
-  - Launch date: IMC launched it in late September 2016 [S1][S2]. Wikipedia's Pakistan section says early 2017 (uncited on Wikipedia).
+  - Launch date: sources differ. ProPakistani reported the launch on 29 September 2016 [S2], and Wikipedia's overview also gives September 2016 [S1]. Wikipedia's Pakistan section reports early 2017, citing a February 2017 ProPakistani report [S1].
   - IMC introduced its 3S dealership format at the same launch [S2].
 - **2020 facelift:** a more rugged-looking version was sold in Pakistan as the Rocco [S1].
 - **Volume:** about 6,500 Hiluxes were made in Pakistan in 2017 [S1].

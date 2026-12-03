@@ -7,42 +7,49 @@ sources:
   - id: S1
     url: https://en.wikipedia.org/wiki/Kia_Sportage
     title: "Kia Sportage"
+    published: null
     publisher: Wikipedia
     license: CC BY-SA 4.0
     accessed: 2026-12-03
   - id: S2
     url: https://en.wikipedia.org/wiki/Lucky_Motor
     title: "Lucky Motor"
+    published: null
     publisher: Wikipedia
     license: CC BY-SA 4.0
     accessed: 2026-12-03
   - id: S3
     url: https://www.thenews.com.pk/print/491425-kia-begins-booking-for-sportage
     title: "Kia begins booking for Sportage (The News, 2019-06-30)"
+    published: "2019-06-30"
     publisher: The News International
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S4
     url: https://profit.pakistantoday.com.pk/2019/08/07/klm-officially-launches-kia-sportage-in-pakistan
     title: "KLM officially launches KIA Sportage in Pakistan (Profit, 2019-08-07)"
+    published: "2019-08-07"
     publisher: Profit by Pakistan Today
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S5
     url: https://tribune.com.pk/story/2030489/kia-lucky-motors-unveils-2000cc-suv
     title: "Kia Lucky Motors unveils 2,000cc SUV (Express Tribune, 2019-08-08)"
+    published: "2019-08-08"
     publisher: The Express Tribune
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S6
     url: https://profit.pakistantoday.com.pk/2025/02/06/lucky-motors-opens-bookings-for-kia-sportage-l-starting-at-rs9-49-million/
     title: "Lucky Motors opens bookings for Kia Sportage L, starting at Rs9.49 million (Profit, 2025-02-06)"
+    published: "2025-02-06"
     publisher: Profit by Pakistan Today
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S7
     url: https://profit.pakistantoday.com.pk/2025/05/28/pakistani-vehicle-makers-comply-with-only-18-of-200-global-safety-standards-na-committee-told/
     title: "Pakistani vehicle makers comply with only 18 of 200 global safety standards, NA committee told (Profit, 2025-05-28)"
+    published: "2025-05-28"
     publisher: Profit by Pakistan Today
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03

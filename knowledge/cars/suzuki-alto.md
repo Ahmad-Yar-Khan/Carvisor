@@ -7,54 +7,63 @@ sources:
   - id: S1
     url: https://en.wikipedia.org/wiki/Suzuki_Alto
     title: "Suzuki Alto"
+    published: null
     publisher: Wikipedia
     license: CC BY-SA 4.0
     accessed: 2026-12-03
   - id: S2
     url: https://en.wikipedia.org/wiki/Pak_Suzuki_Motors
     title: "Pak Suzuki Motors"
+    published: null
     publisher: Wikipedia
     license: CC BY-SA 4.0
     accessed: 2026-12-03
   - id: S3
     url: https://www.dawn.com/news/1488524
     title: "Alto 660cc launched (Dawn, 2019-06-16)"
+    published: "2019-06-16"
     publisher: Dawn
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S4
     url: https://profit.pakistantoday.com.pk/2019/06/15/pakistans-first-660cc-alto-all-set-to-disrupt-local-automobile-market
     title: "Pakistan's first 660cc 'Alto' all set to disrupt local automobile market (Profit, 2019-06-15)"
+    published: "2019-06-15"
     publisher: Profit by Pakistan Today
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S5
     url: https://propakistani.pk/2021/11/29/suzuki-halts-alto-deliveries-yet-again/
     title: "Suzuki Halts Alto Deliveries Due to a Mysterious Issue (ProPakistani, 2021-11-29)"
+    published: "2021-11-29"
     publisher: ProPakistani
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S6
     url: https://propakistani.pk/2022/09/16/suzuki-alto-gets-a-new-cheaper-automatic-variant/
     title: "Suzuki Alto Gets a New Cheaper Automatic Variant (ProPakistani, 2022-09-16)"
+    published: "2022-09-16"
     publisher: ProPakistani
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S7
     url: https://profit.pakistantoday.com.pk/2020/09/05/will-chinese-cars-beat-out-the-big-three-dont-bet-on-it
     title: "Will Chinese cars beat out the Big Three? Don't bet on it. (Profit, 2020-09-05)"
+    published: "2020-09-05"
     publisher: Profit by Pakistan Today
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S8
     url: https://profit.pakistantoday.com.pk/2025/05/28/pakistani-vehicle-makers-comply-with-only-18-of-200-global-safety-standards-na-committee-told/
     title: "Pakistani vehicle makers comply with only 18 of 200 global safety standards, NA committee told (Profit, 2025-05-28)"
+    published: "2025-05-28"
     publisher: Profit by Pakistan Today
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S9
     url: https://www.dawn.com/news/1946041/new-safety-standards-for-vehicles-enforced
     title: "New safety standards for vehicles enforced (Dawn, 2025-10-02)"
+    published: "2025-10-02"
     publisher: Dawn
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03

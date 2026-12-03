@@ -7,60 +7,70 @@ sources:
   - id: S1
     url: https://en.wikipedia.org/wiki/Suzuki_Cultus
     title: "Suzuki Cultus"
+    published: null
     publisher: Wikipedia
     license: CC BY-SA 4.0
     accessed: 2026-12-03
   - id: S2
     url: https://en.wikipedia.org/wiki/Suzuki_Celerio
     title: "Suzuki Celerio"
+    published: null
     publisher: Wikipedia
     license: CC BY-SA 4.0
     accessed: 2026-12-03
   - id: S3
     url: https://en.wikipedia.org/wiki/Pak_Suzuki_Motors
     title: "Pak Suzuki Motors"
+    published: null
     publisher: Wikipedia
     license: CC BY-SA 4.0
     accessed: 2026-12-03
   - id: S4
     url: https://www.dawn.com/news/1311877
     title: "Suzuki to stop taking orders for Cultus from Feb 1 (Dawn, 2017-01-31)"
+    published: "2017-01-31"
     publisher: Dawn
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S5
     url: https://propakistani.pk/2017/04/24/suzuki-cultus-2017-officially-launched-pakistan/
     title: "The All New Suzuki Cultus 2017 Officially Launched in Pakistan (ProPakistani, 2017-04-24)"
+    published: "2017-04-24"
     publisher: ProPakistani
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S6
     url: https://tribune.com.pk/story/1507733/suzuki-new-cultus-ready-new-auto-firms
     title: "Suzuki, with its new Cultus, is ready for new auto firms (Express Tribune, 2017-09-16)"
+    published: "2017-09-16"
     publisher: The Express Tribune
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S7
     url: https://propakistani.pk/2020/10/08/suzuki-cultus-vs-kia-picanto-which-city-car-is-the-best-comparison/
     title: "Suzuki Cultus Vs. Kia Picanto - Which City Car is the Best [Comparison] (ProPakistani, 2020-10-08)"
+    published: "2020-10-08"
     publisher: ProPakistani
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S8
     url: https://profit.pakistantoday.com.pk/2020/09/05/will-chinese-cars-beat-out-the-big-three-dont-bet-on-it
     title: "Will Chinese cars beat out the Big Three? Don't bet on it. (Profit, 2020-09-05)"
+    published: "2020-09-05"
     publisher: Profit by Pakistan Today
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S9
     url: https://profit.pakistantoday.com.pk/2025/05/28/pakistani-vehicle-makers-comply-with-only-18-of-200-global-safety-standards-na-committee-told/
     title: "Pakistani vehicle makers comply with only 18 of 200 global safety standards, NA committee told (Profit, 2025-05-28)"
+    published: "2025-05-28"
     publisher: Profit by Pakistan Today
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S10
     url: https://www.dawn.com/news/1946041/new-safety-standards-for-vehicles-enforced
     title: "New safety standards for vehicles enforced (Dawn, 2025-10-02)"
+    published: "2025-10-02"
     publisher: Dawn
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03

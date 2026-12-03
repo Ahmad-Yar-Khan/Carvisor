@@ -7,30 +7,35 @@ sources:
   - id: S1
     url: https://en.wikipedia.org/wiki/Toyota_Fortuner
     title: "Toyota Fortuner"
+    published: null
     publisher: Wikipedia
     license: CC BY-SA 4.0
     accessed: 2026-12-03
   - id: S2
     url: https://propakistani.pk/2023/10/24/toyota-reduces-carprices-by-up-to-rs-1-3-million/
     title: "Toyota Reduces Car Prices By Up To Rs. 1.3 Million (ProPakistani, 2023-10-24)"
+    published: "2023-10-24"
     publisher: ProPakistani
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S3
     url: https://profit.pakistantoday.com.pk/2025/07/11/toyota-raises-car-prices-by-up-to-rs-600000-following-nev-levy-in-budget-2025-26
     title: "Toyota raises car prices by up to Rs. 600,000 following NEV Levy in budget 2025-26 (Profit, 2025-07-11)"
+    published: "2025-07-11"
     publisher: Profit by Pakistan Today
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S4
     url: https://profit.pakistantoday.com.pk/2020/09/05/will-chinese-cars-beat-out-the-big-three-dont-bet-on-it
     title: "Will Chinese cars beat out the Big Three? Don't bet on it. (Profit, 2020-09-05)"
+    published: "2020-09-05"
     publisher: Profit by Pakistan Today
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S5
     url: https://profit.pakistantoday.com.pk/2025/05/28/pakistani-vehicle-makers-comply-with-only-18-of-200-global-safety-standards-na-committee-told/
     title: "Pakistani vehicle makers comply with only 18 of 200 global safety standards, NA committee told (Profit, 2025-05-28)"
+    published: "2025-05-28"
     publisher: Profit by Pakistan Today
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
@@ -64,7 +69,7 @@ market snapshot are computed from data, not taken from these sources.
 | GR-S | Rs 20,469,000 |
 
 - **Fuel by variant:** the 2.7 G and V are petrol; the Sigma and Legender are 2.8-litre diesels [S2].
-- **Diesel variant name:** listed as Sigma 5 in October 2023 [S2] but Sigma 4 in July 2025 [S3]. The sources do not explain the change.
+- **Diesel variant name:** sources differ. ProPakistani (October 2023) lists it as Sigma 5 [S2]; Profit (July 2025) lists it as Sigma 4 [S3]. Neither explains the difference.
 - **GR-S:** diesel 4x4 only [S1].
 - **Airbags and safety equipment by variant:** No reliable source found.
 - **Fuel economy:** No reliable source found.

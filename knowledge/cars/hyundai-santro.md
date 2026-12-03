@@ -7,30 +7,35 @@ sources:
   - id: S1
     url: https://en.wikipedia.org/wiki/Hyundai_Atos
     title: "Hyundai Atos"
+    published: null
     publisher: Wikipedia
     license: CC BY-SA 4.0
     accessed: 2026-12-03
   - id: S2
     url: https://tribune.com.pk/story/1915773/2-hyundai-nishat-roll-two-vehicle-models-weekend
     title: "Hyundai Nishat to roll out two vehicle models at weekend (Express Tribune, 2019-02-22)"
+    published: "2019-02-22"
     publisher: The Express Tribune
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S3
     url: https://tribune.com.pk/story/2468949/dewan-motors-to-relaunch-kia-shehzore-in-june24
     title: "Dewan Motors to relaunch KIA Shehzore in June'24 (Express Tribune, 2024-05-30)"
+    published: "2024-05-30"
     publisher: The Express Tribune
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S4
     url: https://www.dawn.com/news/1312500
     title: "Hyundai to assemble cars in Pakistan in venture with textile group Nishat Mills (Dawn/Reuters, 2017-02-04)"
+    published: "2017-02-04"
     publisher: Dawn (Reuters)
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S5
     url: https://tribune.com.pk/story/358784/indus-motor-pulls-the-plug-on-coure
     title: "Indus Motor pulls the plug on Coure (Express Tribune, 2012-04-02)"
+    published: "2012-04-02"
     publisher: The Express Tribune
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
@@ -45,11 +50,11 @@ market snapshot are computed from data, not taken from these sources.
 
 - The Santro is the Hyundai Atos city car under the name used in India and Pakistan [S1].
 - **Launch:** Wikipedia says it was launched in Pakistan in 2000 [S1]. The Express Tribune says Dewan Farooque Motors began distributing Hyundai cars, including the Santro, in 2000 [S2].
-- **End of production:** the sources disagree.
-  - Reuters (via Dawn) says Hyundai and Kia assembly ended in 2004, when their partner Dewan Farooque Motors went bust [S4].
-  - The Express Tribune says Hyundai left Pakistan in 2008 [S2].
-  - Wikipedia gives 2013 [S1].
-  - Dewan Farooque's company secretary told the Express Tribune that its plant, which was making the Santro and the Shehzore, shut in 2015 [S3].
+- **End of production:** sources differ.
+  - Reuters (via Dawn) reports that Hyundai and Kia assembly ended in 2004, when their partner Dewan Farooque Motors went bust [S4].
+  - The Express Tribune (2019) reports that Hyundai left Pakistan in 2008 [S2].
+  - Wikipedia reports 2013 [S1].
+  - The Express Tribune (2024) reports, quoting Dewan Farooque's company secretary, that the plant making the Santro and the Shehzore shut in 2015 [S3].
   - The Express Tribune also reported in April 2012 that the Santro had left the 1,000 cc-and-under segment [S5].
 - **Model years:** the market snapshot has model years up to 2014.
 - **Hyundai today:** Hyundai returned with a new partner, Hyundai Nishat, which does not make the Santro [S2][S4].

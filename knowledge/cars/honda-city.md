@@ -7,48 +7,56 @@ sources:
   - id: S1
     url: https://en.wikipedia.org/wiki/Honda_City
     title: "Honda City"
+    published: null
     publisher: Wikipedia
     license: CC BY-SA 4.0
     accessed: 2026-12-03
   - id: S2
     url: https://en.wikipedia.org/wiki/Honda_Atlas_Cars
     title: "Honda Atlas Cars"
+    published: null
     publisher: Wikipedia
     license: CC BY-SA 4.0
     accessed: 2026-12-03
   - id: S3
     url: https://propakistani.pk/2021/07/29/new-6th-generation-honda-city-officially-launched-in-pakistan/
     title: "'New' 6th Generation Honda City Officially Launched in Pakistan (ProPakistani, 2021-07-29)"
+    published: "2021-07-29"
     publisher: ProPakistani
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S4
     url: https://propakistani.pk/2020/10/06/honda-atlas-delays-the-launch-of-the-new-honda-city-again/
     title: "Honda Atlas Delays the Launch of the New Honda City Again (ProPakistani, 2020-10-06)"
+    published: "2020-10-06"
     publisher: ProPakistani
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S5
     url: https://propakistani.pk/2021/02/27/adding-airbags-will-increase-car-prices-toyota-imc-ceo/
     title: "Adding Airbags Will Increase Car Prices: Toyota IMC CEO (ProPakistani, 2021-02-27)"
+    published: "2021-02-27"
     publisher: ProPakistani
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S6
     url: https://profit.pakistantoday.com.pk/2020/09/05/will-chinese-cars-beat-out-the-big-three-dont-bet-on-it
     title: "Will Chinese cars beat out the Big Three? Don't bet on it. (Profit, 2020-09-05)"
+    published: "2020-09-05"
     publisher: Profit by Pakistan Today
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S7
     url: https://profit.pakistantoday.com.pk/2025/05/28/pakistani-vehicle-makers-comply-with-only-18-of-200-global-safety-standards-na-committee-told/
     title: "Pakistani vehicle makers comply with only 18 of 200 global safety standards, NA committee told (Profit, 2025-05-28)"
+    published: "2025-05-28"
     publisher: Profit by Pakistan Today
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S8
     url: https://www.dawn.com/news/1946041/new-safety-standards-for-vehicles-enforced
     title: "New safety standards for vehicles enforced (Dawn, 2025-10-02)"
+    published: "2025-10-02"
     publisher: Dawn
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03

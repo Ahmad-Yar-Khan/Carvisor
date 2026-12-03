@@ -7,48 +7,56 @@ sources:
   - id: S1
     url: https://en.wikipedia.org/wiki/Toyota_Prius
     title: "Toyota Prius"
+    published: null
     publisher: Wikipedia
     license: CC BY-SA 4.0
     accessed: 2026-12-03
   - id: S2
     url: https://tribune.com.pk/story/549615/green-car-the-juice-on-hybrids-in-pakistan
     title: "Green car: The juice on hybrids in Pakistan (Express Tribune, 2013-05-19)"
+    published: "2013-05-19"
     publisher: The Express Tribune
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S3
     url: https://www.dawn.com/news/1036898
     title: "Hybrid solutions (Dawn, 2013-08-19)"
+    published: "2013-08-19"
     publisher: Dawn
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S4
     url: https://tribune.com.pk/story/532917/in-stalled-imported-vehicle-market-hybrid-car-is-still-popular
     title: "In stalled imported vehicle market, hybrid car is still popular (Express Tribune, 2013-04-09)"
+    published: "2013-04-09"
     publisher: The Express Tribune
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S5
     url: https://www.dawn.com/news/1178072
     title: "'Fuel-efficient' hybrid vehicles in vogue (Dawn, 2015-04-25)"
+    published: "2015-04-25"
     publisher: Dawn
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S6
     url: https://www.dawn.com/news/1745605
     title: "Does it make sense to buy costly hybrid vehicles? (Dawn, 2023-04-03)"
+    published: "2023-04-03"
     publisher: Dawn
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S7
     url: https://www.dawn.com/news/1946041/new-safety-standards-for-vehicles-enforced
     title: "New safety standards for vehicles enforced (Dawn, 2025-10-02)"
+    published: "2025-10-02"
     publisher: Dawn
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S8
     url: https://profit.pakistantoday.com.pk/2026/06/24/pakistans-commerce-ministry-allows-japan-issued-inspection-certificates-for-used-vehicle-imports
     title: "Pakistan's commerce ministry allows Japan-issued inspection certificates for used vehicle imports (Profit, 2026-06-24)"
+    published: "2026-06-24"
     publisher: Profit by Pakistan Today
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03

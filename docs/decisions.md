@@ -322,7 +322,7 @@ Every significant choice: what was chosen, why, and what else was considered. Ne
   - If the only reference is pakwheels.com, treat the sentence as PakWheels content. Either find an independent source (news, manufacturer, government) or write "No reliable source found".
   - Notes in batches 1-3 were audited this way. The affected claims were re-sourced or removed: City, Civic, Cultus, Alto, Mehran, Wagon R, Swift, Bolan and Corolla.
   - Two more groups of news pieces are excluded: those written by PakWheels staff (e.g. Dawn 1343601 and 1299599, by a PakWheels writer; 1299599 was also sponsored), and sponsored posts (e.g. a sponsored ProPakistani Hilux page).
-- **Open point:** the only non-PakWheels source found for the October 2026 Corolla facelift is a Daily Pakistan report (6 October 2026). It says Indus Motor had not yet announced the refresh, so the facelift is only reported, not officially confirmed.
+- **Open point (resolved in D43):** the October 2026 Corolla facelift was first sourced only to a Daily Pakistan report (6 October 2026). It is now also cited to ProPakistani's launch-price report (14 October 2026) and the Toyota Indus Corolla page.
 - **Alternatives:** trust Wikipedia as a whole (simpler, but breaks the no-PakWheels rule in substance); drop Wikipedia for Pakistan-specific facts entirely (loses many well-sourced facts that cite manufacturer pages or newspapers).
 
 ### D42. Scam-patterns guide: sourcing and unsourced guidance
@@ -334,3 +334,16 @@ Every significant choice: what was chosen, why, and what else was considered. Ne
   - **Excluded:** a Tribune story on an FIA bank-fraud network (not about cars), and the NTISB advisory PDF (could not be read as text, and it links to a suspicious third-party domain).
 - **Pages that could not be read:** the NCCIA advisories page, the SBP warnings index, Sindh and Islamabad Excise sites, Scamwatch, NHTSA's odometer page, gov.uk and the FTC private-seller page. Facts from them are not cited. The NCCIA helpline 1799 rests on one news report and is marked "(single source)".
 - **Alternatives:** citing only Pakistani sources (would leave copied photos and payment methods unsourced); writing practical checks without marking them (simpler, but breaks the "every claim has a source" rule).
+
+### D43. Checkpoint-2 answers: dated sources, attribution, disagreements
+
+- **Chosen** (approved by the user after the scam guide was drafted):
+  - **Dated sources are acceptable.** Recent ones are preferred when available. Every source in the frontmatter now has a `published` date (null for undated pages such as Wikipedia and official product pages). Ingestion copies it into each chunk's metadata, so agents can say "as reported in <year>".
+  - **"Who it suits"** stays, opening with "Summary based on the sources above."
+  - **Official advisories read through the news:** when the official page won't load, cite reputable news coverage, attributed in the text as "<agency> advisory, as reported by <outlet> (<date>)". Pakistani sources are preferred. Foreign sources (FBI IC3, US FTC) are labelled "general (US)" in the text and carry `scope: general (US guidance)` in the frontmatter.
+  - **SP-11, SP-12 and the legitimate look-alikes stay** in the scam guide.
+  - **Disagreements are stated, not resolved:** where sources differ, the note says "sources differ: X reports A, Y reports B" instead of picking one. Applied to Swift (start month), Prado (petrol engine size), Cuore (end month), Hilux (launch date), Santro (end year) and Fortuner (diesel variant name).
+  - **Prado:** the 2.8 figure is the diesel (1GD-FTV) in both sources. They differ only on the petrol: Wikipedia, citing Toyota Indus, gives a 2.7-litre 2TR-FE, while ProPakistani's launch report labels the petrol "2.8L" too.
+  - **Hilux:** Wikipedia's "early 2017" sentence cites a February 2017 ProPakistani report. The note had wrongly called it uncited; this is corrected.
+  - **Corolla facelift:** cited to ProPakistani (14 October 2026; introductory ex-factory prices Rs 6.099-7.749 million for cars invoiced 16 October to 31 December 2026) and the Toyota Indus Corolla page, which lists the refreshed range including a 1.6 CVT-i Special Edition. It is no longer described as unannounced.
+- **Alternatives:** picking the most authoritative source in each disagreement (hides real uncertainty from agents and users); dropping undated official pages (loses manufacturer specs).

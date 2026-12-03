@@ -7,42 +7,49 @@ sources:
   - id: S1
     url: https://en.wikipedia.org/wiki/Suzuki_Mehran
     title: "Suzuki Mehran"
+    published: null
     publisher: Wikipedia
     license: CC BY-SA 4.0
     accessed: 2026-12-03
   - id: S2
     url: https://en.wikipedia.org/wiki/Suzuki_Alto
     title: "Suzuki Alto"
+    published: null
     publisher: Wikipedia
     license: CC BY-SA 4.0
     accessed: 2026-12-03
   - id: S3
     url: https://en.wikipedia.org/wiki/Pak_Suzuki_Motors
     title: "Pak Suzuki Motors"
+    published: null
     publisher: Wikipedia
     license: CC BY-SA 4.0
     accessed: 2026-12-03
   - id: S4
     url: https://profit.pakistantoday.com.pk/2021/06/27/the-suzuki-mehran-is-dead-what-800cc-car-will-take-its-place
     title: "The Suzuki Mehran is dead. What 800cc car will take its place? (Profit, 2021-06-27)"
+    published: "2021-06-27"
     publisher: Profit by Pakistan Today
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S5
     url: https://propakistani.pk/2018/01/25/suzuki-mehran-history-popular-car-pakistan/
     title: "Suzuki Mehran: History of the Most Popular Car in Pakistan (ProPakistani, 2018-01-25)"
+    published: "2018-01-25"
     publisher: ProPakistani
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S6
     url: https://propakistani.pk/2018/11/27/suzuki-is-the-worst-offender-of-safety-standards-in-pakistan-report/
     title: "Suzuki is the Worst Offender of Safety Standards in Pakistan: Report (ProPakistani, 2018-11-27)"
+    published: "2018-11-27"
     publisher: ProPakistani
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S7
     url: https://tribune.com.pk/story/1942488/pak-suzuki-motor-stops-booking-mehran-business
     title: "Pak Suzuki Motor stops booking for Mehran (Express Tribune, 2019-04-03)"
+    published: "2019-04-03"
     publisher: The Express Tribune
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03

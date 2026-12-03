@@ -7,48 +7,56 @@ sources:
   - id: S1
     url: https://en.wikipedia.org/wiki/Suzuki_Carry
     title: "Suzuki Carry"
+    published: null
     publisher: Wikipedia
     license: CC BY-SA 4.0
     accessed: 2026-12-03
   - id: S2
     url: https://en.wikipedia.org/wiki/Pak_Suzuki_Motors
     title: "Pak Suzuki Motors"
+    published: null
     publisher: Wikipedia
     license: CC BY-SA 4.0
     accessed: 2026-12-03
   - id: S3
     url: https://propakistani.pk/2021/08/13/suzuki-to-finally-discontinue-bolan-ravi/
     title: "Suzuki to Finally Discontinue Bolan & Ravi (ProPakistani, 2021-08-13)"
+    published: "2021-08-13"
     publisher: ProPakistani
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S4
     url: https://propakistani.pk/2024/09/19/suzuki-bolan-discontinued-every-to-launch-soon/
     title: "Suzuki Bolan Discontinued, Every to Launch Soon (ProPakistani, 2024-09-19)"
+    published: "2024-09-19"
     publisher: ProPakistani
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S5
     url: https://profit.pakistantoday.com.pk/2024/10/11/pak-suzuki-to-launch-every-replacing-bolan-after-decades-of-production
     title: "Pak Suzuki to launch 'Every,' replacing Bolan after decades of production (Profit, 2024-10-11)"
+    published: "2024-10-11"
     publisher: Profit by Pakistan Today
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S6
     url: https://www.dawn.com/news/1865505
     title: "The car for Every occasion? (Dawn, 2024-10-16)"
+    published: "2024-10-16"
     publisher: Dawn
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S7
     url: https://www.dawn.com/news/1862073/corporate-window-driving-auto-antiques
     title: "CORPORATE WINDOW: Driving auto antiques (Dawn, 2024-09-30)"
+    published: "2024-09-30"
     publisher: Dawn
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S8
     url: https://www.brecorder.com/news/40326620/pak-suzuki-to-discontinue-its-bolan-launch-every-in-pakistan
     title: "Pak Suzuki to discontinue its Bolan, launch 'Every' in Pakistan (Business Recorder, 2024-10-11)"
+    published: "2024-10-11"
     publisher: Business Recorder
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03

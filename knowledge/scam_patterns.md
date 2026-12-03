@@ -5,150 +5,178 @@ sources:
   - id: S1
     url: https://www.ic3.gov/PSA/2018/PSA180117
     title: "Fraudulent Online Vehicle Sales (FBI IC3 public service announcement I-011718-PSA, 2018-01-17)"
+    published: "2018-01-17"
+    scope: general (US guidance)
     publisher: FBI Internet Crime Complaint Center (IC3)
     license: Public domain (US government work)
     accessed: 2026-12-03
   - id: S2
     url: https://consumer.ftc.gov/articles/buying-used-car-dealer
     title: "Buying a Used Car From a Dealer (FTC Consumer Advice, April 2024)"
+    published: "2024-04"
+    scope: general (US guidance)
     publisher: US Federal Trade Commission
     license: Public domain (US government work)
     accessed: 2026-12-03
   - id: S3
     url: https://consumer.ftc.gov/articles/online-shopping
     title: "Online Shopping (FTC Consumer Advice, May 2023)"
+    published: "2023-05"
+    scope: general (US guidance)
     publisher: US Federal Trade Commission
     license: Public domain (US government work)
     accessed: 2026-12-03
   - id: S4
     url: https://tribune.com.pk/story/2639868
     title: "Warning against online shopping (Express Tribune, 2026-11-12)"
+    published: "2026-11-12"
     publisher: The Express Tribune
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S5
     url: https://bolnews.com/technology/nccia-issues-advisory-on-online-shopping-fraud
     title: "NCCIA issues advisory on online shopping fraud (BOL News, 2026-11-11)"
+    published: "2026-11-11"
     publisher: BOL News
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S6
     url: https://tribune.com.pk/story/1036588/cyber-crimes-fia-apprehends-suspects-robbing-people-on-olx
     title: "FIA apprehends suspects robbing people on OLX in Karachi (Express Tribune, 2016-01-29)"
+    published: "2016-01-29"
     publisher: The Express Tribune
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S7
     url: https://propakistani.pk/2016/02/01/olx-fraudster-gang-caught-by-the-fia/
     title: "OLX Fraudster Gang Caught by the FIA (ProPakistani, 2016-02-01)"
+    published: "2016-02-01"
     publisher: ProPakistani
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S8
     url: https://www.thenews.com.pk/latest/422950-gang-duping-people-into-buying-stolen-cars-on-olx-busted
     title: "FIA unearths fraud in OLX car sale (The News, 2019-01-24)"
+    published: "2019-01-24"
     publisher: The News International
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S9
     url: https://www.geo.tv/latest/316405-fia-unearths-gang-involved-in-online-car-fraud
     title: "FIA unearths Karachi gang involved in online car fraud (Geo News, 2020-11-02)"
+    published: "2020-11-02"
     publisher: Geo News
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S10
     url: https://propakistani.pk/2020/11/03/fia-apprehends-gang-involved-in-online-car-fraud/
     title: "FIA Apprehends Gang Involved in Online Car Fraud (ProPakistani, 2020-11-03)"
+    published: "2020-11-03"
     publisher: ProPakistani
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S11
     url: https://propakistani.pk/2017/05/22/fia-arrests-two-online-car-sale-fraud/
     title: "FIA Arrests Two for Online Car Sale Fraud (ProPakistani, 2017-05-22)"
+    published: "2017-05-22"
     publisher: ProPakistani
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S12
     url: https://www.arabnews.pk/node/2528156
     title: "Pakistan's top investigation agency warns public against rising online fraud (Arab News Pakistan, 2024-06-11)"
+    published: "2024-06-11"
     publisher: Arab News Pakistan
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S13
     url: https://www.dawn.com/news/1445483
     title: "State Bank of Pakistan warns against fake calls (Dawn, 2018-11-14)"
+    published: "2018-11-14"
     publisher: Dawn
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S14
     url: https://propakistani.pk/2020/04/06/sbp-advises-customers-to-not-to-share-account-info-on-sms-phone-calls/
     title: "SBP Advises Customers to Not to Share Account Info on SMS/Phone Calls (ProPakistani, 2020-04-06)"
+    published: "2020-04-06"
     publisher: ProPakistani
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S15
     url: https://arynews.tv/pakistan-warns-citizens-against-phone-banking-scam
     title: "Pakistan Warns Citizens Against Phone Banking Scam (ARY News, 2025-10-10)"
+    published: "2025-10-10"
     publisher: ARY News
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S16
     url: https://tribune.com.pk/story/2307069
     title: "Biometric verification to end open letter vehicles sale (Express Tribune, 2021-06-25)"
+    published: "2021-06-25"
     publisher: The Express Tribune
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S17
     url: https://propakistani.pk/2021/06/28/govt-to-stop-open-letter-car-sales/
     title: "Govt to Stop Open Letter Car Sales (ProPakistani, 2021-06-28)"
+    published: "2021-06-28"
     publisher: ProPakistani
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S18
     url: https://tribune.com.pk/story/2354122
     title: "Forgeries plague biometric verification system (Express Tribune, 2022-04-25)"
+    published: "2022-04-25"
     publisher: The Express Tribune
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S19
     url: https://excise.punjab.gov.pk/vehicle_registration
     title: "Motor Vehicle Registration and Post Registration Transaction"
+    published: null
     publisher: Excise, Taxation & Narcotics Control Department, Government of the Punjab
     license: Government page, all rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S20
     url: https://excise.punjab.gov.pk/
     title: "Welcome to Excise & Taxation (services list, including online verification of registered vehicles)"
+    published: null
     publisher: Excise, Taxation & Narcotics Control Department, Government of the Punjab
     license: Government page, all rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S21
     url: https://tribune.com.pk/story/383603/sindh-excise-and-taxation-dept-launches-vehicle-verification-portal
     title: "Sindh Excise and Taxation dept launches vehicle verification portal (Express Tribune, 2012-05-24)"
+    published: "2012-05-24"
     publisher: The Express Tribune
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S22
     url: https://www.cplc.org.pk/verify-before-buying-a-car-motorcycle
     title: "Verify before Buying a Car / Motorcycle (CPLC, 2015-11-09)"
+    published: "2015-11-09"
     publisher: Citizens-Police Liaison Committee (CPLC), Sindh
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S23
     url: https://tribune.com.pk/story/859571/traffic-issues-verify-registration-numbers-before-buying-cars-advises-aclc
     title: "Traffic issues: Verify registration numbers before buying cars, advises ACLC (Express Tribune, 2015-03-26)"
+    published: "2015-03-26"
     publisher: The Express Tribune
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S24
     url: https://tribune.com.pk/story/2579209/customs-seizes-rs81m-worth-of-ncp-vehicles
     title: "Customs seizes Rs81m worth of NCP vehicles (Express Tribune, 2025-11-26)"
+    published: "2025-11-26"
     publisher: The Express Tribune
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S25
     url: https://www.dawn.com/news/1946041/new-safety-standards-for-vehicles-enforced
     title: "New safety standards for vehicles enforced (Dawn, 2025-10-02)"
+    published: "2025-10-02"
     publisher: Dawn
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
@@ -176,7 +204,9 @@ Three kinds of text are not sourced claims, and are marked as such:
 - Legitimate look-alikes and severity levels are Mandi AI's guidance for weighing signals.
 - A check or signal marked *(our guidance)* is practical advice for which no reliable source was found.
 
-Everything else is cited. Most cited cases are Karachi cases reported in the press; they show
+Everything else is cited. Official advisories that could not be read directly are attributed as
+"<agency> advisory, as reported by <outlet> (<date>)". The FBI and US FTC pages are US
+guidance, labelled "general (US)"; they describe patterns, not Pakistani rules. Most cited cases are Karachi cases reported in the press; they show
 how these scams have worked, not how common they are.
 
 ## SP-1. Price far below market
@@ -184,8 +214,8 @@ how these scams have worked, not how common they are.
 **Description.** Fake or fraudulent car ads often show a price well below the market to draw
 buyers in quickly.
 
-- The FBI warns that fake vehicle ads use prices well below market value [S1].
-- Pakistan's NCCIA tells buyers not to trust unusually low prices or unrealistic discounts [S4][S5].
+- General (US): the FBI warns that fake vehicle ads use prices well below market value [S1].
+- Pakistan: the NCCIA advisory, as reported by the Express Tribune (12 November 2026) and BOL News (11 November 2026), tells buyers not to trust unusually low prices or unrealistic discounts [S4][S5].
 - In a Karachi case, a gang posted cheap car ads online, closed deals below market rates, took part of the price and vanished [S6][S7].
 
 **Red-flag signals.**
@@ -203,7 +233,7 @@ variant; an honest owner who needs cash quickly. A low price alone is not proof 
 
 **How a buyer can verify.**
 
-- Compare the price with similar listings, and be wary when a deal seems too good to be true [S1].
+- Compare the price with similar listings, and be wary when a deal seems too good to be true (FBI, general US guidance) [S1].
 - Ask why the car is cheap, and inspect it before paying anything *(our guidance)*.
 
 **Severity:** medium on its own. High when combined with SP-2, SP-4 or SP-10.
@@ -215,7 +245,7 @@ has seen the car and its documents, then disappears.
 
 - In Karachi in 2016, a gang that posted fake car ads on OLX took 10-20% of the price as a down payment and then vanished [S6][S7].
 - In 2020, people posing as car-maker representatives took bookings and had a buyer pay more than Rs 10 million into personal bank accounts [S9][S10].
-- The NCCIA warns buyers to be especially careful when unknown sellers ask for advance payment [S4][S5].
+- The NCCIA advisory, as reported by the Express Tribune (12 November 2026) and BOL News (11 November 2026), warns buyers to be especially careful when unknown sellers ask for advance payment [S4][S5].
 - In 2017 the FIA arrested two men in Karachi for posting fake car ads online; they reportedly admitted making about Rs 5 million [S11].
 
 **Red-flag signals.**
@@ -242,7 +272,7 @@ file, against a written receipt.
 ## SP-3. Off-platform contact
 
 **Description.** The ad moves contact away from the listing site to email, messaging apps or
-links. In the FBI's description, contact moves to email and phone, and the scammer then sends
+links. In the FBI's description (general US guidance), contact moves to email and phone, and the scammer then sends
 more photos with an explanation [S1].
 
 - Contact numbers in fraud cases have been registered in other people's names [S8].
@@ -252,7 +282,7 @@ more photos with an explanation [S1].
 
 - "WhatsApp only, no calls."
 - A request to move away from the listing site, or a link to an unfamiliar site or form.
-- An email domain or phone number that does not belong to the company the seller claims to represent [S1].
+- An email domain or phone number that does not belong to the company the seller claims to represent (FBI, general US guidance) [S1].
 
 **Example ad phrases.**
 
@@ -264,15 +294,14 @@ own *(our guidance)*.
 
 **How a buyer can verify.**
 
-- For an expensive purchase, insist on speaking to the seller by phone [S1].
-- Check that any email domain or phone number belongs to the company named [S1].
+- For an expensive purchase, insist on speaking to the seller by phone, and check that any email domain or phone number belongs to the company named (FBI, general US guidance) [S1].
 - Do not follow payment or booking links sent by the seller *(our guidance)*.
 
 **Severity:** low on its own. Medium with SP-2 or SP-4.
 
 ## SP-4. Overseas or absent seller
 
-**Description.** The seller cannot meet. Excuses in fake vehicle ads include being deployed
+**Description.** The seller cannot meet. In the FBI's description (general US guidance), excuses in fake vehicle ads include being deployed
 with the military or moving away, with the car delivered after payment [S1].
 
 - In Punjab, forged ownership transfers have used bogus authority letters that claimed the owner lived overseas [S18].
@@ -281,7 +310,7 @@ with the military or moving away, with the car delivered after payment [S1].
 
 - "I am abroad", "I have been posted out of the city", "my agent will deliver".
 - The car is said to be in a warehouse, at the port or with a third party.
-- Delivery promised within days of payment [S1].
+- Delivery promised within days of payment (FBI, general US guidance) [S1].
 
 **Example ad phrases.**
 
@@ -294,20 +323,19 @@ fine.
 
 **How a buyer can verify.**
 
-- Avoid sellers who refuse to meet in person or to let you inspect the car [S1].
-- Ask for the name of the registered owner and check it (SP-8) [S1].
+- Avoid sellers who refuse to meet in person or to let you inspect the car, and ask for the registered owner's name (FBI, general US guidance) [S1]. Check the owner as in SP-8.
 - Treat an authority letter from an "overseas owner" with care, since such letters have been forged [S18].
 
 **Severity:** medium on its own. High with any payment before viewing (SP-2) or delivery after payment.
 
 ## SP-5. Urgency pressure
 
-**Description.** Artificial deadlines push the buyer to skip checks. Fake vehicle sales rely on
-a time-sensitive deal [S1].
+**Description.** Artificial deadlines push the buyer to skip checks. In the FBI's description
+(general US guidance), fake vehicle sales rely on a time-sensitive deal [S1].
 
-- The NCCIA warns about limited-time offers meant to force an immediate purchase [S4][S5].
-- Impersonators use scare tactics and demand immediate payment [S12].
-- Banks advise against acting on urgent requests [S15].
+- The NCCIA advisory, as reported by the Express Tribune (12 November 2026) and BOL News (11 November 2026), warns about limited-time offers meant to force an immediate purchase [S4][S5].
+- The FIA's warning, as reported by Arab News Pakistan (11 June 2024), says impersonators use scare tactics and demand immediate payment [S12].
+- The government warning on phone-banking scams, as reported by ARY News (10 October 2025), advises against acting on urgent requests [S15].
 
 **Red-flag signals.** "Today only", "leaving the country tomorrow", "first come first served,
 pay now".
@@ -376,8 +404,8 @@ pre-shipment inspection covered the odometer [S25].
 
 **How a buyer can verify.**
 
-- Pay for an independent mechanical inspection, and get a written report [S2].
-- Ask for a vehicle history report where one exists; it can show accidents and flood damage, but usually not mechanical problems [S2].
+- Pay for an independent mechanical inspection, and get a written report (FTC, general US guidance) [S2].
+- Ask for a vehicle history report where one exists; the FTC (general US guidance) notes it can show accidents and flood damage, but usually not mechanical problems [S2].
 - Check service records *(our guidance)*.
 
 **Severity:** medium.
@@ -419,12 +447,12 @@ done.
 
 ## SP-9. Copied or stock photos
 
-**Description.** Fake vehicle ads use real photos of a car the seller does not have, and send
+**Description.** In the FBI's description (general US guidance), fake vehicle ads use real photos of a car the seller does not have, and send
 more photos with an explanation after first contact [S1].
 
 **Red-flag signals.**
 
-- The seller does not have the car, or cannot show it [S1].
+- The seller does not have the car, or cannot show it (FBI, general US guidance) [S1].
 - Brochure or studio pictures, watermarks from other sites, colour or variant in the photos that differ from the text, no photo of the number plate or odometer *(our guidance)*.
 
 **Example ad phrases.**
@@ -436,7 +464,7 @@ more photos with an explanation after first contact [S1].
 
 **How a buyer can verify.**
 
-- Avoid sellers who will not meet or let you inspect the car [S1].
+- Avoid sellers who will not meet or let you inspect the car (FBI, general US guidance) [S1].
 - Run a reverse image search, and ask for a photo from a specific angle with something dated in the frame *(our guidance)*.
 
 **Severity:** medium. The ad checker sees only text for now, so this applies when the user
@@ -446,8 +474,8 @@ describes the photos.
 
 **Description.** The seller asks for payment that is hard to trace or reverse.
 
-- **Gift cards and fake "protection programs":** in fake US vehicle sales, the scammer claims a third-party buyer-protection programme and tells the buyer to send gift-card codes [S1].
-- **Hard-to-reverse methods:** the FTC says never to pay a seller who insists on gift cards, wire transfers, payment apps or cryptocurrency, because scammers favour methods that are hard to reverse [S3].
+- **Gift cards and fake "protection programs" (general, US):** in fake US vehicle sales, the scammer claims a third-party buyer-protection programme and tells the buyer to send gift-card codes [S1].
+- **Hard-to-reverse methods (general, US):** the FTC says never to pay a seller who insists on gift cards, wire transfers, payment apps or cryptocurrency, because scammers favour methods that are hard to reverse [S3].
 - **Personal accounts:** in Pakistani cases, buyers paid into personal bank accounts of people posing as car-maker representatives [S9][S10].
 - **Cash only:** a gang selling stolen cars took cash rather than cheques or pay orders [S8].
 
@@ -467,7 +495,7 @@ the registered owner.
 
 **How a buyer can verify.**
 
-- Use a traceable method; the NCCIA advises paying through bank cards or authentic payment gateways [S5].
+- Use a traceable method: the NCCIA advisory, as reported by BOL News (11 November 2026), advises paying through bank cards or authentic payment gateways [S5].
 - Pay only the registered owner, only at handover, and choose any escrow service yourself *(our guidance)*.
 
 **Severity:** high.
@@ -477,8 +505,8 @@ the registered owner.
 **Description.** Fraudsters pose as officials, banks or car companies to take money or details.
 
 - In 2020, fraudsters posed as car-maker representatives and took car bookings [S9][S10].
-- The FIA warned in 2024 that people were impersonating its officers with fake notices that threatened legal action or demanded immediate payment [S12].
-- Fraudsters have posed as State Bank, bank and government staff to obtain PINs, OTPs and account details [S13][S14][S15].
+- The FIA's warning, as reported by Arab News Pakistan (11 June 2024), said people were impersonating its officers with fake notices that threatened legal action or demanded immediate payment [S12].
+- State Bank warnings, as reported by Dawn (14 November 2018) and ProPakistani (6 April 2020), and a 2025 government warning reported by ARY News, say fraudsters have posed as State Bank, bank and government staff to obtain PINs, OTPs and account details [S13][S14][S15].
 
 **Red-flag signals.**
 
@@ -491,15 +519,17 @@ the registered owner.
 - English: "Customs office: pay the clearance fee of 85,000 today to release your car."
 - Roman Urdu: "Aap ki gari FIA case mein hai, release fee jama karwayein warna karwai hogi."
 
-**Legitimate look-alikes.** None. The FIA said it never asks for bank details by phone or
-notice, and its real notices follow an investigation and carry a case number [S12]. Banks and
-the State Bank do not ask for PINs, OTPs or account numbers by phone [S13][S14][S15].
+**Legitimate look-alikes.** None. The FIA's warning, as reported by Arab News Pakistan (11 June
+2024), said the FIA never asks for bank details by phone or notice, and its real notices follow
+an investigation and carry a case number [S12]. State Bank warnings, as reported by Dawn (2018)
+and ProPakistani (2020), say banks and the State Bank do not ask for PINs, OTPs or account
+numbers by phone [S13][S14][S15].
 
 **How a buyer can verify.**
 
-- Call the bank on its official helpline or visit a branch [S15].
-- Report impersonation to the FIA helpline 1991 or the nearest FIA office (as of 2024) [S12]. The NCCIA, which took over cybercrime from the FIA in 2024 [S12], takes complaints on helpline 1799 [S5] (single source).
-- The State Bank's helpline is 021-111-727-273 [S13][S14].
+- Call the bank on its official helpline or visit a branch (government warning, as reported by ARY News, 10 October 2025) [S15].
+- Report impersonation to the FIA helpline 1991 or the nearest FIA office (as of 2024) [S12]. The NCCIA, which took over cybercrime from the FIA in 2024 [S12], takes complaints on helpline 1799, according to its advisory as reported by BOL News (11 November 2026) [S5] (single source).
+- The State Bank's helpline is 021-111-727-273, as reported by Dawn (2018) and ProPakistani (2020) [S13][S14].
 - Book a new car only through the company's official dealers *(our guidance)*.
 
 **Severity:** high.
@@ -509,8 +539,8 @@ the State Bank do not ask for PINs, OTPs or account numbers by phone [S13][S14][
 **Description.** The seller refuses an independent inspection, a test drive, or a meeting at a
 place that can be checked.
 
-- The FBI advises avoiding sellers who refuse to meet in person or to let the buyer inspect the vehicle [S1].
-- The FTC advises paying for an independent mechanical inspection, even for certified cars, and considering another seller if an inspection is refused [S2].
+- General (US): the FBI advises avoiding sellers who refuse to meet in person or to let the buyer inspect the vehicle [S1].
+- General (US): the FTC advises paying for an independent mechanical inspection, even for certified cars, and considering another seller if an inspection is refused [S2].
 
 **Red-flag signals.**
 
@@ -528,7 +558,7 @@ time.
 
 **How a buyer can verify.**
 
-- Insist on an independent inspection with a written report, and consider another seller if it is refused [S2].
+- Insist on an independent inspection with a written report, and consider another seller if it is refused (FTC, general US guidance) [S2].
 - Meet in a public place where possible [S7].
 
 **Severity:** medium. High with SP-2.

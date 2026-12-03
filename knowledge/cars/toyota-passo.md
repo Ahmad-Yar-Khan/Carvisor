@@ -7,30 +7,35 @@ sources:
   - id: S1
     url: https://en.wikipedia.org/wiki/Daihatsu_Boon
     title: "Daihatsu Boon"
+    published: null
     publisher: Wikipedia
     license: CC BY-SA 4.0
     accessed: 2026-12-03
   - id: S2
     url: https://profit.pakistantoday.com.pk/2020/12/20/the-death-of-the-refurbished-japanese-car
     title: "The death of the refurbished Japanese car (Profit, 2020-12-20)"
+    published: "2020-12-20"
     publisher: Profit by Pakistan Today
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S3
     url: https://www.dawn.com/news/1946041/new-safety-standards-for-vehicles-enforced
     title: "New safety standards for vehicles enforced (Dawn, 2025-10-02)"
+    published: "2025-10-02"
     publisher: Dawn
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S4
     url: https://profit.pakistantoday.com.pk/2026/06/24/pakistans-commerce-ministry-allows-japan-issued-inspection-certificates-for-used-vehicle-imports
     title: "Pakistan's commerce ministry allows Japan-issued inspection certificates for used vehicle imports (Profit, 2026-06-24)"
+    published: "2026-06-24"
     publisher: Profit by Pakistan Today
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S5
     url: https://propakistani.pk/2026/06/23/govt-temporarily-relaxes-used-car-import-rules/
     title: "Govt Temporarily Relaxes Used Car Import Rules (ProPakistani, 2026-06-23)"
+    published: "2026-06-23"
     publisher: ProPakistani
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03

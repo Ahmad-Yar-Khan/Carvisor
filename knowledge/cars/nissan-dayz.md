@@ -7,30 +7,35 @@ sources:
   - id: S1
     url: https://en.wikipedia.org/wiki/Mitsubishi_eK
     title: "Mitsubishi eK"
+    published: null
     publisher: Wikipedia
     license: CC BY-SA 4.0
     accessed: 2026-12-03
   - id: S2
     url: https://www.dawn.com/news/1843725
     title: "Duty exemption for small used cars irks auto industry (Dawn, 2024-07-04)"
+    published: "2024-07-04"
     publisher: Dawn
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S3
     url: https://www.dawn.com/news/1967208
     title: "No more imports of 'personal' used cars (Dawn, 2026-01-16)"
+    published: "2026-01-16"
     publisher: Dawn
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S4
     url: https://www.dawn.com/news/1946041/new-safety-standards-for-vehicles-enforced
     title: "New safety standards for vehicles enforced (Dawn, 2025-10-02)"
+    published: "2025-10-02"
     publisher: Dawn
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S5
     url: https://profit.pakistantoday.com.pk/2026/06/24/pakistans-commerce-ministry-allows-japan-issued-inspection-certificates-for-used-vehicle-imports
     title: "Pakistan's commerce ministry allows Japan-issued inspection certificates for used vehicle imports (Profit, 2026-06-24)"
+    published: "2026-06-24"
     publisher: Profit by Pakistan Today
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03

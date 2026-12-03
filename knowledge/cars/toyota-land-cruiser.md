@@ -7,42 +7,49 @@ sources:
   - id: S1
     url: https://en.wikipedia.org/wiki/Toyota_Land_Cruiser
     title: "Toyota Land Cruiser"
+    published: null
     publisher: Wikipedia
     license: CC BY-SA 4.0
     accessed: 2026-12-03
   - id: S2
     url: https://en.wikipedia.org/wiki/Toyota_Indus
     title: "Toyota Indus"
+    published: null
     publisher: Wikipedia
     license: CC BY-SA 4.0
     accessed: 2026-12-03
   - id: S3
     url: https://propakistani.pk/2022/04/04/all-you-need-to-know-about-pakistans-new-toyota-land-cruiser/
     title: "All You Need To Know About Pakistan's New Toyota Land Cruiser (ProPakistani, 2022-04-04)"
+    published: "2022-04-04"
     publisher: ProPakistani
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S4
     url: https://propakistani.pk/2026/11/19/toyota-land-cruiser-300-hybrid-launched-in-pakistan-prices-specs-and-features/
     title: "Toyota Land Cruiser 300 Hybrid Launched in Pakistan: Prices, Specs and Features (ProPakistani, 2026-11-19)"
+    published: "2026-11-19"
     publisher: ProPakistani
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S5
     url: https://propakistani.pk/2022/02/03/this-company-is-upgrading-old-land-cruisers-to-the-new-model-for-cheap/
     title: "This Company is Upgrading Old Land Cruisers to The 'New Model' for Cheap (ProPakistani, 2022-02-03)"
+    published: "2022-02-03"
     publisher: ProPakistani
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S6
     url: https://www.dawn.com/news/1946041/new-safety-standards-for-vehicles-enforced
     title: "New safety standards for vehicles enforced (Dawn, 2025-10-02)"
+    published: "2025-10-02"
     publisher: Dawn
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S7
     url: https://profit.pakistantoday.com.pk/2026/06/24/pakistans-commerce-ministry-allows-japan-issued-inspection-certificates-for-used-vehicle-imports
     title: "Pakistan's commerce ministry allows Japan-issued inspection certificates for used vehicle imports (Profit, 2026-06-24)"
+    published: "2026-06-24"
     publisher: Profit by Pakistan Today
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03

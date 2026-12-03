@@ -7,54 +7,63 @@ sources:
   - id: S1
     url: https://en.wikipedia.org/wiki/Maruti_Suzuki_Wagon_R
     title: "Maruti Suzuki Wagon R"
+    published: null
     publisher: Wikipedia
     license: CC BY-SA 4.0
     accessed: 2026-12-03
   - id: S2
     url: https://en.wikipedia.org/wiki/Pak_Suzuki_Motors
     title: "Pak Suzuki Motors"
+    published: null
     publisher: Wikipedia
     license: CC BY-SA 4.0
     accessed: 2026-12-03
   - id: S3
     url: https://propakistani.pk/2025/03/12/pak-suzuki-stops-wagon-r-bookings-permanently/
     title: "Pak Suzuki Stops Wagon R Bookings Permanently (ProPakistani, 2025-03-12)"
+    published: "2025-03-12"
     publisher: ProPakistani
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S4
     url: https://www.dawn.com/news/1897563
     title: "WagonR booking suspended (Dawn, 2025-03-13)"
+    published: "2025-03-13"
     publisher: Dawn
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S5
     url: https://tribune.com.pk/story/2533892/wagon-r-bookings-permanently-suspended-by-pak-suzuki
     title: "Wagon R bookings permanently suspended by Pak Suzuki (Express Tribune, 2025-03-12)"
+    published: "2025-03-12"
     publisher: The Express Tribune
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S6
     url: https://profit.pakistantoday.com.pk/2025/07/15/pak-suzuki-sounds-alarm-on-tariff-cuts-warns-of-irreversible-damage-to-local-auto-industry/
     title: "Pak Suzuki sounds alarm on tariff cuts, warns of 'Irreversible' damage to local auto industry (Profit, 2025-07-15)"
+    published: "2025-07-15"
     publisher: Profit by Pakistan Today
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S7
     url: https://www.dawn.com/news/1385303
     title: "Imports of used cars in Pakistan jump 70pc (Dawn, 2018-01-26)"
+    published: "2018-01-26"
     publisher: Dawn
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S8
     url: https://profit.pakistantoday.com.pk/2020/09/05/will-chinese-cars-beat-out-the-big-three-dont-bet-on-it
     title: "Will Chinese cars beat out the Big Three? Don't bet on it. (Profit, 2020-09-05)"
+    published: "2020-09-05"
     publisher: Profit by Pakistan Today
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S9
     url: https://www.dawn.com/news/1946041/new-safety-standards-for-vehicles-enforced
     title: "New safety standards for vehicles enforced (Dawn, 2025-10-02)"
+    published: "2025-10-02"
     publisher: Dawn
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03

@@ -114,6 +114,7 @@ market snapshot and cite no external source.
 | [Suzuki to Finally Discontinue Bolan & Ravi (ProPakistani, 2021-08-13)](https://propakistani.pk/2021/08/13/suzuki-to-finally-discontinue-bolan-ravi/) | ProPakistani | All rights reserved; facts paraphrased | 2026-12-03 | cars/suzuki-bolan.md |
 | [The All New Suzuki Cultus 2017 Officially Launched in Pakistan (ProPakistani, 2017-04-24)](https://propakistani.pk/2017/04/24/suzuki-cultus-2017-officially-launched-pakistan/) | ProPakistani | All rights reserved; facts paraphrased | 2026-12-03 | cars/suzuki-cultus.md |
 | [This Company is Upgrading Old Land Cruisers to The 'New Model' for Cheap (ProPakistani, 2022-02-03)](https://propakistani.pk/2022/02/03/this-company-is-upgrading-old-land-cruisers-to-the-new-model-for-cheap/) | ProPakistani | All rights reserved; facts paraphrased | 2026-12-03 | cars/toyota-land-cruiser.md |
+| [Toyota Corolla Facelift 2027 Prices Revealed (ProPakistani, 2026-10-14)](https://propakistani.pk/2026/10/14/toyota-corolla-facelift-2027-prices-revealed/) | ProPakistani | All rights reserved; facts paraphrased | 2026-12-03 | cars/toyota-corolla.md |
 | [Toyota Discontinues a Yaris Variant in Pakistan (ProPakistani, 2024-03-16)](https://propakistani.pk/2024/03/16/toyota-discontinues-a-yaris-variant-in-pakistan/) | ProPakistani | All rights reserved; facts paraphrased | 2026-12-03 | cars/toyota-yaris-sedan.md |
 | [Toyota Land Cruiser 300 Hybrid Launched in Pakistan: Prices, Specs and Features (ProPakistani, 2026-11-19)](https://propakistani.pk/2026/11/19/toyota-land-cruiser-300-hybrid-launched-in-pakistan-prices-specs-and-features/) | ProPakistani | All rights reserved; facts paraphrased | 2026-12-03 | cars/toyota-land-cruiser.md |
 | [Toyota Launches Hilux Revo in Pakistan (ProPakistani, 2016-09-29)](https://propakistani.pk/2016/09/29/toyota-launches-hilux-revo-pakistan/) | ProPakistani | All rights reserved; facts paraphrased | 2026-12-03 | cars/toyota-hilux.md |
@@ -165,4 +166,4 @@ market snapshot and cite no external source.
 | [Buying a Used Car From a Dealer (FTC Consumer Advice, April 2024)](https://consumer.ftc.gov/articles/buying-used-car-dealer) | US Federal Trade Commission | Public domain (US government work) | 2026-12-03 | scam_patterns.md |
 | [Online Shopping (FTC Consumer Advice, May 2023)](https://consumer.ftc.gov/articles/online-shopping) | US Federal Trade Commission | Public domain (US government work) | 2026-12-03 | scam_patterns.md |
 
-150 sources across 27 documents.
+151 sources across 27 documents.

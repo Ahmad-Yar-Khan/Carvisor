@@ -7,30 +7,35 @@ sources:
   - id: S1
     url: https://en.wikipedia.org/wiki/Toyota_Land_Cruiser_Prado
     title: "Toyota Land Cruiser Prado"
+    published: null
     publisher: Wikipedia
     license: CC BY-SA 4.0
     accessed: 2026-12-03
   - id: S2
     url: https://en.wikipedia.org/wiki/Toyota_Indus
     title: "Toyota Indus"
+    published: null
     publisher: Wikipedia
     license: CC BY-SA 4.0
     accessed: 2026-12-03
   - id: S3
     url: https://propakistani.pk/2024/05/09/toyota-pakistan-launches-land-cruiser-prado/
     title: "Toyota Pakistan Launches Land Cruiser Prado With Shocking Price Tag (ProPakistani, 2024-05-09)"
+    published: "2024-05-09"
     publisher: ProPakistani
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S4
     url: https://www.dawn.com/news/1946041/new-safety-standards-for-vehicles-enforced
     title: "New safety standards for vehicles enforced (Dawn, 2025-10-02)"
+    published: "2025-10-02"
     publisher: Dawn
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S5
     url: https://profit.pakistantoday.com.pk/2026/06/24/pakistans-commerce-ministry-allows-japan-issued-inspection-certificates-for-used-vehicle-imports
     title: "Pakistan's commerce ministry allows Japan-issued inspection certificates for used vehicle imports (Profit, 2026-06-24)"
+    published: "2026-06-24"
     publisher: Profit by Pakistan Today
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
@@ -60,7 +65,7 @@ market snapshot are computed from data, not taken from these sources.
 | TX (petrol) | 2.7-litre 2TR-FE | 6-speed automatic | Rs 66.6 million |
 | VX (diesel) | 2.8-litre 1GD-FTV turbodiesel | 8-speed automatic | Rs 75.5 million |
 
-- **Engine size conflict:** ProPakistani's launch report labels both variants 2.8 litres [S3]. Wikipedia gives a 2.7-litre petrol [S1].
+- **Sources differ on the petrol engine:** Wikipedia, citing Toyota Indus's Prado 250 page, reports a 2.7-litre 2TR-FE petrol (TX) and a 2.8-litre 1GD-FTV diesel (VX) [S1]. ProPakistani's launch report labels both the petrol and the diesel "2.8L" [S3]. Both agree the diesel is 2.8 litres; only the petrol's size is in dispute.
 - **J250 safety (per the launch brochure):** front, knee and curtain airbags; stability control; crawl control; multi-terrain camera [S3].
 - **Older generations [S1]:**
   - J120 petrol: 2.7-litre four-cylinder (3RZ-FE or 2TR-FE), 3.4-litre V6 or 4.0-litre V6.

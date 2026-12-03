@@ -7,96 +7,112 @@ sources:
   - id: S1
     url: https://en.wikipedia.org/wiki/Honda_Atlas_Cars
     title: "Honda Atlas Cars"
+    published: null
     publisher: Wikipedia
     license: CC BY-SA 4.0
     accessed: 2026-12-03
   - id: S2
     url: https://en.wikipedia.org/wiki/Honda_Civic_(fifth_generation)
     title: "Honda Civic (fifth generation)"
+    published: null
     publisher: Wikipedia
     license: CC BY-SA 4.0
     accessed: 2026-12-03
   - id: S3
     url: https://en.wikipedia.org/wiki/Honda_Civic_(seventh_generation)
     title: "Honda Civic (seventh generation)"
+    published: null
     publisher: Wikipedia
     license: CC BY-SA 4.0
     accessed: 2026-12-03
   - id: S4
     url: https://en.wikipedia.org/wiki/Honda_Civic_(eighth_generation)
     title: "Honda Civic (eighth generation)"
+    published: null
     publisher: Wikipedia
     license: CC BY-SA 4.0
     accessed: 2026-12-03
   - id: S5
     url: https://en.wikipedia.org/wiki/Honda_Civic_(ninth_generation)
     title: "Honda Civic (ninth generation)"
+    published: null
     publisher: Wikipedia
     license: CC BY-SA 4.0
     accessed: 2026-12-03
   - id: S6
     url: https://en.wikipedia.org/wiki/Honda_Civic_(tenth_generation)
     title: "Honda Civic (tenth generation)"
+    published: null
     publisher: Wikipedia
     license: CC BY-SA 4.0
     accessed: 2026-12-03
   - id: S7
     url: https://en.wikipedia.org/wiki/Honda_Civic_(eleventh_generation)
     title: "Honda Civic (eleventh generation)"
+    published: null
     publisher: Wikipedia
     license: CC BY-SA 4.0
     accessed: 2026-12-03
   - id: S8
     url: https://www.thenews.com.pk/print/375390-honda-atlas-recall-cars
     title: "Honda Atlas recall cars (The News, 2018-10-02)"
+    published: "2018-10-02"
     publisher: The News International
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S9
     url: https://propakistani.pk/2021/02/23/honda-pakistan-faces-backlash-for-yet-another-fake-free-replacement-offer/
     title: "Honda Pakistan Faces Backlash For Yet Another Fake \"Free Replacement Offer\" (ProPakistani, 2021-02-23)"
+    published: "2021-02-23"
     publisher: ProPakistani
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S10
     url: https://propakistani.pk/2022/06/28/honda-is-replacing-airbags-for-civic-reborn-and-other-cars-due-to-malfunction/
     title: "Honda is Replacing Airbags for Civic Reborn and Other Cars Due to Malfunction (ProPakistani, 2022-06-28)"
+    published: "2022-06-28"
     publisher: ProPakistani
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S11
     url: https://propakistani.pk/2026/05/13/honda-pakistan-recalls-thousands-of-cars-across-3-models/
     title: "Honda Pakistan Recalls Thousands of Cars Across 3 Models (ProPakistani, 2026-05-13)"
+    published: "2026-05-13"
     publisher: ProPakistani
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S12
     url: https://profit.pakistantoday.com.pk/2020/09/05/will-chinese-cars-beat-out-the-big-three-dont-bet-on-it
     title: "Will Chinese cars beat out the Big Three? Don't bet on it. (Profit, 2020-09-05)"
+    published: "2020-09-05"
     publisher: Profit by Pakistan Today
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S13
     url: https://www.dawn.com/news/1583278
     title: "'On' the rise: car sales rev up (Dawn, 2020-10-05)"
+    published: "2020-10-05"
     publisher: Dawn
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S14
     url: https://www.thenews.com.pk/print/998131-where-used-cars-have-more-lasting-value-than-money
     title: "Where used cars have more lasting value than money (The News, 2022-10-08)"
+    published: "2022-10-08"
     publisher: The News International
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S15
     url: https://profit.pakistantoday.com.pk/2025/05/28/pakistani-vehicle-makers-comply-with-only-18-of-200-global-safety-standards-na-committee-told/
     title: "Pakistani vehicle makers comply with only 18 of 200 global safety standards, NA committee told (Profit, 2025-05-28)"
+    published: "2025-05-28"
     publisher: Profit by Pakistan Today
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S16
     url: https://www.dawn.com/news/1946041/new-safety-standards-for-vehicles-enforced
     title: "New safety standards for vehicles enforced (Dawn, 2025-10-02)"
+    published: "2025-10-02"
     publisher: Dawn
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03

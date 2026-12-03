@@ -7,36 +7,42 @@ sources:
   - id: S1
     url: https://en.wikipedia.org/wiki/Hyundai_Tucson
     title: "Hyundai Tucson"
+    published: null
     publisher: Wikipedia
     license: CC BY-SA 4.0
     accessed: 2026-12-03
   - id: S2
     url: https://tribune.com.pk/story/1915773/2-hyundai-nishat-roll-two-vehicle-models-weekend
     title: "Hyundai Nishat to roll out two vehicle models at weekend (Express Tribune, 2019-02-22)"
+    published: "2019-02-22"
     publisher: The Express Tribune
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S3
     url: https://profit.pakistantoday.com.pk/2025/04/16/ccp-slaps-rs-25-million-fine-on-hyundai-nishat-for-tucsons-misleading-launch-in-2020/
     title: "CCP slaps Rs 25 million fine on Hyundai Nishat for Tucson's misleading launch in 2020 (Profit, 2025-04-16)"
+    published: "2025-04-16"
     publisher: Profit by Pakistan Today
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S4
     url: https://profit.pakistantoday.com.pk/2025/08/23/tribunal-backs-ccp-ruling-against-hyundai-nishat-over-misleading-tucson-pricing-in-2020/
     title: "Tribunal backs CCP ruling against Hyundai Nishat over misleading Tucson pricing in 2020 (Profit, 2025-08-23)"
+    published: "2025-08-23"
     publisher: Profit by Pakistan Today
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S5
     url: https://tribune.com.pk/story/2541341/hyundai-launches-2025-tucson-hybrid-in-pakistan-with-two-variants
     title: "Hyundai launches 2025 Tucson Hybrid in Pakistan with two variants (Express Tribune, 2025-04-21)"
+    published: "2025-04-21"
     publisher: The Express Tribune
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S6
     url: https://profit.pakistantoday.com.pk/2025/05/28/pakistani-vehicle-makers-comply-with-only-18-of-200-global-safety-standards-na-committee-told/
     title: "Pakistani vehicle makers comply with only 18 of 200 global safety standards, NA committee told (Profit, 2025-05-28)"
+    published: "2025-05-28"
     publisher: Profit by Pakistan Today
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03

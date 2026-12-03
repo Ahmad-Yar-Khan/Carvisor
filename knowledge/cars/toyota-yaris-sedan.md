@@ -7,42 +7,49 @@ sources:
   - id: S1
     url: https://en.wikipedia.org/wiki/Toyota_Vios
     title: "Toyota Vios"
+    published: null
     publisher: Wikipedia
     license: CC BY-SA 4.0
     accessed: 2026-12-03
   - id: S2
     url: https://profit.pakistantoday.com.pk/2020/03/19/imc-launches-toyota-yaris-in-pakistan/
     title: "IMC launches Toyota Yaris in Pakistan (Profit, 2020-03-19)"
+    published: "2020-03-19"
     publisher: Profit by Pakistan Today
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S3
     url: https://www.thenews.com.pk/print/631515-toyota-yaris-launches
     title: "Toyota Yaris launches (The News, 2020-03-20)"
+    published: "2020-03-20"
     publisher: The News International
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S4
     url: https://propakistani.pk/2024/03/16/toyota-discontinues-a-yaris-variant-in-pakistan/
     title: "Toyota Discontinues a Yaris Variant in Pakistan (ProPakistani, 2024-03-16)"
+    published: "2024-03-16"
     publisher: ProPakistani
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S5
     url: https://profit.pakistantoday.com.pk/2025/07/11/toyota-raises-car-prices-by-up-to-rs-600000-following-nev-levy-in-budget-2025-26
     title: "Toyota raises car prices by up to Rs. 600,000 following NEV Levy in budget 2025-26 (Profit, 2025-07-11)"
+    published: "2025-07-11"
     publisher: Profit by Pakistan Today
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S6
     url: https://profit.pakistantoday.com.pk/2020/09/05/will-chinese-cars-beat-out-the-big-three-dont-bet-on-it
     title: "Will Chinese cars beat out the Big Three? Don't bet on it. (Profit, 2020-09-05)"
+    published: "2020-09-05"
     publisher: Profit by Pakistan Today
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
   - id: S7
     url: https://profit.pakistantoday.com.pk/2025/05/28/pakistani-vehicle-makers-comply-with-only-18-of-200-global-safety-standards-na-committee-told/
     title: "Pakistani vehicle makers comply with only 18 of 200 global safety standards, NA committee told (Profit, 2025-05-28)"
+    published: "2025-05-28"
     publisher: Profit by Pakistan Today
     license: All rights reserved; facts paraphrased
     accessed: 2026-12-03
