@@ -1,0 +1,4386 @@
+{
+  "price_basis": "based on 2025 market data",
+  "models": {
+    "toyota-corolla": {
+      "make": "Toyota",
+      "model": "Corolla",
+      "listings": 6918,
+      "model_years": [
+        1970,
+        2025
+      ],
+      "median_price_lakh": 32.0,
+      "price_by_model_year": [
+        {
+          "year": 2025,
+          "listings": 67,
+          "median_price_lakh": 81.7,
+          "median_km": 38
+        },
+        {
+          "year": 2024,
+          "listings": 51,
+          "median_price_lakh": 78.0,
+          "median_km": 14000
+        },
+        {
+          "year": 2023,
+          "listings": 83,
+          "median_price_lakh": 70.0,
+          "median_km": 29500
+        },
+        {
+          "year": 2022,
+          "listings": 248,
+          "median_price_lakh": 62.9,
+          "median_km": 40000
+        },
+        {
+          "year": 2021,
+          "listings": 263,
+          "median_price_lakh": 58.8,
+          "median_km": 52500
+        },
+        {
+          "year": 2020,
+          "listings": 192,
+          "median_price_lakh": 51.5,
+          "median_km": 70500
+        },
+        {
+          "year": 2019,
+          "listings": 334,
+          "median_price_lakh": 46.5,
+          "median_km": 79051
+        },
+        {
+          "year": 2018,
+          "listings": 457,
+          "median_price_lakh": 45.5,
+          "median_km": 85000
+        },
+        {
+          "year": 2017,
+          "listings": 418,
+          "median_price_lakh": 41.0,
+          "median_km": 95750
+        },
+        {
+          "year": 2016,
+          "listings": 443,
+          "median_price_lakh": 37.5,
+          "median_km": 115000
+        },
+        {
+          "year": 2015,
+          "listings": 446,
+          "median_price_lakh": 36.0,
+          "median_km": 125000
+        },
+        {
+          "year": 2014,
+          "listings": 336,
+          "median_price_lakh": 33.4,
+          "median_km": 130000
+        },
+        {
+          "year": 2013,
+          "listings": 342,
+          "median_price_lakh": 30.5,
+          "median_km": 133655
+        },
+        {
+          "year": 2012,
+          "listings": 405,
+          "median_price_lakh": 28.5,
+          "median_km": 145000
+        },
+        {
+          "year": 2011,
+          "listings": 354,
+          "median_price_lakh": 27.0,
+          "median_km": 151200
+        }
+      ],
+      "depreciation": {
+        "available": true,
+        "pct_per_year": 7.4,
+        "model_years_used": 16,
+        "from_year": 2010,
+        "to_year": 2025,
+        "listings_used": 4825
+      },
+      "mileage_by_age": [
+        {
+          "ages": "0-2",
+          "listings": 201,
+          "median_km": 13000,
+          "p25_km": 1500,
+          "p75_km": 27300
+        },
+        {
+          "ages": "3-5",
+          "listings": 703,
+          "median_km": 52000,
+          "p25_km": 37000,
+          "p75_km": 70000
+        },
+        {
+          "ages": "6-10",
+          "listings": 2098,
+          "median_km": 98000,
+          "p25_km": 75000,
+          "p75_km": 132660
+        },
+        {
+          "ages": "11-15",
+          "listings": 1823,
+          "median_km": 143000,
+          "p25_km": 103000,
+          "p75_km": 183000
+        },
+        {
+          "ages": "16-20",
+          "listings": 924,
+          "median_km": 162500,
+          "p25_km": 111187,
+          "p75_km": 230000
+        },
+        {
+          "ages": "21+",
+          "listings": 1169,
+          "median_km": 150000,
+          "p25_km": 98592,
+          "p75_km": 200000
+        }
+      ],
+      "top_cities": [
+        {
+          "city": "Karachi",
+          "listings": 1133,
+          "pct": 16.4
+        },
+        {
+          "city": "Lahore",
+          "listings": 930,
+          "pct": 13.4
+        },
+        {
+          "city": "Islamabad",
+          "listings": 903,
+          "pct": 13.1
+        },
+        {
+          "city": "Peshawar",
+          "listings": 409,
+          "pct": 5.9
+        },
+        {
+          "city": "Rawalpindi",
+          "listings": 399,
+          "pct": 5.8
+        }
+      ],
+      "assembly_pct": {
+        "local": 90.6,
+        "imported": 9.4
+      },
+      "transmission_pct": {
+        "manual": 57.5,
+        "automatic": 42.5
+      },
+      "fuel_pct": {
+        "petrol": 95.4,
+        "diesel": 3.2,
+        "cng": 0.9,
+        "hybrid": 0.4,
+        "lpg": 0.1
+      }
+    },
+    "honda-civic": {
+      "make": "Honda",
+      "model": "Civic",
+      "listings": 4979,
+      "model_years": [
+        1984,
+        2025
+      ],
+      "median_price_lakh": 29.0,
+      "price_by_model_year": [
+        {
+          "year": 2025,
+          "listings": 29,
+          "median_price_lakh": 101.0,
+          "median_km": 5000
+        },
+        {
+          "year": 2024,
+          "listings": 61,
+          "median_price_lakh": 92.5,
+          "median_km": 22000
+        },
+        {
+          "year": 2023,
+          "listings": 62,
+          "median_price_lakh": 89.6,
+          "median_km": 32000
+        },
+        {
+          "year": 2022,
+          "listings": 122,
+          "median_price_lakh": 76.0,
+          "median_km": 52000
+        },
+        {
+          "year": 2021,
+          "listings": 232,
+          "median_price_lakh": 65.0,
+          "median_km": 50675
+        },
+        {
+          "year": 2020,
+          "listings": 201,
+          "median_price_lakh": 61.5,
+          "median_km": 67000
+        },
+        {
+          "year": 2019,
+          "listings": 197,
+          "median_price_lakh": 56.8,
+          "median_km": 79500
+        },
+        {
+          "year": 2018,
+          "listings": 317,
+          "median_price_lakh": 52.5,
+          "median_km": 83161
+        },
+        {
+          "year": 2017,
+          "listings": 347,
+          "median_price_lakh": 49.0,
+          "median_km": 95000
+        },
+        {
+          "year": 2016,
+          "listings": 223,
+          "median_price_lakh": 46.6,
+          "median_km": 100000
+        },
+        {
+          "year": 2015,
+          "listings": 136,
+          "median_price_lakh": 37.1,
+          "median_km": 115000
+        },
+        {
+          "year": 2014,
+          "listings": 179,
+          "median_price_lakh": 35.0,
+          "median_km": 124167
+        },
+        {
+          "year": 2013,
+          "listings": 229,
+          "median_price_lakh": 34.5,
+          "median_km": 130000
+        },
+        {
+          "year": 2012,
+          "listings": 131,
+          "median_price_lakh": 29.6,
+          "median_km": 131489
+        },
+        {
+          "year": 2011,
+          "listings": 174,
+          "median_price_lakh": 26.5,
+          "median_km": 125000
+        }
+      ],
+      "depreciation": {
+        "available": true,
+        "pct_per_year": 8.8,
+        "model_years_used": 16,
+        "from_year": 2010,
+        "to_year": 2025,
+        "listings_used": 2808
+      },
+      "mileage_by_age": [
+        {
+          "ages": "0-2",
+          "listings": 152,
+          "median_km": 22000,
+          "p25_km": 10000,
+          "p75_km": 34000
+        },
+        {
+          "ages": "3-5",
+          "listings": 555,
+          "median_km": 59000,
+          "p25_km": 42000,
+          "p75_km": 74000
+        },
+        {
+          "ages": "6-10",
+          "listings": 1220,
+          "median_km": 90000,
+          "p25_km": 73000,
+          "p75_km": 116000
+        },
+        {
+          "ages": "11-15",
+          "listings": 881,
+          "median_km": 130000,
+          "p25_km": 101792,
+          "p75_km": 156000
+        },
+        {
+          "ages": "16-20",
+          "listings": 998,
+          "median_km": 150000,
+          "p25_km": 114000,
+          "p75_km": 198000
+        },
+        {
+          "ages": "21+",
+          "listings": 1173,
+          "median_km": 154000,
+          "p25_km": 100000,
+          "p75_km": 200000
+        }
+      ],
+      "top_cities": [
+        {
+          "city": "Lahore",
+          "listings": 1162,
+          "pct": 23.3
+        },
+        {
+          "city": "Karachi",
+          "listings": 853,
+          "pct": 17.1
+        },
+        {
+          "city": "Islamabad",
+          "listings": 837,
+          "pct": 16.8
+        },
+        {
+          "city": "Rawalpindi",
+          "listings": 354,
+          "pct": 7.1
+        },
+        {
+          "city": "Peshawar",
+          "listings": 241,
+          "pct": 4.8
+        }
+      ],
+      "assembly_pct": {
+        "local": 91.8,
+        "imported": 8.2
+      },
+      "transmission_pct": {
+        "automatic": 72.8,
+        "manual": 27.2
+      },
+      "fuel_pct": {
+        "petrol": 98.8,
+        "hybrid": 1.0,
+        "cng": 0.2,
+        "lpg": 0.1
+      }
+    },
+    "suzuki-mehran": {
+      "make": "Suzuki",
+      "model": "Mehran",
+      "listings": 4413,
+      "model_years": [
+        1966,
+        2020
+      ],
+      "median_price_lakh": 9.5,
+      "price_by_model_year": [
+        {
+          "year": 2019,
+          "listings": 175,
+          "median_price_lakh": 15.0,
+          "median_km": 62832
+        },
+        {
+          "year": 2018,
+          "listings": 351,
+          "median_price_lakh": 14.0,
+          "median_km": 65000
+        },
+        {
+          "year": 2017,
+          "listings": 380,
+          "median_price_lakh": 13.1,
+          "median_km": 70000
+        },
+        {
+          "year": 2016,
+          "listings": 320,
+          "median_price_lakh": 12.2,
+          "median_km": 70000
+        },
+        {
+          "year": 2015,
+          "listings": 310,
+          "median_price_lakh": 11.8,
+          "median_km": 70000
+        },
+        {
+          "year": 2014,
+          "listings": 243,
+          "median_price_lakh": 11.0,
+          "median_km": 75000
+        },
+        {
+          "year": 2013,
+          "listings": 229,
+          "median_price_lakh": 10.8,
+          "median_km": 74000
+        },
+        {
+          "year": 2012,
+          "listings": 243,
+          "median_price_lakh": 9.4,
+          "median_km": 73000
+        },
+        {
+          "year": 2011,
+          "listings": 241,
+          "median_price_lakh": 9.0,
+          "median_km": 80000
+        },
+        {
+          "year": 2010,
+          "listings": 180,
+          "median_price_lakh": 8.6,
+          "median_km": 75330
+        },
+        {
+          "year": 2009,
+          "listings": 143,
+          "median_price_lakh": 8.2,
+          "median_km": 86000
+        },
+        {
+          "year": 2008,
+          "listings": 230,
+          "median_price_lakh": 7.8,
+          "median_km": 71266
+        },
+        {
+          "year": 2007,
+          "listings": 232,
+          "median_price_lakh": 7.2,
+          "median_km": 80000
+        },
+        {
+          "year": 2006,
+          "listings": 177,
+          "median_price_lakh": 6.8,
+          "median_km": 88963
+        },
+        {
+          "year": 2005,
+          "listings": 154,
+          "median_price_lakh": 6.2,
+          "median_km": 80000
+        }
+      ],
+      "depreciation": {
+        "available": true,
+        "pct_per_year": 6.0,
+        "model_years_used": 10,
+        "from_year": 2010,
+        "to_year": 2019,
+        "listings_used": 2672
+      },
+      "mileage_by_age": [
+        {
+          "ages": "6-10",
+          "listings": 1536,
+          "median_km": 68000,
+          "p25_km": 48000,
+          "p75_km": 88974
+        },
+        {
+          "ages": "11-15",
+          "listings": 1136,
+          "median_km": 75000,
+          "p25_km": 46825,
+          "p75_km": 100000
+        },
+        {
+          "ages": "16-20",
+          "listings": 936,
+          "median_km": 80000,
+          "p25_km": 49000,
+          "p75_km": 100000
+        },
+        {
+          "ages": "21+",
+          "listings": 804,
+          "median_km": 99945,
+          "p25_km": 50000,
+          "p75_km": 125852
+        }
+      ],
+      "top_cities": [
+        {
+          "city": "Lahore",
+          "listings": 732,
+          "pct": 16.6
+        },
+        {
+          "city": "Islamabad",
+          "listings": 731,
+          "pct": 16.6
+        },
+        {
+          "city": "Rawalpindi",
+          "listings": 668,
+          "pct": 15.1
+        },
+        {
+          "city": "Karachi",
+          "listings": 481,
+          "pct": 10.9
+        },
+        {
+          "city": "Multan",
+          "listings": 141,
+          "pct": 3.2
+        }
+      ],
+      "assembly_pct": {
+        "local": 97.6,
+        "imported": 2.4
+      },
+      "transmission_pct": {
+        "manual": 99.7,
+        "automatic": 0.3
+      },
+      "fuel_pct": {
+        "petrol": 97.6,
+        "cng": 2.0,
+        "lpg": 0.4,
+        "hybrid": 0.1
+      }
+    },
+    "suzuki-alto": {
+      "make": "Suzuki",
+      "model": "Alto",
+      "listings": 4147,
+      "model_years": [
+        1993,
+        2025
+      ],
+      "median_price_lakh": 24.2,
+      "price_by_model_year": [
+        {
+          "year": 2025,
+          "listings": 223,
+          "median_price_lakh": 32.5,
+          "median_km": 165
+        },
+        {
+          "year": 2024,
+          "listings": 342,
+          "median_price_lakh": 28.9,
+          "median_km": 16000
+        },
+        {
+          "year": 2023,
+          "listings": 264,
+          "median_price_lakh": 28.8,
+          "median_km": 29500
+        },
+        {
+          "year": 2022,
+          "listings": 634,
+          "median_price_lakh": 26.2,
+          "median_km": 42000
+        },
+        {
+          "year": 2021,
+          "listings": 531,
+          "median_price_lakh": 25.0,
+          "median_km": 54500
+        },
+        {
+          "year": 2020,
+          "listings": 239,
+          "median_price_lakh": 24.5,
+          "median_km": 65120
+        },
+        {
+          "year": 2019,
+          "listings": 203,
+          "median_price_lakh": 24.0,
+          "median_km": 73000
+        },
+        {
+          "year": 2018,
+          "listings": 18,
+          "median_price_lakh": 28.5,
+          "median_km": 95500
+        },
+        {
+          "year": 2017,
+          "listings": 22,
+          "median_price_lakh": 25.0,
+          "median_km": 90000
+        },
+        {
+          "year": 2016,
+          "listings": 34,
+          "median_price_lakh": 25.4,
+          "median_km": 99000
+        },
+        {
+          "year": 2015,
+          "listings": 75,
+          "median_price_lakh": 25.5,
+          "median_km": 107000
+        },
+        {
+          "year": 2014,
+          "listings": 76,
+          "median_price_lakh": 23.0,
+          "median_km": 103104
+        },
+        {
+          "year": 2013,
+          "listings": 59,
+          "median_price_lakh": 22.0,
+          "median_km": 103000
+        },
+        {
+          "year": 2012,
+          "listings": 184,
+          "median_price_lakh": 12.9,
+          "median_km": 101484
+        },
+        {
+          "year": 2011,
+          "listings": 174,
+          "median_price_lakh": 12.5,
+          "median_km": 119500
+        }
+      ],
+      "depreciation": {
+        "available": true,
+        "pct_per_year": 5.8,
+        "model_years_used": 15,
+        "from_year": 2010,
+        "to_year": 2025,
+        "listings_used": 3202
+      },
+      "mileage_by_age": [
+        {
+          "ages": "0-2",
+          "listings": 829,
+          "median_km": 14500,
+          "p25_km": 4000,
+          "p75_km": 28000
+        },
+        {
+          "ages": "3-5",
+          "listings": 1404,
+          "median_km": 50000,
+          "p25_km": 34000,
+          "p75_km": 68000
+        },
+        {
+          "ages": "6-10",
+          "listings": 352,
+          "median_km": 85000,
+          "p25_km": 63150,
+          "p75_km": 112000
+        },
+        {
+          "ages": "11-15",
+          "listings": 635,
+          "median_km": 105000,
+          "p25_km": 84000,
+          "p75_km": 145000
+        },
+        {
+          "ages": "16-20",
+          "listings": 749,
+          "median_km": 116000,
+          "p25_km": 80000,
+          "p75_km": 170000
+        },
+        {
+          "ages": "21+",
+          "listings": 178,
+          "median_km": 103000,
+          "p25_km": 80000,
+          "p75_km": 200000
+        }
+      ],
+      "top_cities": [
+        {
+          "city": "Karachi",
+          "listings": 1027,
+          "pct": 24.8
+        },
+        {
+          "city": "Lahore",
+          "listings": 713,
+          "pct": 17.2
+        },
+        {
+          "city": "Islamabad",
+          "listings": 549,
+          "pct": 13.2
+        },
+        {
+          "city": "Rawalpindi",
+          "listings": 322,
+          "pct": 7.8
+        },
+        {
+          "city": "Peshawar",
+          "listings": 214,
+          "pct": 5.2
+        }
+      ],
+      "assembly_pct": {
+        "local": 80.3,
+        "imported": 19.7
+      },
+      "transmission_pct": {
+        "manual": 59.7,
+        "automatic": 40.3
+      },
+      "fuel_pct": {
+        "petrol": 93.0,
+        "cng": 4.3,
+        "hybrid": 2.2,
+        "lpg": 0.5
+      }
+    },
+    "honda-city": {
+      "make": "Honda",
+      "model": "City",
+      "listings": 3372,
+      "model_years": [
+        1988,
+        2025
+      ],
+      "median_price_lakh": 31.0,
+      "price_by_model_year": [
+        {
+          "year": 2025,
+          "listings": 45,
+          "median_price_lakh": 52.2,
+          "median_km": 2100
+        },
+        {
+          "year": 2024,
+          "listings": 58,
+          "median_price_lakh": 49.8,
+          "median_km": 17950
+        },
+        {
+          "year": 2023,
+          "listings": 48,
+          "median_price_lakh": 50.0,
+          "median_km": 32250
+        },
+        {
+          "year": 2022,
+          "listings": 176,
+          "median_price_lakh": 47.6,
+          "median_km": 48956
+        },
+        {
+          "year": 2021,
+          "listings": 143,
+          "median_price_lakh": 43.0,
+          "median_km": 55835
+        },
+        {
+          "year": 2020,
+          "listings": 113,
+          "median_price_lakh": 40.0,
+          "median_km": 70000
+        },
+        {
+          "year": 2019,
+          "listings": 191,
+          "median_price_lakh": 38.0,
+          "median_km": 80147
+        },
+        {
+          "year": 2018,
+          "listings": 334,
+          "median_price_lakh": 36.4,
+          "median_km": 88000
+        },
+        {
+          "year": 2017,
+          "listings": 199,
+          "median_price_lakh": 34.5,
+          "median_km": 99800
+        },
+        {
+          "year": 2016,
+          "listings": 241,
+          "median_price_lakh": 32.5,
+          "median_km": 110000
+        },
+        {
+          "year": 2015,
+          "listings": 219,
+          "median_price_lakh": 31.5,
+          "median_km": 116000
+        },
+        {
+          "year": 2014,
+          "listings": 144,
+          "median_price_lakh": 30.0,
+          "median_km": 118500
+        },
+        {
+          "year": 2013,
+          "listings": 126,
+          "median_price_lakh": 29.0,
+          "median_km": 130500
+        },
+        {
+          "year": 2012,
+          "listings": 65,
+          "median_price_lakh": 27.4,
+          "median_km": 136313
+        },
+        {
+          "year": 2011,
+          "listings": 92,
+          "median_price_lakh": 25.6,
+          "median_km": 135500
+        }
+      ],
+      "depreciation": {
+        "available": true,
+        "pct_per_year": 5.1,
+        "model_years_used": 16,
+        "from_year": 2010,
+        "to_year": 2025,
+        "listings_used": 2276
+      },
+      "mileage_by_age": [
+        {
+          "ages": "0-2",
+          "listings": 151,
+          "median_km": 16000,
+          "p25_km": 4250,
+          "p75_km": 26000
+        },
+        {
+          "ages": "3-5",
+          "listings": 432,
+          "median_km": 55000,
+          "p25_km": 39750,
+          "p75_km": 73000
+        },
+        {
+          "ages": "6-10",
+          "listings": 1184,
+          "median_km": 97000,
+          "p25_km": 77000,
+          "p75_km": 122017
+        },
+        {
+          "ages": "11-15",
+          "listings": 509,
+          "median_km": 132000,
+          "p25_km": 100000,
+          "p75_km": 165217
+        },
+        {
+          "ages": "16-20",
+          "listings": 666,
+          "median_km": 170000,
+          "p25_km": 125916,
+          "p75_km": 215750
+        },
+        {
+          "ages": "21+",
+          "listings": 430,
+          "median_km": 155994,
+          "p25_km": 100000,
+          "p75_km": 210000
+        }
+      ],
+      "top_cities": [
+        {
+          "city": "Lahore",
+          "listings": 932,
+          "pct": 27.6
+        },
+        {
+          "city": "Islamabad",
+          "listings": 475,
+          "pct": 14.1
+        },
+        {
+          "city": "Karachi",
+          "listings": 455,
+          "pct": 13.5
+        },
+        {
+          "city": "Rawalpindi",
+          "listings": 229,
+          "pct": 6.8
+        },
+        {
+          "city": "Faisalabad",
+          "listings": 172,
+          "pct": 5.1
+        }
+      ],
+      "assembly_pct": {
+        "local": 96.4,
+        "imported": 3.6
+      },
+      "transmission_pct": {
+        "manual": 64.1,
+        "automatic": 35.9
+      },
+      "fuel_pct": {
+        "petrol": 99.7,
+        "cng": 0.2,
+        "lpg": 0.1,
+        "hybrid": 0.0
+      }
+    },
+    "suzuki-cultus": {
+      "make": "Suzuki",
+      "model": "Cultus",
+      "listings": 3289,
+      "model_years": [
+        1988,
+        2025
+      ],
+      "median_price_lakh": 13.4,
+      "price_by_model_year": [
+        {
+          "year": 2023,
+          "listings": 14,
+          "median_price_lakh": 38.3,
+          "median_km": 40100
+        },
+        {
+          "year": 2022,
+          "listings": 90,
+          "median_price_lakh": 35.0,
+          "median_km": 44500
+        },
+        {
+          "year": 2021,
+          "listings": 154,
+          "median_price_lakh": 33.3,
+          "median_km": 54500
+        },
+        {
+          "year": 2020,
+          "listings": 109,
+          "median_price_lakh": 30.0,
+          "median_km": 75000
+        },
+        {
+          "year": 2019,
+          "listings": 152,
+          "median_price_lakh": 28.0,
+          "median_km": 83500
+        },
+        {
+          "year": 2018,
+          "listings": 173,
+          "median_price_lakh": 25.6,
+          "median_km": 98000
+        },
+        {
+          "year": 2017,
+          "listings": 177,
+          "median_price_lakh": 21.5,
+          "median_km": 92000
+        },
+        {
+          "year": 2016,
+          "listings": 197,
+          "median_price_lakh": 17.2,
+          "median_km": 80000
+        },
+        {
+          "year": 2015,
+          "listings": 158,
+          "median_price_lakh": 15.8,
+          "median_km": 82372
+        },
+        {
+          "year": 2014,
+          "listings": 149,
+          "median_price_lakh": 15.1,
+          "median_km": 85000
+        },
+        {
+          "year": 2013,
+          "listings": 115,
+          "median_price_lakh": 14.3,
+          "median_km": 85000
+        },
+        {
+          "year": 2012,
+          "listings": 132,
+          "median_price_lakh": 13.8,
+          "median_km": 90000
+        },
+        {
+          "year": 2011,
+          "listings": 116,
+          "median_price_lakh": 12.8,
+          "median_km": 88600
+        },
+        {
+          "year": 2010,
+          "listings": 106,
+          "median_price_lakh": 12.5,
+          "median_km": 84000
+        },
+        {
+          "year": 2009,
+          "listings": 99,
+          "median_price_lakh": 11.8,
+          "median_km": 80000
+        }
+      ],
+      "depreciation": {
+        "available": true,
+        "pct_per_year": 9.3,
+        "model_years_used": 13,
+        "from_year": 2010,
+        "to_year": 2022,
+        "listings_used": 1828
+      },
+      "mileage_by_age": [
+        {
+          "ages": "0-2",
+          "listings": 23,
+          "median_km": 38000,
+          "p25_km": 20200,
+          "p75_km": 48250
+        },
+        {
+          "ages": "3-5",
+          "listings": 353,
+          "median_km": 57875,
+          "p25_km": 40000,
+          "p75_km": 80000
+        },
+        {
+          "ages": "6-10",
+          "listings": 857,
+          "median_km": 88000,
+          "p25_km": 67000,
+          "p75_km": 109000
+        },
+        {
+          "ages": "11-15",
+          "listings": 618,
+          "median_km": 86250,
+          "p25_km": 60519,
+          "p75_km": 100000
+        },
+        {
+          "ages": "16-20",
+          "listings": 1128,
+          "median_km": 87000,
+          "p25_km": 54831,
+          "p75_km": 116012
+        },
+        {
+          "ages": "21+",
+          "listings": 310,
+          "median_km": 96000,
+          "p25_km": 54000,
+          "p75_km": 123380
+        }
+      ],
+      "top_cities": [
+        {
+          "city": "Karachi",
+          "listings": 736,
+          "pct": 22.4
+        },
+        {
+          "city": "Lahore",
+          "listings": 657,
+          "pct": 20.0
+        },
+        {
+          "city": "Islamabad",
+          "listings": 328,
+          "pct": 10.0
+        },
+        {
+          "city": "Rawalpindi",
+          "listings": 268,
+          "pct": 8.1
+        },
+        {
+          "city": "Faisalabad",
+          "listings": 164,
+          "pct": 5.0
+        }
+      ],
+      "assembly_pct": {
+        "local": 97.8,
+        "imported": 2.2
+      },
+      "transmission_pct": {
+        "manual": 94.7,
+        "automatic": 5.3
+      },
+      "fuel_pct": {
+        "petrol": 97.8,
+        "cng": 1.5,
+        "lpg": 0.7,
+        "diesel": 0.0,
+        "hybrid": 0.0
+      }
+    },
+    "suzuki-wagon-r": {
+      "make": "Suzuki",
+      "model": "Wagon R",
+      "listings": 1521,
+      "model_years": [
+        1995,
+        2025
+      ],
+      "median_price_lakh": 24.5,
+      "price_by_model_year": [
+        {
+          "year": 2024,
+          "listings": 25,
+          "median_price_lakh": 35.0,
+          "median_km": 18000
+        },
+        {
+          "year": 2023,
+          "listings": 56,
+          "median_price_lakh": 35.1,
+          "median_km": 14714
+        },
+        {
+          "year": 2022,
+          "listings": 206,
+          "median_price_lakh": 32.5,
+          "median_km": 31000
+        },
+        {
+          "year": 2021,
+          "listings": 184,
+          "median_price_lakh": 29.0,
+          "median_km": 51524
+        },
+        {
+          "year": 2020,
+          "listings": 80,
+          "median_price_lakh": 27.0,
+          "median_km": 66500
+        },
+        {
+          "year": 2019,
+          "listings": 156,
+          "median_price_lakh": 24.4,
+          "median_km": 93500
+        },
+        {
+          "year": 2018,
+          "listings": 253,
+          "median_price_lakh": 23.1,
+          "median_km": 90000
+        },
+        {
+          "year": 2017,
+          "listings": 188,
+          "median_price_lakh": 22.0,
+          "median_km": 100000
+        },
+        {
+          "year": 2016,
+          "listings": 76,
+          "median_price_lakh": 20.1,
+          "median_km": 115000
+        },
+        {
+          "year": 2015,
+          "listings": 97,
+          "median_price_lakh": 22.0,
+          "median_km": 110000
+        },
+        {
+          "year": 2014,
+          "listings": 99,
+          "median_price_lakh": 22.5,
+          "median_km": 113000
+        },
+        {
+          "year": 2013,
+          "listings": 21,
+          "median_price_lakh": 23.5,
+          "median_km": 112000
+        },
+        {
+          "year": 2012,
+          "listings": 21,
+          "median_price_lakh": 22.0,
+          "median_km": 110000
+        },
+        {
+          "year": 2011,
+          "listings": 10,
+          "median_price_lakh": 21.7,
+          "median_km": 119000
+        },
+        {
+          "year": 2007,
+          "listings": 11,
+          "median_price_lakh": 16.2,
+          "median_km": 140000
+        }
+      ],
+      "depreciation": {
+        "available": true,
+        "pct_per_year": 5.1,
+        "model_years_used": 13,
+        "from_year": 2012,
+        "to_year": 2024,
+        "listings_used": 1462
+      },
+      "mileage_by_age": [
+        {
+          "ages": "0-2",
+          "listings": 87,
+          "median_km": 16000,
+          "p25_km": 6863,
+          "p75_km": 28500
+        },
+        {
+          "ages": "3-5",
+          "listings": 470,
+          "median_km": 47000,
+          "p25_km": 25000,
+          "p75_km": 67000
+        },
+        {
+          "ages": "6-10",
+          "listings": 770,
+          "median_km": 96783,
+          "p25_km": 77000,
+          "p75_km": 126000
+        },
+        {
+          "ages": "11-15",
+          "listings": 158,
+          "median_km": 112500,
+          "p25_km": 83350,
+          "p75_km": 140000
+        },
+        {
+          "ages": "16-20",
+          "listings": 28,
+          "median_km": 140500,
+          "p25_km": 109750,
+          "p75_km": 168637
+        }
+      ],
+      "top_cities": [
+        {
+          "city": "Lahore",
+          "listings": 365,
+          "pct": 24.0
+        },
+        {
+          "city": "Karachi",
+          "listings": 216,
+          "pct": 14.2
+        },
+        {
+          "city": "Islamabad",
+          "listings": 212,
+          "pct": 13.9
+        },
+        {
+          "city": "Rawalpindi",
+          "listings": 98,
+          "pct": 6.4
+        },
+        {
+          "city": "Faisalabad",
+          "listings": 79,
+          "pct": 5.2
+        }
+      ],
+      "assembly_pct": {
+        "local": 67.3,
+        "imported": 32.7
+      },
+      "transmission_pct": {
+        "manual": 63.1,
+        "automatic": 36.9
+      },
+      "fuel_pct": {
+        "petrol": 86.8,
+        "hybrid": 13.2
+      }
+    },
+    "toyota-vitz": {
+      "make": "Toyota",
+      "model": "Vitz",
+      "listings": 1420,
+      "model_years": [
+        1999,
+        2024
+      ],
+      "median_price_lakh": 25.5,
+      "price_by_model_year": [
+        {
+          "year": 2019,
+          "listings": 31,
+          "median_price_lakh": 41.0,
+          "median_km": 67600
+        },
+        {
+          "year": 2018,
+          "listings": 105,
+          "median_price_lakh": 38.9,
+          "median_km": 80000
+        },
+        {
+          "year": 2017,
+          "listings": 72,
+          "median_price_lakh": 37.5,
+          "median_km": 96000
+        },
+        {
+          "year": 2016,
+          "listings": 24,
+          "median_price_lakh": 32.5,
+          "median_km": 93000
+        },
+        {
+          "year": 2015,
+          "listings": 79,
+          "median_price_lakh": 32.5,
+          "median_km": 100000
+        },
+        {
+          "year": 2014,
+          "listings": 128,
+          "median_price_lakh": 30.0,
+          "median_km": 103500
+        },
+        {
+          "year": 2013,
+          "listings": 84,
+          "median_price_lakh": 28.5,
+          "median_km": 112000
+        },
+        {
+          "year": 2012,
+          "listings": 105,
+          "median_price_lakh": 27.0,
+          "median_km": 110598
+        },
+        {
+          "year": 2011,
+          "listings": 103,
+          "median_price_lakh": 26.8,
+          "median_km": 120000
+        },
+        {
+          "year": 2010,
+          "listings": 71,
+          "median_price_lakh": 24.0,
+          "median_km": 124123
+        },
+        {
+          "year": 2009,
+          "listings": 62,
+          "median_price_lakh": 23.5,
+          "median_km": 124000
+        },
+        {
+          "year": 2008,
+          "listings": 74,
+          "median_price_lakh": 23.0,
+          "median_km": 128500
+        },
+        {
+          "year": 2007,
+          "listings": 105,
+          "median_price_lakh": 22.9,
+          "median_km": 135000
+        },
+        {
+          "year": 2006,
+          "listings": 104,
+          "median_price_lakh": 21.9,
+          "median_km": 148000
+        },
+        {
+          "year": 2005,
+          "listings": 48,
+          "median_price_lakh": 21.0,
+          "median_km": 150000
+        }
+      ],
+      "depreciation": {
+        "available": true,
+        "pct_per_year": 5.6,
+        "model_years_used": 10,
+        "from_year": 2010,
+        "to_year": 2019,
+        "listings_used": 802
+      },
+      "mileage_by_age": [
+        {
+          "ages": "3-5",
+          "listings": 16,
+          "median_km": 78500,
+          "p25_km": 53000,
+          "p75_km": 93675
+        },
+        {
+          "ages": "6-10",
+          "listings": 311,
+          "median_km": 88000,
+          "p25_km": 72000,
+          "p75_km": 108474
+        },
+        {
+          "ages": "11-15",
+          "listings": 491,
+          "median_km": 113751,
+          "p25_km": 90703,
+          "p75_km": 148701
+        },
+        {
+          "ages": "16-20",
+          "listings": 393,
+          "median_km": 135000,
+          "p25_km": 100000,
+          "p75_km": 175000
+        },
+        {
+          "ages": "21+",
+          "listings": 208,
+          "median_km": 135000,
+          "p25_km": 100000,
+          "p75_km": 181500
+        }
+      ],
+      "top_cities": [
+        {
+          "city": "Karachi",
+          "listings": 283,
+          "pct": 19.9
+        },
+        {
+          "city": "Lahore",
+          "listings": 210,
+          "pct": 14.8
+        },
+        {
+          "city": "Islamabad",
+          "listings": 199,
+          "pct": 14.0
+        },
+        {
+          "city": "Peshawar",
+          "listings": 129,
+          "pct": 9.1
+        },
+        {
+          "city": "Rawalpindi",
+          "listings": 76,
+          "pct": 5.4
+        }
+      ],
+      "assembly_pct": {
+        "imported": 99.3,
+        "local": 0.7
+      },
+      "transmission_pct": {
+        "automatic": 98.2,
+        "manual": 1.8
+      },
+      "fuel_pct": {
+        "petrol": 99.2,
+        "hybrid": 0.8,
+        "cng": 0.1
+      }
+    },
+    "daihatsu-mira": {
+      "make": "Daihatsu",
+      "model": "Mira",
+      "listings": 1090,
+      "model_years": [
+        1996,
+        2025
+      ],
+      "median_price_lakh": 29.5,
+      "price_by_model_year": [
+        {
+          "year": 2024,
+          "listings": 13,
+          "median_price_lakh": 38.0,
+          "median_km": 5040
+        },
+        {
+          "year": 2023,
+          "listings": 55,
+          "median_price_lakh": 36.5,
+          "median_km": 8199
+        },
+        {
+          "year": 2022,
+          "listings": 239,
+          "median_price_lakh": 36.0,
+          "median_km": 19620
+        },
+        {
+          "year": 2021,
+          "listings": 107,
+          "median_price_lakh": 35.0,
+          "median_km": 33000
+        },
+        {
+          "year": 2020,
+          "listings": 47,
+          "median_price_lakh": 34.0,
+          "median_km": 55000
+        },
+        {
+          "year": 2019,
+          "listings": 28,
+          "median_price_lakh": 31.5,
+          "median_km": 65000
+        },
+        {
+          "year": 2018,
+          "listings": 56,
+          "median_price_lakh": 30.4,
+          "median_km": 75000
+        },
+        {
+          "year": 2017,
+          "listings": 57,
+          "median_price_lakh": 29.0,
+          "median_km": 85000
+        },
+        {
+          "year": 2016,
+          "listings": 35,
+          "median_price_lakh": 24.5,
+          "median_km": 90000
+        },
+        {
+          "year": 2015,
+          "listings": 69,
+          "median_price_lakh": 24.5,
+          "median_km": 99500
+        },
+        {
+          "year": 2014,
+          "listings": 98,
+          "median_price_lakh": 23.5,
+          "median_km": 97500
+        },
+        {
+          "year": 2013,
+          "listings": 78,
+          "median_price_lakh": 22.8,
+          "median_km": 101000
+        },
+        {
+          "year": 2012,
+          "listings": 77,
+          "median_price_lakh": 22.2,
+          "median_km": 104821
+        },
+        {
+          "year": 2011,
+          "listings": 33,
+          "median_price_lakh": 21.5,
+          "median_km": 120000
+        },
+        {
+          "year": 2009,
+          "listings": 10,
+          "median_price_lakh": 18.4,
+          "median_km": 121192
+        }
+      ],
+      "depreciation": {
+        "available": true,
+        "pct_per_year": 4.9,
+        "model_years_used": 13,
+        "from_year": 2011,
+        "to_year": 2023,
+        "listings_used": 979
+      },
+      "mileage_by_age": [
+        {
+          "ages": "0-2",
+          "listings": 71,
+          "median_km": 7900,
+          "p25_km": 5000,
+          "p75_km": 16684
+        },
+        {
+          "ages": "3-5",
+          "listings": 393,
+          "median_km": 26000,
+          "p25_km": 13000,
+          "p75_km": 45000
+        },
+        {
+          "ages": "6-10",
+          "listings": 245,
+          "median_km": 86075,
+          "p25_km": 63000,
+          "p75_km": 104000
+        },
+        {
+          "ages": "11-15",
+          "listings": 290,
+          "median_km": 102182,
+          "p25_km": 86520,
+          "p75_km": 130750
+        },
+        {
+          "ages": "16-20",
+          "listings": 84,
+          "median_km": 124000,
+          "p25_km": 100000,
+          "p75_km": 152195
+        }
+      ],
+      "top_cities": [
+        {
+          "city": "Karachi",
+          "listings": 576,
+          "pct": 52.8
+        },
+        {
+          "city": "Lahore",
+          "listings": 132,
+          "pct": 12.1
+        },
+        {
+          "city": "Islamabad",
+          "listings": 130,
+          "pct": 11.9
+        },
+        {
+          "city": "Rawalpindi",
+          "listings": 66,
+          "pct": 6.1
+        },
+        {
+          "city": "Hyderabad",
+          "listings": 23,
+          "pct": 2.1
+        }
+      ],
+      "assembly_pct": {
+        "imported": 98.1,
+        "local": 1.9
+      },
+      "transmission_pct": {
+        "automatic": 98.7,
+        "manual": 1.3
+      },
+      "fuel_pct": {
+        "petrol": 99.8,
+        "cng": 0.2
+      }
+    },
+    "suzuki-bolan": {
+      "make": "Suzuki",
+      "model": "Bolan",
+      "listings": 1028,
+      "model_years": [
+        1980,
+        2025
+      ],
+      "median_price_lakh": 11.0,
+      "price_by_model_year": [
+        {
+          "year": 2024,
+          "listings": 29,
+          "median_price_lakh": 23.0,
+          "median_km": 3500
+        },
+        {
+          "year": 2023,
+          "listings": 11,
+          "median_price_lakh": 22.0,
+          "median_km": 16000
+        },
+        {
+          "year": 2022,
+          "listings": 49,
+          "median_price_lakh": 19.0,
+          "median_km": 33568
+        },
+        {
+          "year": 2021,
+          "listings": 55,
+          "median_price_lakh": 18.6,
+          "median_km": 36423
+        },
+        {
+          "year": 2020,
+          "listings": 18,
+          "median_price_lakh": 17.0,
+          "median_km": 61500
+        },
+        {
+          "year": 2019,
+          "listings": 47,
+          "median_price_lakh": 16.0,
+          "median_km": 54000
+        },
+        {
+          "year": 2018,
+          "listings": 67,
+          "median_price_lakh": 14.2,
+          "median_km": 57513
+        },
+        {
+          "year": 2017,
+          "listings": 57,
+          "median_price_lakh": 14.1,
+          "median_km": 65000
+        },
+        {
+          "year": 2016,
+          "listings": 66,
+          "median_price_lakh": 12.0,
+          "median_km": 60000
+        },
+        {
+          "year": 2015,
+          "listings": 95,
+          "median_price_lakh": 10.5,
+          "median_km": 73000
+        },
+        {
+          "year": 2014,
+          "listings": 39,
+          "median_price_lakh": 11.8,
+          "median_km": 72000
+        },
+        {
+          "year": 2013,
+          "listings": 42,
+          "median_price_lakh": 11.6,
+          "median_km": 70000
+        },
+        {
+          "year": 2012,
+          "listings": 48,
+          "median_price_lakh": 8.9,
+          "median_km": 85000
+        },
+        {
+          "year": 2011,
+          "listings": 48,
+          "median_price_lakh": 9.2,
+          "median_km": 90214
+        },
+        {
+          "year": 2010,
+          "listings": 37,
+          "median_price_lakh": 10.0,
+          "median_km": 70000
+        }
+      ],
+      "depreciation": {
+        "available": true,
+        "pct_per_year": 6.5,
+        "model_years_used": 13,
+        "from_year": 2010,
+        "to_year": 2024,
+        "listings_used": 679
+      },
+      "mileage_by_age": [
+        {
+          "ages": "0-2",
+          "listings": 48,
+          "median_km": 3750,
+          "p25_km": 168,
+          "p75_km": 15250
+        },
+        {
+          "ages": "3-5",
+          "listings": 122,
+          "median_km": 37500,
+          "p25_km": 23850,
+          "p75_km": 60000
+        },
+        {
+          "ages": "6-10",
+          "listings": 332,
+          "median_km": 65000,
+          "p25_km": 40000,
+          "p75_km": 86469
+        },
+        {
+          "ages": "11-15",
+          "listings": 214,
+          "median_km": 80000,
+          "p25_km": 50000,
+          "p75_km": 100000
+        },
+        {
+          "ages": "16-20",
+          "listings": 147,
+          "median_km": 80000,
+          "p25_km": 50000,
+          "p75_km": 100000
+        },
+        {
+          "ages": "21+",
+          "listings": 165,
+          "median_km": 100000,
+          "p25_km": 30000,
+          "p75_km": 100000
+        }
+      ],
+      "top_cities": [
+        {
+          "city": "Karachi",
+          "listings": 199,
+          "pct": 19.4
+        },
+        {
+          "city": "Lahore",
+          "listings": 103,
+          "pct": 10.0
+        },
+        {
+          "city": "Islamabad",
+          "listings": 102,
+          "pct": 9.9
+        },
+        {
+          "city": "Rawalpindi",
+          "listings": 97,
+          "pct": 9.4
+        },
+        {
+          "city": "Sialkot",
+          "listings": 37,
+          "pct": 3.6
+        }
+      ],
+      "assembly_pct": {
+        "local": 93.9,
+        "imported": 6.1
+      },
+      "transmission_pct": {
+        "manual": 99.9,
+        "automatic": 0.1
+      },
+      "fuel_pct": {
+        "petrol": 95.7,
+        "cng": 3.3,
+        "lpg": 0.9,
+        "hybrid": 0.1
+      }
+    },
+    "suzuki-swift": {
+      "make": "Suzuki",
+      "model": "Swift",
+      "listings": 1021,
+      "model_years": [
+        1985,
+        2025
+      ],
+      "median_price_lakh": 25.3,
+      "price_by_model_year": [
+        {
+          "year": 2025,
+          "listings": 63,
+          "median_price_lakh": 51.2,
+          "median_km": 20
+        },
+        {
+          "year": 2024,
+          "listings": 36,
+          "median_price_lakh": 48.6,
+          "median_km": 15500
+        },
+        {
+          "year": 2023,
+          "listings": 54,
+          "median_price_lakh": 46.0,
+          "median_km": 32500
+        },
+        {
+          "year": 2022,
+          "listings": 107,
+          "median_price_lakh": 43.0,
+          "median_km": 40000
+        },
+        {
+          "year": 2021,
+          "listings": 22,
+          "median_price_lakh": 31.5,
+          "median_km": 59000
+        },
+        {
+          "year": 2020,
+          "listings": 36,
+          "median_price_lakh": 30.5,
+          "median_km": 70000
+        },
+        {
+          "year": 2019,
+          "listings": 66,
+          "median_price_lakh": 28.0,
+          "median_km": 72000
+        },
+        {
+          "year": 2018,
+          "listings": 82,
+          "median_price_lakh": 26.8,
+          "median_km": 88369
+        },
+        {
+          "year": 2017,
+          "listings": 84,
+          "median_price_lakh": 25.0,
+          "median_km": 82060
+        },
+        {
+          "year": 2016,
+          "listings": 55,
+          "median_price_lakh": 24.4,
+          "median_km": 100000
+        },
+        {
+          "year": 2015,
+          "listings": 53,
+          "median_price_lakh": 22.8,
+          "median_km": 96500
+        },
+        {
+          "year": 2014,
+          "listings": 70,
+          "median_price_lakh": 22.0,
+          "median_km": 118000
+        },
+        {
+          "year": 2013,
+          "listings": 61,
+          "median_price_lakh": 21.2,
+          "median_km": 120000
+        },
+        {
+          "year": 2012,
+          "listings": 79,
+          "median_price_lakh": 19.8,
+          "median_km": 125000
+        },
+        {
+          "year": 2011,
+          "listings": 61,
+          "median_price_lakh": 18.5,
+          "median_km": 122000
+        }
+      ],
+      "depreciation": {
+        "available": true,
+        "pct_per_year": 7.0,
+        "model_years_used": 16,
+        "from_year": 2010,
+        "to_year": 2025,
+        "listings_used": 975
+      },
+      "mileage_by_age": [
+        {
+          "ages": "0-2",
+          "listings": 153,
+          "median_km": 12817,
+          "p25_km": 30,
+          "p75_km": 28000
+        },
+        {
+          "ages": "3-5",
+          "listings": 165,
+          "median_km": 46900,
+          "p25_km": 35000,
+          "p75_km": 66000
+        },
+        {
+          "ages": "6-10",
+          "listings": 340,
+          "median_km": 88000,
+          "p25_km": 67875,
+          "p75_km": 110000
+        },
+        {
+          "ages": "11-15",
+          "listings": 317,
+          "median_km": 123000,
+          "p25_km": 96000,
+          "p75_km": 155000
+        },
+        {
+          "ages": "16-20",
+          "listings": 18,
+          "median_km": 100000,
+          "p25_km": 91250,
+          "p75_km": 149000
+        },
+        {
+          "ages": "21+",
+          "listings": 28,
+          "median_km": 100000,
+          "p25_km": 78750,
+          "p75_km": 200000
+        }
+      ],
+      "top_cities": [
+        {
+          "city": "Karachi",
+          "listings": 277,
+          "pct": 27.1
+        },
+        {
+          "city": "Lahore",
+          "listings": 236,
+          "pct": 23.1
+        },
+        {
+          "city": "Islamabad",
+          "listings": 144,
+          "pct": 14.1
+        },
+        {
+          "city": "Rawalpindi",
+          "listings": 69,
+          "pct": 6.8
+        },
+        {
+          "city": "Faisalabad",
+          "listings": 33,
+          "pct": 3.2
+        }
+      ],
+      "assembly_pct": {
+        "local": 91.4,
+        "imported": 8.6
+      },
+      "transmission_pct": {
+        "manual": 55.9,
+        "automatic": 44.1
+      },
+      "fuel_pct": {
+        "petrol": 99.6,
+        "cng": 0.2,
+        "hybrid": 0.1,
+        "lpg": 0.1
+      }
+    },
+    "toyota-passo": {
+      "make": "Toyota",
+      "model": "Passo",
+      "listings": 821,
+      "model_years": [
+        2004,
+        2023
+      ],
+      "median_price_lakh": 29.2,
+      "price_by_model_year": [
+        {
+          "year": 2023,
+          "listings": 17,
+          "median_price_lakh": 43.0,
+          "median_km": 19000
+        },
+        {
+          "year": 2022,
+          "listings": 70,
+          "median_price_lakh": 43.5,
+          "median_km": 25000
+        },
+        {
+          "year": 2021,
+          "listings": 57,
+          "median_price_lakh": 42.0,
+          "median_km": 38000
+        },
+        {
+          "year": 2020,
+          "listings": 42,
+          "median_price_lakh": 40.5,
+          "median_km": 40870
+        },
+        {
+          "year": 2019,
+          "listings": 32,
+          "median_price_lakh": 37.5,
+          "median_km": 54000
+        },
+        {
+          "year": 2018,
+          "listings": 55,
+          "median_price_lakh": 35.0,
+          "median_km": 76000
+        },
+        {
+          "year": 2017,
+          "listings": 39,
+          "median_price_lakh": 33.0,
+          "median_km": 90000
+        },
+        {
+          "year": 2016,
+          "listings": 45,
+          "median_price_lakh": 32.6,
+          "median_km": 106560
+        },
+        {
+          "year": 2015,
+          "listings": 59,
+          "median_price_lakh": 29.8,
+          "median_km": 96413
+        },
+        {
+          "year": 2014,
+          "listings": 66,
+          "median_price_lakh": 28.5,
+          "median_km": 105000
+        },
+        {
+          "year": 2013,
+          "listings": 53,
+          "median_price_lakh": 25.8,
+          "median_km": 106000
+        },
+        {
+          "year": 2012,
+          "listings": 44,
+          "median_price_lakh": 26.2,
+          "median_km": 123707
+        },
+        {
+          "year": 2011,
+          "listings": 43,
+          "median_price_lakh": 25.0,
+          "median_km": 112957
+        },
+        {
+          "year": 2010,
+          "listings": 44,
+          "median_price_lakh": 23.5,
+          "median_km": 113250
+        },
+        {
+          "year": 2009,
+          "listings": 19,
+          "median_price_lakh": 19.8,
+          "median_km": 97000
+        }
+      ],
+      "depreciation": {
+        "available": true,
+        "pct_per_year": 5.2,
+        "model_years_used": 13,
+        "from_year": 2010,
+        "to_year": 2022,
+        "listings_used": 649
+      },
+      "mileage_by_age": [
+        {
+          "ages": "0-2",
+          "listings": 17,
+          "median_km": 19000,
+          "p25_km": 9000,
+          "p75_km": 40000
+        },
+        {
+          "ages": "3-5",
+          "listings": 169,
+          "median_km": 31000,
+          "p25_km": 17558,
+          "p75_km": 49266
+        },
+        {
+          "ages": "6-10",
+          "listings": 230,
+          "median_km": 90000,
+          "p25_km": 65500,
+          "p75_km": 112000
+        },
+        {
+          "ages": "11-15",
+          "listings": 250,
+          "median_km": 110000,
+          "p25_km": 92000,
+          "p75_km": 136499
+        },
+        {
+          "ages": "16-20",
+          "listings": 151,
+          "median_km": 125000,
+          "p25_km": 96500,
+          "p75_km": 155500
+        }
+      ],
+      "top_cities": [
+        {
+          "city": "Karachi",
+          "listings": 219,
+          "pct": 26.7
+        },
+        {
+          "city": "Islamabad",
+          "listings": 204,
+          "pct": 24.8
+        },
+        {
+          "city": "Lahore",
+          "listings": 97,
+          "pct": 11.8
+        },
+        {
+          "city": "Rawalpindi",
+          "listings": 96,
+          "pct": 11.7
+        },
+        {
+          "city": "Peshawar",
+          "listings": 48,
+          "pct": 5.8
+        }
+      ],
+      "assembly_pct": {
+        "imported": 99.0,
+        "local": 1.0
+      },
+      "transmission_pct": {
+        "automatic": 99.9,
+        "manual": 0.1
+      },
+      "fuel_pct": {
+        "petrol": 100.0
+      }
+    },
+    "toyota-raize": {
+      "make": "Toyota",
+      "model": "Raize",
+      "listings": 790,
+      "model_years": [
+        2019,
+        2025
+      ],
+      "median_price_lakh": 59.9,
+      "price_by_model_year": [
+        {
+          "year": 2025,
+          "listings": 14,
+          "median_price_lakh": 57.0,
+          "median_km": 43000
+        },
+        {
+          "year": 2022,
+          "listings": 11,
+          "median_price_lakh": 65.0,
+          "median_km": 28226
+        },
+        {
+          "year": 2021,
+          "listings": 199,
+          "median_price_lakh": 60.0,
+          "median_km": 43000
+        },
+        {
+          "year": 2020,
+          "listings": 523,
+          "median_price_lakh": 60.0,
+          "median_km": 42000
+        },
+        {
+          "year": 2019,
+          "listings": 34,
+          "median_price_lakh": 56.2,
+          "median_km": 47250
+        }
+      ],
+      "depreciation": {
+        "available": false,
+        "model_years_used": 3,
+        "reason": "fewer than 4 model years aged 0-15 with >= 20 listings"
+      },
+      "mileage_by_age": [
+        {
+          "ages": "0-2",
+          "listings": 23,
+          "median_km": 45000,
+          "p25_km": 22500,
+          "p75_km": 56867
+        },
+        {
+          "ages": "3-5",
+          "listings": 733,
+          "median_km": 42000,
+          "p25_km": 28000,
+          "p75_km": 61000
+        },
+        {
+          "ages": "6-10",
+          "listings": 34,
+          "median_km": 47250,
+          "p25_km": 38125,
+          "p75_km": 52500
+        }
+      ],
+      "top_cities": [
+        {
+          "city": "Karachi",
+          "listings": 241,
+          "pct": 30.5
+        },
+        {
+          "city": "Lahore",
+          "listings": 185,
+          "pct": 23.4
+        },
+        {
+          "city": "Islamabad",
+          "listings": 128,
+          "pct": 16.2
+        },
+        {
+          "city": "Gujranwala",
+          "listings": 57,
+          "pct": 7.2
+        },
+        {
+          "city": "Peshawar",
+          "listings": 29,
+          "pct": 3.7
+        }
+      ],
+      "assembly_pct": {
+        "imported": 95.8,
+        "local": 4.2
+      },
+      "transmission_pct": {
+        "automatic": 100.0
+      },
+      "fuel_pct": {
+        "petrol": 98.4,
+        "hybrid": 1.6
+      }
+    },
+    "toyota-prado": {
+      "make": "Toyota",
+      "model": "Prado",
+      "listings": 764,
+      "model_years": [
+        1988,
+        2024
+      ],
+      "median_price_lakh": 161.0,
+      "price_by_model_year": [
+        {
+          "year": 2021,
+          "listings": 39,
+          "median_price_lakh": 326.0,
+          "median_km": 23000
+        },
+        {
+          "year": 2020,
+          "listings": 119,
+          "median_price_lakh": 293.0,
+          "median_km": 35000
+        },
+        {
+          "year": 2019,
+          "listings": 59,
+          "median_price_lakh": 268.0,
+          "median_km": 40931
+        },
+        {
+          "year": 2018,
+          "listings": 29,
+          "median_price_lakh": 265.0,
+          "median_km": 45025
+        },
+        {
+          "year": 2017,
+          "listings": 21,
+          "median_price_lakh": 249.0,
+          "median_km": 60000
+        },
+        {
+          "year": 2016,
+          "listings": 20,
+          "median_price_lakh": 199.5,
+          "median_km": 83622
+        },
+        {
+          "year": 2014,
+          "listings": 14,
+          "median_price_lakh": 197.0,
+          "median_km": 87000
+        },
+        {
+          "year": 2013,
+          "listings": 23,
+          "median_price_lakh": 175.0,
+          "median_km": 99000
+        },
+        {
+          "year": 2012,
+          "listings": 47,
+          "median_price_lakh": 160.0,
+          "median_km": 110000
+        },
+        {
+          "year": 2011,
+          "listings": 39,
+          "median_price_lakh": 155.0,
+          "median_km": 112000
+        },
+        {
+          "year": 2010,
+          "listings": 38,
+          "median_price_lakh": 149.0,
+          "median_km": 115000
+        },
+        {
+          "year": 2009,
+          "listings": 15,
+          "median_price_lakh": 140.0,
+          "median_km": 121127
+        },
+        {
+          "year": 2007,
+          "listings": 20,
+          "median_price_lakh": 93.5,
+          "median_km": 126000
+        },
+        {
+          "year": 2006,
+          "listings": 23,
+          "median_price_lakh": 87.0,
+          "median_km": 125000
+        },
+        {
+          "year": 2005,
+          "listings": 24,
+          "median_price_lakh": 85.0,
+          "median_km": 168500
+        }
+      ],
+      "depreciation": {
+        "available": true,
+        "pct_per_year": 7.0,
+        "model_years_used": 10,
+        "from_year": 2010,
+        "to_year": 2021,
+        "listings_used": 434
+      },
+      "mileage_by_age": [
+        {
+          "ages": "3-5",
+          "listings": 162,
+          "median_km": 31000,
+          "p25_km": 21000,
+          "p75_km": 41000
+        },
+        {
+          "ages": "6-10",
+          "listings": 136,
+          "median_km": 48000,
+          "p25_km": 34000,
+          "p75_km": 75000
+        },
+        {
+          "ages": "11-15",
+          "listings": 161,
+          "median_km": 108000,
+          "p25_km": 89000,
+          "p75_km": 132000
+        },
+        {
+          "ages": "16-20",
+          "listings": 88,
+          "median_km": 133000,
+          "p25_km": 108684,
+          "p75_km": 171625
+        },
+        {
+          "ages": "21+",
+          "listings": 214,
+          "median_km": 160000,
+          "p25_km": 122362,
+          "p75_km": 200000
+        }
+      ],
+      "top_cities": [
+        {
+          "city": "Islamabad",
+          "listings": 189,
+          "pct": 24.7
+        },
+        {
+          "city": "Lahore",
+          "listings": 185,
+          "pct": 24.2
+        },
+        {
+          "city": "Karachi",
+          "listings": 150,
+          "pct": 19.6
+        },
+        {
+          "city": "Gujranwala",
+          "listings": 44,
+          "pct": 5.8
+        },
+        {
+          "city": "Rawalpindi",
+          "listings": 40,
+          "pct": 5.2
+        }
+      ],
+      "assembly_pct": {
+        "imported": 98.8,
+        "local": 1.2
+      },
+      "transmission_pct": {
+        "automatic": 96.7,
+        "manual": 3.3
+      },
+      "fuel_pct": {
+        "petrol": 76.0,
+        "diesel": 24.0
+      }
+    },
+    "honda-vezel": {
+      "make": "Honda",
+      "model": "Vezel",
+      "listings": 748,
+      "model_years": [
+        2013,
+        2024
+      ],
+      "median_price_lakh": 55.0,
+      "price_by_model_year": [
+        {
+          "year": 2021,
+          "listings": 45,
+          "median_price_lakh": 110.0,
+          "median_km": 35000
+        },
+        {
+          "year": 2019,
+          "listings": 86,
+          "median_price_lakh": 74.8,
+          "median_km": 64000
+        },
+        {
+          "year": 2018,
+          "listings": 83,
+          "median_price_lakh": 69.6,
+          "median_km": 82000
+        },
+        {
+          "year": 2017,
+          "listings": 43,
+          "median_price_lakh": 62.0,
+          "median_km": 100000
+        },
+        {
+          "year": 2016,
+          "listings": 150,
+          "median_price_lakh": 56.0,
+          "median_km": 106000
+        },
+        {
+          "year": 2015,
+          "listings": 173,
+          "median_price_lakh": 49.8,
+          "median_km": 104542
+        },
+        {
+          "year": 2014,
+          "listings": 148,
+          "median_price_lakh": 44.6,
+          "median_km": 117500
+        }
+      ],
+      "depreciation": {
+        "available": true,
+        "pct_per_year": 11.0,
+        "model_years_used": 7,
+        "from_year": 2014,
+        "to_year": 2021,
+        "listings_used": 728
+      },
+      "mileage_by_age": [
+        {
+          "ages": "3-5",
+          "listings": 55,
+          "median_km": 40000,
+          "p25_km": 26500,
+          "p75_km": 66000
+        },
+        {
+          "ages": "6-10",
+          "listings": 535,
+          "median_km": 95000,
+          "p25_km": 72000,
+          "p75_km": 125000
+        },
+        {
+          "ages": "11-15",
+          "listings": 155,
+          "median_km": 118000,
+          "p25_km": 98000,
+          "p75_km": 139000
+        }
+      ],
+      "top_cities": [
+        {
+          "city": "Islamabad",
+          "listings": 168,
+          "pct": 22.5
+        },
+        {
+          "city": "Lahore",
+          "listings": 160,
+          "pct": 21.4
+        },
+        {
+          "city": "Karachi",
+          "listings": 153,
+          "pct": 20.5
+        },
+        {
+          "city": "Peshawar",
+          "listings": 43,
+          "pct": 5.7
+        },
+        {
+          "city": "Rawalpindi",
+          "listings": 41,
+          "pct": 5.5
+        }
+      ],
+      "assembly_pct": {
+        "imported": 99.7,
+        "local": 0.3
+      },
+      "transmission_pct": {
+        "automatic": 99.9,
+        "manual": 0.1
+      },
+      "fuel_pct": {
+        "hybrid": 96.9,
+        "petrol": 3.1
+      }
+    },
+    "daihatsu-cuore": {
+      "make": "Daihatsu",
+      "model": "Cuore",
+      "listings": 732,
+      "model_years": [
+        1982,
+        2012
+      ],
+      "median_price_lakh": 9.5,
+      "price_by_model_year": [
+        {
+          "year": 2012,
+          "listings": 24,
+          "median_price_lakh": 13.1,
+          "median_km": 93260
+        },
+        {
+          "year": 2011,
+          "listings": 49,
+          "median_price_lakh": 12.0,
+          "median_km": 110000
+        },
+        {
+          "year": 2010,
+          "listings": 62,
+          "median_price_lakh": 11.0,
+          "median_km": 100000
+        },
+        {
+          "year": 2009,
+          "listings": 54,
+          "median_price_lakh": 10.4,
+          "median_km": 100000
+        },
+        {
+          "year": 2008,
+          "listings": 113,
+          "median_price_lakh": 9.8,
+          "median_km": 100000
+        },
+        {
+          "year": 2007,
+          "listings": 118,
+          "median_price_lakh": 9.2,
+          "median_km": 107000
+        },
+        {
+          "year": 2006,
+          "listings": 65,
+          "median_price_lakh": 9.3,
+          "median_km": 100000
+        },
+        {
+          "year": 2005,
+          "listings": 69,
+          "median_price_lakh": 9.0,
+          "median_km": 100000
+        },
+        {
+          "year": 2004,
+          "listings": 63,
+          "median_price_lakh": 8.5,
+          "median_km": 100000
+        },
+        {
+          "year": 2003,
+          "listings": 40,
+          "median_price_lakh": 8.1,
+          "median_km": 100505
+        },
+        {
+          "year": 2002,
+          "listings": 28,
+          "median_price_lakh": 7.9,
+          "median_km": 133500
+        },
+        {
+          "year": 2001,
+          "listings": 17,
+          "median_price_lakh": 7.5,
+          "median_km": 105000
+        },
+        {
+          "year": 2000,
+          "listings": 22,
+          "median_price_lakh": 7.2,
+          "median_km": 100230
+        }
+      ],
+      "depreciation": {
+        "available": false,
+        "model_years_used": 3,
+        "reason": "fewer than 4 model years aged 0-15 with >= 20 listings"
+      },
+      "mileage_by_age": [
+        {
+          "ages": "11-15",
+          "listings": 135,
+          "median_km": 100000,
+          "p25_km": 80000,
+          "p75_km": 131500
+        },
+        {
+          "ages": "16-20",
+          "listings": 419,
+          "median_km": 100000,
+          "p25_km": 80000,
+          "p75_km": 150000
+        },
+        {
+          "ages": "21+",
+          "listings": 178,
+          "median_km": 100000,
+          "p25_km": 70000,
+          "p75_km": 155201
+        }
+      ],
+      "top_cities": [
+        {
+          "city": "Karachi",
+          "listings": 179,
+          "pct": 24.5
+        },
+        {
+          "city": "Lahore",
+          "listings": 132,
+          "pct": 18.0
+        },
+        {
+          "city": "Islamabad",
+          "listings": 57,
+          "pct": 7.8
+        },
+        {
+          "city": "Rawalpindi",
+          "listings": 51,
+          "pct": 7.0
+        },
+        {
+          "city": "Multan",
+          "listings": 34,
+          "pct": 4.6
+        }
+      ],
+      "assembly_pct": {
+        "local": 85.8,
+        "imported": 14.2
+      },
+      "transmission_pct": {
+        "manual": 80.5,
+        "automatic": 19.5
+      },
+      "fuel_pct": {
+        "petrol": 98.1,
+        "cng": 1.6,
+        "lpg": 0.3
+      }
+    },
+    "toyota-prius": {
+      "make": "Toyota",
+      "model": "Prius",
+      "listings": 683,
+      "model_years": [
+        2004,
+        2024
+      ],
+      "median_price_lakh": 42.0,
+      "price_by_model_year": [
+        {
+          "year": 2023,
+          "listings": 10,
+          "median_price_lakh": 139.5,
+          "median_km": 11410
+        },
+        {
+          "year": 2021,
+          "listings": 23,
+          "median_price_lakh": 92.0,
+          "median_km": 52797
+        },
+        {
+          "year": 2020,
+          "listings": 18,
+          "median_price_lakh": 86.5,
+          "median_km": 65500
+        },
+        {
+          "year": 2018,
+          "listings": 29,
+          "median_price_lakh": 72.0,
+          "median_km": 110740
+        },
+        {
+          "year": 2017,
+          "listings": 29,
+          "median_price_lakh": 71.0,
+          "median_km": 125000
+        },
+        {
+          "year": 2016,
+          "listings": 26,
+          "median_price_lakh": 62.0,
+          "median_km": 119000
+        },
+        {
+          "year": 2015,
+          "listings": 31,
+          "median_price_lakh": 52.0,
+          "median_km": 142000
+        },
+        {
+          "year": 2014,
+          "listings": 46,
+          "median_price_lakh": 46.5,
+          "median_km": 148615
+        },
+        {
+          "year": 2013,
+          "listings": 65,
+          "median_price_lakh": 44.8,
+          "median_km": 145000
+        },
+        {
+          "year": 2012,
+          "listings": 62,
+          "median_price_lakh": 42.6,
+          "median_km": 150500
+        },
+        {
+          "year": 2011,
+          "listings": 126,
+          "median_price_lakh": 39.0,
+          "median_km": 143000
+        },
+        {
+          "year": 2010,
+          "listings": 97,
+          "median_price_lakh": 37.0,
+          "median_km": 154500
+        },
+        {
+          "year": 2009,
+          "listings": 25,
+          "median_price_lakh": 38.5,
+          "median_km": 150000
+        },
+        {
+          "year": 2008,
+          "listings": 19,
+          "median_price_lakh": 30.0,
+          "median_km": 150000
+        },
+        {
+          "year": 2007,
+          "listings": 62,
+          "median_price_lakh": 29.2,
+          "median_km": 168500
+        }
+      ],
+      "depreciation": {
+        "available": true,
+        "pct_per_year": 8.2,
+        "model_years_used": 10,
+        "from_year": 2010,
+        "to_year": 2021,
+        "listings_used": 534
+      },
+      "mileage_by_age": [
+        {
+          "ages": "0-2",
+          "listings": 11,
+          "median_km": 7820,
+          "p25_km": 4000,
+          "p75_km": 24750
+        },
+        {
+          "ages": "3-5",
+          "listings": 42,
+          "median_km": 55500,
+          "p25_km": 40175,
+          "p75_km": 79875
+        },
+        {
+          "ages": "6-10",
+          "listings": 116,
+          "median_km": 120000,
+          "p25_km": 95000,
+          "p75_km": 150250
+        },
+        {
+          "ages": "11-15",
+          "listings": 396,
+          "median_km": 150000,
+          "p25_km": 120000,
+          "p75_km": 181856
+        },
+        {
+          "ages": "16-20",
+          "listings": 117,
+          "median_km": 162000,
+          "p25_km": 123362,
+          "p75_km": 200000
+        }
+      ],
+      "top_cities": [
+        {
+          "city": "Islamabad",
+          "listings": 147,
+          "pct": 21.5
+        },
+        {
+          "city": "Lahore",
+          "listings": 126,
+          "pct": 18.4
+        },
+        {
+          "city": "Karachi",
+          "listings": 122,
+          "pct": 17.9
+        },
+        {
+          "city": "Peshawar",
+          "listings": 65,
+          "pct": 9.5
+        },
+        {
+          "city": "Faisalabad",
+          "listings": 41,
+          "pct": 6.0
+        }
+      ],
+      "assembly_pct": {
+        "imported": 97.4,
+        "local": 2.6
+      },
+      "transmission_pct": {
+        "automatic": 100.0
+      },
+      "fuel_pct": {
+        "hybrid": 96.9,
+        "petrol": 3.1
+      }
+    },
+    "toyota-hilux": {
+      "make": "Toyota",
+      "model": "Hilux",
+      "listings": 662,
+      "model_years": [
+        1981,
+        2025
+      ],
+      "median_price_lakh": 89.5,
+      "price_by_model_year": [
+        {
+          "year": 2025,
+          "listings": 21,
+          "median_price_lakh": 175.0,
+          "median_km": 60
+        },
+        {
+          "year": 2024,
+          "listings": 22,
+          "median_price_lakh": 166.0,
+          "median_km": 15000
+        },
+        {
+          "year": 2023,
+          "listings": 47,
+          "median_price_lakh": 152.0,
+          "median_km": 30000
+        },
+        {
+          "year": 2022,
+          "listings": 66,
+          "median_price_lakh": 137.0,
+          "median_km": 41000
+        },
+        {
+          "year": 2021,
+          "listings": 71,
+          "median_price_lakh": 122.0,
+          "median_km": 59000
+        },
+        {
+          "year": 2020,
+          "listings": 23,
+          "median_price_lakh": 110.0,
+          "median_km": 88000
+        },
+        {
+          "year": 2019,
+          "listings": 24,
+          "median_price_lakh": 105.0,
+          "median_km": 93000
+        },
+        {
+          "year": 2018,
+          "listings": 33,
+          "median_price_lakh": 97.0,
+          "median_km": 93000
+        },
+        {
+          "year": 2017,
+          "listings": 40,
+          "median_price_lakh": 88.5,
+          "median_km": 91500
+        },
+        {
+          "year": 2016,
+          "listings": 24,
+          "median_price_lakh": 70.0,
+          "median_km": 119500
+        },
+        {
+          "year": 2015,
+          "listings": 15,
+          "median_price_lakh": 72.0,
+          "median_km": 104000
+        },
+        {
+          "year": 2014,
+          "listings": 19,
+          "median_price_lakh": 65.0,
+          "median_km": 125000
+        },
+        {
+          "year": 2013,
+          "listings": 34,
+          "median_price_lakh": 62.0,
+          "median_km": 138187
+        },
+        {
+          "year": 2012,
+          "listings": 47,
+          "median_price_lakh": 65.0,
+          "median_km": 125000
+        },
+        {
+          "year": 2011,
+          "listings": 24,
+          "median_price_lakh": 65.0,
+          "median_km": 124000
+        }
+      ],
+      "depreciation": {
+        "available": true,
+        "pct_per_year": 7.6,
+        "model_years_used": 13,
+        "from_year": 2011,
+        "to_year": 2025,
+        "listings_used": 476
+      },
+      "mileage_by_age": [
+        {
+          "ages": "0-2",
+          "listings": 90,
+          "median_km": 19500,
+          "p25_km": 5000,
+          "p75_km": 31000
+        },
+        {
+          "ages": "3-5",
+          "listings": 160,
+          "median_km": 50000,
+          "p25_km": 35000,
+          "p75_km": 74030
+        },
+        {
+          "ages": "6-10",
+          "listings": 136,
+          "median_km": 96800,
+          "p25_km": 78900,
+          "p75_km": 123659
+        },
+        {
+          "ages": "11-15",
+          "listings": 137,
+          "median_km": 130000,
+          "p25_km": 100000,
+          "p75_km": 160000
+        },
+        {
+          "ages": "16-20",
+          "listings": 72,
+          "median_km": 160000,
+          "p25_km": 120000,
+          "p75_km": 191250
+        },
+        {
+          "ages": "21+",
+          "listings": 67,
+          "median_km": 150860,
+          "p25_km": 100000,
+          "p75_km": 200000
+        }
+      ],
+      "top_cities": [
+        {
+          "city": "Islamabad",
+          "listings": 150,
+          "pct": 22.7
+        },
+        {
+          "city": "Karachi",
+          "listings": 148,
+          "pct": 22.4
+        },
+        {
+          "city": "Lahore",
+          "listings": 111,
+          "pct": 16.8
+        },
+        {
+          "city": "Peshawar",
+          "listings": 44,
+          "pct": 6.6
+        },
+        {
+          "city": "Rawalpindi",
+          "listings": 31,
+          "pct": 4.7
+        }
+      ],
+      "assembly_pct": {
+        "local": 69.8,
+        "imported": 30.2
+      },
+      "transmission_pct": {
+        "automatic": 78.5,
+        "manual": 21.5
+      },
+      "fuel_pct": {
+        "diesel": 95.9,
+        "petrol": 4.1
+      }
+    },
+    "toyota-land-cruiser": {
+      "make": "Toyota",
+      "model": "Land Cruiser",
+      "listings": 643,
+      "model_years": [
+        1967,
+        2025
+      ],
+      "median_price_lakh": 195.0,
+      "price_by_model_year": [
+        {
+          "year": 2023,
+          "listings": 20,
+          "median_price_lakh": 712.5,
+          "median_km": 5000
+        },
+        {
+          "year": 2022,
+          "listings": 23,
+          "median_price_lakh": 670.0,
+          "median_km": 13000
+        },
+        {
+          "year": 2021,
+          "listings": 19,
+          "median_price_lakh": 615.0,
+          "median_km": 10000
+        },
+        {
+          "year": 2020,
+          "listings": 21,
+          "median_price_lakh": 500.0,
+          "median_km": 23000
+        },
+        {
+          "year": 2019,
+          "listings": 28,
+          "median_price_lakh": 459.5,
+          "median_km": 40000
+        },
+        {
+          "year": 2018,
+          "listings": 12,
+          "median_price_lakh": 445.0,
+          "median_km": 50022
+        },
+        {
+          "year": 2017,
+          "listings": 32,
+          "median_price_lakh": 399.5,
+          "median_km": 58600
+        },
+        {
+          "year": 2016,
+          "listings": 35,
+          "median_price_lakh": 370.0,
+          "median_km": 77000
+        },
+        {
+          "year": 2015,
+          "listings": 12,
+          "median_price_lakh": 340.5,
+          "median_km": 78491
+        },
+        {
+          "year": 2013,
+          "listings": 25,
+          "median_price_lakh": 285.0,
+          "median_km": 92000
+        },
+        {
+          "year": 2012,
+          "listings": 26,
+          "median_price_lakh": 275.0,
+          "median_km": 94659
+        },
+        {
+          "year": 2011,
+          "listings": 17,
+          "median_price_lakh": 236.0,
+          "median_km": 118000
+        },
+        {
+          "year": 2010,
+          "listings": 17,
+          "median_price_lakh": 235.0,
+          "median_km": 95000
+        },
+        {
+          "year": 2009,
+          "listings": 11,
+          "median_price_lakh": 212.0,
+          "median_km": 108343
+        },
+        {
+          "year": 2008,
+          "listings": 22,
+          "median_price_lakh": 195.0,
+          "median_km": 118500
+        }
+      ],
+      "depreciation": {
+        "available": true,
+        "pct_per_year": 8.4,
+        "model_years_used": 8,
+        "from_year": 2012,
+        "to_year": 2023,
+        "listings_used": 210
+      },
+      "mileage_by_age": [
+        {
+          "ages": "0-2",
+          "listings": 24,
+          "median_km": 4500,
+          "p25_km": 228,
+          "p75_km": 6431
+        },
+        {
+          "ages": "3-5",
+          "listings": 63,
+          "median_km": 14900,
+          "p25_km": 7750,
+          "p75_km": 25694
+        },
+        {
+          "ages": "6-10",
+          "listings": 119,
+          "median_km": 60000,
+          "p25_km": 39959,
+          "p75_km": 80000
+        },
+        {
+          "ages": "11-15",
+          "listings": 93,
+          "median_km": 104000,
+          "p25_km": 86000,
+          "p75_km": 130000
+        },
+        {
+          "ages": "16-20",
+          "listings": 70,
+          "median_km": 140000,
+          "p25_km": 100087,
+          "p75_km": 175250
+        },
+        {
+          "ages": "21+",
+          "listings": 274,
+          "median_km": 150000,
+          "p25_km": 100000,
+          "p75_km": 200000
+        }
+      ],
+      "top_cities": [
+        {
+          "city": "Islamabad",
+          "listings": 181,
+          "pct": 28.1
+        },
+        {
+          "city": "Lahore",
+          "listings": 169,
+          "pct": 26.3
+        },
+        {
+          "city": "Karachi",
+          "listings": 113,
+          "pct": 17.6
+        },
+        {
+          "city": "Rawalpindi",
+          "listings": 46,
+          "pct": 7.2
+        },
+        {
+          "city": "Multan",
+          "listings": 15,
+          "pct": 2.3
+        }
+      ],
+      "assembly_pct": {
+        "imported": 95.0,
+        "local": 5.0
+      },
+      "transmission_pct": {
+        "automatic": 84.3,
+        "manual": 15.7
+      },
+      "fuel_pct": {
+        "petrol": 69.4,
+        "diesel": 30.6
+      }
+    },
+    "toyota-aqua": {
+      "make": "Toyota",
+      "model": "Aqua",
+      "listings": 630,
+      "model_years": [
+        2012,
+        2024
+      ],
+      "median_price_lakh": 41.5,
+      "price_by_model_year": [
+        {
+          "year": 2022,
+          "listings": 10,
+          "median_price_lakh": 69.8,
+          "median_km": 29750
+        },
+        {
+          "year": 2021,
+          "listings": 34,
+          "median_price_lakh": 71.0,
+          "median_km": 38500
+        },
+        {
+          "year": 2020,
+          "listings": 41,
+          "median_price_lakh": 59.0,
+          "median_km": 54000
+        },
+        {
+          "year": 2019,
+          "listings": 23,
+          "median_price_lakh": 52.0,
+          "median_km": 89000
+        },
+        {
+          "year": 2018,
+          "listings": 62,
+          "median_price_lakh": 50.0,
+          "median_km": 98000
+        },
+        {
+          "year": 2017,
+          "listings": 45,
+          "median_price_lakh": 48.0,
+          "median_km": 98000
+        },
+        {
+          "year": 2016,
+          "listings": 44,
+          "median_price_lakh": 42.5,
+          "median_km": 116995
+        },
+        {
+          "year": 2015,
+          "listings": 139,
+          "median_price_lakh": 41.0,
+          "median_km": 124000
+        },
+        {
+          "year": 2014,
+          "listings": 122,
+          "median_price_lakh": 36.4,
+          "median_km": 129500
+        },
+        {
+          "year": 2013,
+          "listings": 60,
+          "median_price_lakh": 35.5,
+          "median_km": 136500
+        },
+        {
+          "year": 2012,
+          "listings": 47,
+          "median_price_lakh": 33.8,
+          "median_km": 135000
+        }
+      ],
+      "depreciation": {
+        "available": true,
+        "pct_per_year": 7.5,
+        "model_years_used": 10,
+        "from_year": 2012,
+        "to_year": 2021,
+        "listings_used": 617
+      },
+      "mileage_by_age": [
+        {
+          "ages": "3-5",
+          "listings": 85,
+          "median_km": 44345,
+          "p25_km": 26000,
+          "p75_km": 75000
+        },
+        {
+          "ages": "6-10",
+          "listings": 313,
+          "median_km": 111000,
+          "p25_km": 89000,
+          "p75_km": 145000
+        },
+        {
+          "ages": "11-15",
+          "listings": 229,
+          "median_km": 131000,
+          "p25_km": 105000,
+          "p75_km": 160000
+        }
+      ],
+      "top_cities": [
+        {
+          "city": "Karachi",
+          "listings": 195,
+          "pct": 31.0
+        },
+        {
+          "city": "Islamabad",
+          "listings": 131,
+          "pct": 20.8
+        },
+        {
+          "city": "Lahore",
+          "listings": 102,
+          "pct": 16.2
+        },
+        {
+          "city": "Peshawar",
+          "listings": 46,
+          "pct": 7.3
+        },
+        {
+          "city": "Rawalpindi",
+          "listings": 29,
+          "pct": 4.6
+        }
+      ],
+      "assembly_pct": {
+        "imported": 99.2,
+        "local": 0.8
+      },
+      "transmission_pct": {
+        "automatic": 100.0
+      },
+      "fuel_pct": {
+        "hybrid": 98.1,
+        "petrol": 1.9
+      }
+    },
+    "kia-sportage": {
+      "make": "Kia",
+      "model": "Sportage",
+      "listings": 614,
+      "model_years": [
+        1996,
+        2025
+      ],
+      "median_price_lakh": 69.0,
+      "price_by_model_year": [
+        {
+          "year": 2024,
+          "listings": 44,
+          "median_price_lakh": 84.5,
+          "median_km": 16000
+        },
+        {
+          "year": 2023,
+          "listings": 35,
+          "median_price_lakh": 80.0,
+          "median_km": 36000
+        },
+        {
+          "year": 2022,
+          "listings": 95,
+          "median_price_lakh": 74.0,
+          "median_km": 40500
+        },
+        {
+          "year": 2021,
+          "listings": 212,
+          "median_price_lakh": 69.5,
+          "median_km": 50149
+        },
+        {
+          "year": 2020,
+          "listings": 151,
+          "median_price_lakh": 65.5,
+          "median_km": 68000
+        },
+        {
+          "year": 2019,
+          "listings": 36,
+          "median_price_lakh": 63.0,
+          "median_km": 71000
+        }
+      ],
+      "depreciation": {
+        "available": true,
+        "pct_per_year": 6.0,
+        "model_years_used": 6,
+        "from_year": 2019,
+        "to_year": 2024,
+        "listings_used": 573
+      },
+      "mileage_by_age": [
+        {
+          "ages": "0-2",
+          "listings": 86,
+          "median_km": 18500,
+          "p25_km": 9000,
+          "p75_km": 35000
+        },
+        {
+          "ages": "3-5",
+          "listings": 458,
+          "median_km": 53950,
+          "p25_km": 40000,
+          "p75_km": 74000
+        },
+        {
+          "ages": "6-10",
+          "listings": 37,
+          "median_km": 72000,
+          "p25_km": 59000,
+          "p75_km": 98000
+        },
+        {
+          "ages": "21+",
+          "listings": 25,
+          "median_km": 150000,
+          "p25_km": 100000,
+          "p75_km": 200000
+        }
+      ],
+      "top_cities": [
+        {
+          "city": "Lahore",
+          "listings": 204,
+          "pct": 33.2
+        },
+        {
+          "city": "Karachi",
+          "listings": 145,
+          "pct": 23.6
+        },
+        {
+          "city": "Islamabad",
+          "listings": 81,
+          "pct": 13.2
+        },
+        {
+          "city": "Rawalpindi",
+          "listings": 27,
+          "pct": 4.4
+        },
+        {
+          "city": "Faisalabad",
+          "listings": 21,
+          "pct": 3.4
+        }
+      ],
+      "assembly_pct": {
+        "local": 90.1,
+        "imported": 9.9
+      },
+      "transmission_pct": {
+        "automatic": 95.8,
+        "manual": 4.2
+      },
+      "fuel_pct": {
+        "petrol": 97.7,
+        "diesel": 2.0,
+        "cng": 0.2,
+        "hybrid": 0.2
+      }
+    },
+    "toyota-yaris-sedan": {
+      "make": "Toyota",
+      "model": "Yaris Sedan",
+      "listings": 546,
+      "model_years": [
+        2006,
+        2025
+      ],
+      "median_price_lakh": 45.0,
+      "price_by_model_year": [
+        {
+          "year": 2025,
+          "listings": 50,
+          "median_price_lakh": 52.6,
+          "median_km": 282
+        },
+        {
+          "year": 2024,
+          "listings": 29,
+          "median_price_lakh": 50.6,
+          "median_km": 13000
+        },
+        {
+          "year": 2023,
+          "listings": 23,
+          "median_price_lakh": 49.0,
+          "median_km": 33000
+        },
+        {
+          "year": 2022,
+          "listings": 119,
+          "median_price_lakh": 46.0,
+          "median_km": 39294
+        },
+        {
+          "year": 2021,
+          "listings": 224,
+          "median_price_lakh": 44.0,
+          "median_km": 52700
+        },
+        {
+          "year": 2020,
+          "listings": 98,
+          "median_price_lakh": 41.4,
+          "median_km": 67000
+        }
+      ],
+      "depreciation": {
+        "available": true,
+        "pct_per_year": 4.7,
+        "model_years_used": 6,
+        "from_year": 2020,
+        "to_year": 2025,
+        "listings_used": 543
+      },
+      "mileage_by_age": [
+        {
+          "ages": "0-2",
+          "listings": 102,
+          "median_km": 5500,
+          "p25_km": 215,
+          "p75_km": 21500
+        },
+        {
+          "ages": "3-5",
+          "listings": 441,
+          "median_km": 52000,
+          "p25_km": 35505,
+          "p75_km": 70000
+        }
+      ],
+      "top_cities": [
+        {
+          "city": "Karachi",
+          "listings": 159,
+          "pct": 29.1
+        },
+        {
+          "city": "Lahore",
+          "listings": 136,
+          "pct": 24.9
+        },
+        {
+          "city": "Islamabad",
+          "listings": 56,
+          "pct": 10.3
+        },
+        {
+          "city": "Faisalabad",
+          "listings": 28,
+          "pct": 5.1
+        },
+        {
+          "city": "Rawalpindi",
+          "listings": 25,
+          "pct": 4.6
+        }
+      ],
+      "assembly_pct": {
+        "local": 99.3,
+        "imported": 0.7
+      },
+      "transmission_pct": {
+        "automatic": 77.7,
+        "manual": 22.3
+      },
+      "fuel_pct": {
+        "petrol": 100.0
+      }
+    },
+    "hyundai-santro": {
+      "make": "Hyundai",
+      "model": "Santro",
+      "listings": 529,
+      "model_years": [
+        2000,
+        2014
+      ],
+      "median_price_lakh": 10.5,
+      "price_by_model_year": [
+        {
+          "year": 2009,
+          "listings": 14,
+          "median_price_lakh": 13.1,
+          "median_km": 121000
+        },
+        {
+          "year": 2008,
+          "listings": 22,
+          "median_price_lakh": 12.6,
+          "median_km": 117500
+        },
+        {
+          "year": 2007,
+          "listings": 63,
+          "median_price_lakh": 11.5,
+          "median_km": 144000
+        },
+        {
+          "year": 2006,
+          "listings": 95,
+          "median_price_lakh": 11.0,
+          "median_km": 140000
+        },
+        {
+          "year": 2005,
+          "listings": 93,
+          "median_price_lakh": 10.5,
+          "median_km": 124000
+        },
+        {
+          "year": 2004,
+          "listings": 110,
+          "median_price_lakh": 10.0,
+          "median_km": 131500
+        },
+        {
+          "year": 2003,
+          "listings": 66,
+          "median_price_lakh": 9.5,
+          "median_km": 150000
+        },
+        {
+          "year": 2002,
+          "listings": 19,
+          "median_price_lakh": 8.2,
+          "median_km": 150000
+        },
+        {
+          "year": 2001,
+          "listings": 25,
+          "median_price_lakh": 7.5,
+          "median_km": 109523
+        },
+        {
+          "year": 2000,
+          "listings": 20,
+          "median_price_lakh": 7.8,
+          "median_km": 200000
+        }
+      ],
+      "depreciation": {
+        "available": false,
+        "model_years_used": 0,
+        "reason": "fewer than 4 model years aged 0-15 with >= 20 listings"
+      },
+      "mileage_by_age": [
+        {
+          "ages": "16-20",
+          "listings": 287,
+          "median_km": 125000,
+          "p25_km": 90000,
+          "p75_km": 177500
+        },
+        {
+          "ages": "21+",
+          "listings": 240,
+          "median_km": 145206,
+          "p25_km": 100000,
+          "p75_km": 198910
+        }
+      ],
+      "top_cities": [
+        {
+          "city": "Lahore",
+          "listings": 177,
+          "pct": 33.5
+        },
+        {
+          "city": "Faisalabad",
+          "listings": 99,
+          "pct": 18.7
+        },
+        {
+          "city": "Rawalpindi",
+          "listings": 48,
+          "pct": 9.1
+        },
+        {
+          "city": "Islamabad",
+          "listings": 35,
+          "pct": 6.6
+        },
+        {
+          "city": "Karachi",
+          "listings": 18,
+          "pct": 3.4
+        }
+      ],
+      "assembly_pct": {
+        "local": 87.7,
+        "imported": 12.3
+      },
+      "transmission_pct": {
+        "manual": 95.7,
+        "automatic": 4.3
+      },
+      "fuel_pct": {
+        "petrol": 99.4,
+        "lpg": 0.4,
+        "cng": 0.2
+      }
+    },
+    "nissan-dayz": {
+      "make": "Nissan",
+      "model": "Dayz",
+      "listings": 524,
+      "model_years": [
+        2013,
+        2025
+      ],
+      "median_price_lakh": 34.9,
+      "price_by_model_year": [
+        {
+          "year": 2025,
+          "listings": 10,
+          "median_price_lakh": 39.4,
+          "median_km": 17500
+        },
+        {
+          "year": 2024,
+          "listings": 16,
+          "median_price_lakh": 38.5,
+          "median_km": 18500
+        },
+        {
+          "year": 2023,
+          "listings": 41,
+          "median_price_lakh": 37.5,
+          "median_km": 16000
+        },
+        {
+          "year": 2022,
+          "listings": 132,
+          "median_price_lakh": 39.0,
+          "median_km": 22900
+        },
+        {
+          "year": 2021,
+          "listings": 87,
+          "median_price_lakh": 37.8,
+          "median_km": 34000
+        },
+        {
+          "year": 2020,
+          "listings": 23,
+          "median_price_lakh": 35.0,
+          "median_km": 38000
+        },
+        {
+          "year": 2019,
+          "listings": 24,
+          "median_price_lakh": 32.6,
+          "median_km": 51522
+        },
+        {
+          "year": 2018,
+          "listings": 27,
+          "median_price_lakh": 27.0,
+          "median_km": 58000
+        },
+        {
+          "year": 2017,
+          "listings": 22,
+          "median_price_lakh": 25.0,
+          "median_km": 93500
+        },
+        {
+          "year": 2016,
+          "listings": 20,
+          "median_price_lakh": 24.2,
+          "median_km": 83000
+        },
+        {
+          "year": 2015,
+          "listings": 38,
+          "median_price_lakh": 24.0,
+          "median_km": 95891
+        },
+        {
+          "year": 2014,
+          "listings": 51,
+          "median_price_lakh": 23.5,
+          "median_km": 98000
+        },
+        {
+          "year": 2013,
+          "listings": 33,
+          "median_price_lakh": 22.5,
+          "median_km": 110000
+        }
+      ],
+      "depreciation": {
+        "available": true,
+        "pct_per_year": 6.2,
+        "model_years_used": 11,
+        "from_year": 2013,
+        "to_year": 2023,
+        "listings_used": 498
+      },
+      "mileage_by_age": [
+        {
+          "ages": "0-2",
+          "listings": 67,
+          "median_km": 17000,
+          "p25_km": 6979,
+          "p75_km": 30500
+        },
+        {
+          "ages": "3-5",
+          "listings": 242,
+          "median_km": 28432,
+          "p25_km": 16175,
+          "p75_km": 42000
+        },
+        {
+          "ages": "6-10",
+          "listings": 131,
+          "median_km": 81000,
+          "p25_km": 52512,
+          "p75_km": 100000
+        },
+        {
+          "ages": "11-15",
+          "listings": 84,
+          "median_km": 101850,
+          "p25_km": 86877,
+          "p75_km": 128600
+        }
+      ],
+      "top_cities": [
+        {
+          "city": "Lahore",
+          "listings": 144,
+          "pct": 27.5
+        },
+        {
+          "city": "Karachi",
+          "listings": 133,
+          "pct": 25.4
+        },
+        {
+          "city": "Islamabad",
+          "listings": 71,
+          "pct": 13.5
+        },
+        {
+          "city": "Gujranwala",
+          "listings": 34,
+          "pct": 6.5
+        },
+        {
+          "city": "Sialkot",
+          "listings": 28,
+          "pct": 5.3
+        }
+      ],
+      "assembly_pct": {
+        "imported": 99.0,
+        "local": 1.0
+      },
+      "transmission_pct": {
+        "automatic": 100.0
+      },
+      "fuel_pct": {
+        "petrol": 67.9,
+        "hybrid": 32.1
+      }
+    },
+    "toyota-fortuner": {
+      "make": "Toyota",
+      "model": "Fortuner",
+      "listings": 405,
+      "model_years": [
+        1998,
+        2025
+      ],
+      "median_price_lakh": 139.0,
+      "price_by_model_year": [
+        {
+          "year": 2023,
+          "listings": 36,
+          "median_price_lakh": 190.0,
+          "median_km": 26500
+        },
+        {
+          "year": 2022,
+          "listings": 83,
+          "median_price_lakh": 174.0,
+          "median_km": 33000
+        },
+        {
+          "year": 2021,
+          "listings": 73,
+          "median_price_lakh": 149.0,
+          "median_km": 52000
+        },
+        {
+          "year": 2020,
+          "listings": 31,
+          "median_price_lakh": 130.0,
+          "median_km": 56000
+        },
+        {
+          "year": 2019,
+          "listings": 19,
+          "median_price_lakh": 130.0,
+          "median_km": 73000
+        },
+        {
+          "year": 2018,
+          "listings": 43,
+          "median_price_lakh": 125.0,
+          "median_km": 70000
+        },
+        {
+          "year": 2017,
+          "listings": 36,
+          "median_price_lakh": 110.5,
+          "median_km": 78500
+        },
+        {
+          "year": 2015,
+          "listings": 15,
+          "median_price_lakh": 80.0,
+          "median_km": 109000
+        },
+        {
+          "year": 2014,
+          "listings": 20,
+          "median_price_lakh": 71.5,
+          "median_km": 95000
+        },
+        {
+          "year": 2013,
+          "listings": 26,
+          "median_price_lakh": 72.2,
+          "median_km": 109898
+        }
+      ],
+      "depreciation": {
+        "available": true,
+        "pct_per_year": 9.2,
+        "model_years_used": 8,
+        "from_year": 2013,
+        "to_year": 2023,
+        "listings_used": 348
+      },
+      "mileage_by_age": [
+        {
+          "ages": "0-2",
+          "listings": 50,
+          "median_km": 16000,
+          "p25_km": 5177,
+          "p75_km": 31750
+        },
+        {
+          "ages": "3-5",
+          "listings": 187,
+          "median_km": 42000,
+          "p25_km": 28000,
+          "p75_km": 60528
+        },
+        {
+          "ages": "6-10",
+          "listings": 120,
+          "median_km": 75900,
+          "p25_km": 60000,
+          "p75_km": 95500
+        },
+        {
+          "ages": "11-15",
+          "listings": 47,
+          "median_km": 106616,
+          "p25_km": 90000,
+          "p75_km": 130250
+        }
+      ],
+      "top_cities": [
+        {
+          "city": "Lahore",
+          "listings": 116,
+          "pct": 28.6
+        },
+        {
+          "city": "Karachi",
+          "listings": 102,
+          "pct": 25.2
+        },
+        {
+          "city": "Islamabad",
+          "listings": 67,
+          "pct": 16.5
+        },
+        {
+          "city": "Gujranwala",
+          "listings": 16,
+          "pct": 4.0
+        },
+        {
+          "city": "Multan",
+          "listings": 15,
+          "pct": 3.7
+        }
+      ],
+      "assembly_pct": {
+        "local": 95.6,
+        "imported": 4.4
+      },
+      "transmission_pct": {
+        "automatic": 99.5,
+        "manual": 0.5
+      },
+      "fuel_pct": {
+        "diesel": 51.1,
+        "petrol": 48.9
+      }
+    },
+    "hyundai-tucson": {
+      "make": "Hyundai",
+      "model": "Tucson",
+      "listings": 352,
+      "model_years": [
+        2020,
+        2025
+      ],
+      "median_price_lakh": 80.0,
+      "price_by_model_year": [
+        {
+          "year": 2025,
+          "listings": 85,
+          "median_price_lakh": 127.0,
+          "median_km": 25
+        },
+        {
+          "year": 2024,
+          "listings": 34,
+          "median_price_lakh": 87.0,
+          "median_km": 15500
+        },
+        {
+          "year": 2023,
+          "listings": 69,
+          "median_price_lakh": 82.0,
+          "median_km": 32000
+        },
+        {
+          "year": 2022,
+          "listings": 84,
+          "median_price_lakh": 77.0,
+          "median_km": 39500
+        },
+        {
+          "year": 2021,
+          "listings": 67,
+          "median_price_lakh": 72.5,
+          "median_km": 48000
+        },
+        {
+          "year": 2020,
+          "listings": 13,
+          "median_price_lakh": 69.5,
+          "median_km": 68000
+        }
+      ],
+      "depreciation": {
+        "available": true,
+        "pct_per_year": 12.8,
+        "model_years_used": 5,
+        "from_year": 2021,
+        "to_year": 2025,
+        "listings_used": 339
+      },
+      "mileage_by_age": [
+        {
+          "ages": "0-2",
+          "listings": 188,
+          "median_km": 6884,
+          "p25_km": 25,
+          "p75_km": 26000
+        },
+        {
+          "ages": "3-5",
+          "listings": 164,
+          "median_km": 46000,
+          "p25_km": 33000,
+          "p75_km": 62000
+        }
+      ],
+      "top_cities": [
+        {
+          "city": "Lahore",
+          "listings": 119,
+          "pct": 33.8
+        },
+        {
+          "city": "Karachi",
+          "listings": 76,
+          "pct": 21.6
+        },
+        {
+          "city": "Islamabad",
+          "listings": 50,
+          "pct": 14.2
+        },
+        {
+          "city": "Multan",
+          "listings": 22,
+          "pct": 6.2
+        },
+        {
+          "city": "Faisalabad",
+          "listings": 13,
+          "pct": 3.7
+        }
+      ],
+      "assembly_pct": {
+        "local": 94.9,
+        "imported": 5.1
+      },
+      "transmission_pct": {
+        "automatic": 100.0
+      },
+      "fuel_pct": {
+        "petrol": 80.1,
+        "hybrid": 19.9
+      }
+    }
+  }
+}

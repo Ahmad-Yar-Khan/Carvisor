@@ -112,14 +112,18 @@ Python 3.11+, LangGraph (Postgres checkpointer), MCP Python SDK, LangChain MCP a
 
 - [x] Phase 1a: data inspection, cleaning, split, 3,004 synthetic descriptions
 - [ ] Phase 1b: foundation
-  - [x] Git, Docker Compose (Postgres + pgvector, Redis), migrations, seed, 113 tests passing
+  - [x] Git, Docker Compose (Postgres + pgvector, Redis), migrations, seed, 121 tests passing
   - [ ] Embeddings (2,000 / 3,004)
   - [x] Clean git history (raw CSV, parquet and .pyc removed from all commits; see D32)
   - [x] Rescope schema and seed to the copilot (migrations 004-005, D33; embeddings kept)
   - [x] Data audit fixes 3, 4, 5, 7 (D34; holdout 496); fix 1 dropped; fix 6 waits for the pricing agent
   - [x] Small fixes: audit risk tiers read/write/external (migration 006, D36); car age from the 2025 price date (D35)
   - [ ] Ad-checker eval set: scam ads, clean ads, hard negatives, injection cases (fix 2: scam ads must not differ from real ads in writing style)
-  - [ ] Knowledge base: car notes for the top ~25 models + scam-patterns guide, chunked and embedded
+  - [ ] Knowledge base: car notes for 26 models (knowledge/models.yaml, D37) + scam-patterns guide, chunked and embedded
+    - [x] Model list; market facts script (data/build_market_facts.py, D38)
+    - [ ] Car notes: 1 / 26 drafted (Toyota Corolla, awaiting review)
+    - [ ] Scam-patterns guide: outline (SP-1 to SP-12), sections not yet written
+    - [ ] Ingestion (rag/ingest_knowledge.py)
   - [ ] MCP servers: market, knowledge, users
 - [ ] Phase 2: supervisor, listing agent, pricing agent (+ quick holdout check against the baseline)
 - [ ] Phase 3: buyer agent with hybrid RAG, knowledge citations and memory (MVP checkpoint)
