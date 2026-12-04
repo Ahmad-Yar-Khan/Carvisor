@@ -1,7 +1,5 @@
 """compute_price_range (agents/pricing/nodes.py): pure Python, comparables -> PriceRange.
 
-These FAIL with NotImplementedError until you write the function.
-
 The expected numbers assume the starting design in the docstring: mid = median,
 low/high = 25th/75th percentile, confidence from the number of comparables (>= 15 high,
 5-14 medium, < 5 low), one level lower when the search was relaxed. Prices may be rounded

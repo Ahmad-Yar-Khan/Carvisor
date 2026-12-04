@@ -1,7 +1,7 @@
 """parse_specs (agents/pricing/nodes.py): the user's words -> CarSpecs.
 
-The fake-LLM tests FAIL with NotImplementedError until you write the function. They check
-your wiring (structured output, prompt, what you return), not the model's understanding.
+The fake-LLM tests check the wiring (structured output, prompt, what is returned), not the
+model's understanding.
 
 The three @pytest.mark.integration tests call real Gemini (3 requests of quota) and check
 the understanding: English, Roman Urdu, and Urdu script with fields missing. Skipped
@@ -28,6 +28,12 @@ def fake_llm(monkeypatch):
     return llm
 
 
+def sent_text(messages) -> str:
+    """The text of every message sent, joined. Not str(messages): that repr-escapes
+    newlines, so a multi-line prompt would never match."""
+    return "\n".join(m[1] if isinstance(m, tuple) else m.content for m in messages)
+
+
 # --------------------------------------------------------------------------- fake LLM
 def test_returns_specs_from_structured_output(fake_llm):
     out = run(nodes.parse_specs({"user_input": "2018 Corolla GLi 85000 km Lahore manual"}))
@@ -39,7 +45,7 @@ def test_sends_system_prompt_and_user_text(fake_llm):
     text = "2018 ki Corolla GLi, 85 hazar chali hai, Lahore"
     run(nodes.parse_specs({"user_input": text}))
     assert len(fake_llm.calls) == 1, "one LLM call per parse"
-    sent = str(fake_llm.calls[0])
+    sent = sent_text(fake_llm.calls[0])
     assert text in sent
     assert nodes.PARSE_SYSTEM_PROMPT.strip() in sent, "send PARSE_SYSTEM_PROMPT as the system message"
     assert "TODO" not in nodes.PARSE_SYSTEM_PROMPT, "write PARSE_SYSTEM_PROMPT"
@@ -48,7 +54,7 @@ def test_sends_system_prompt_and_user_text(fake_llm):
 def test_follow_up_answers_are_parsed_too(fake_llm):
     """check_missing appends answers on new lines; all of it must reach the LLM."""
     run(nodes.parse_specs({"user_input": "2018 Corolla Lahore\n85000 km"}))
-    assert "85000 km" in str(fake_llm.calls[0])
+    assert "2018 Corolla Lahore\n85000 km" in sent_text(fake_llm.calls[0])
 
 
 def test_model_returning_none_does_not_crash(fake_llm):

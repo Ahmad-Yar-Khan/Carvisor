@@ -1,7 +1,7 @@
 """fetch_comparables (agents/pricing/nodes.py): specs -> comparables via the market MCP server.
 
-The MCP call is faked, so these need no database. They FAIL with NotImplementedError until
-you write the function. (tests/test_mcp_client.py checks the real server over stdio.)
+The MCP call is faked, so these need no database. (tests/test_mcp_client.py checks the
+real server over stdio.)
 
 Run: python -m pytest tests/test_fetch_comparables.py -q
 """
