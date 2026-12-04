@@ -35,6 +35,12 @@ Model = Annotated[str, Field(min_length=1, max_length=40, description="Car model
 Year = Annotated[int, Field(ge=1950, le=config.PRICE_DATE_YEAR + 1)]
 City = Annotated[str, Field(min_length=1, max_length=40, description="City where the car is for sale, e.g. 'Lahore'")]
 Transmission = Literal["automatic", "manual"]
+Fuel = Literal["petrol", "diesel", "hybrid", "electric", "cng", "lpg"]
+PricePKR = Annotated[int, Field(ge=100_000, le=500_000_000, description="Price in PKR (1 lakh = 100,000)")]
+BodyType = Annotated[str, Field(min_length=2, max_length=30,
+                                description="Body type as in the data, e.g. 'Sedan', 'Hatchback', "
+                                            "'SUV', 'Crossover', 'Compact SUV', 'Mini Van'")]
+MileageMax = Annotated[int, Field(ge=0, le=1_000_000, description="Maximum odometer reading in km")]
 
 
 def connect() -> psycopg.Connection:
@@ -50,35 +56,44 @@ def search_listings(
     model: Model | None = None,
     year_min: Year | None = None,
     year_max: Year | None = None,
-    price_max: Annotated[int | None, Field(ge=100_000, le=500_000_000,
-                                           description="Maximum price in PKR (1 lakh = 100,000)")] = None,
+    price_max: PricePKR | None = None,
     city: City | None = None,
     transmission: Transmission | None = None,
     query: Annotated[str | None, Field(min_length=2, max_length=100,
                                        description="Optional keywords, e.g. 'sunroof' or 'first owner'")] = None,
     limit: Annotated[int, Field(ge=1, le=10)] = 10,
+    price_min: PricePKR | None = None,
+    body_type: BodyType | None = None,
+    fuel: Fuel | None = None,
+    mileage_max: MileageMax | None = None,
 ) -> dict:
     """Find snapshot listings that match a buyer's filters.
 
     Use this when a buyer wants to see actual cars for sale that fit their needs (budget,
-    model, years, city, gearbox). All filters are optional and combined with AND; make,
-    model and city ignore case. `query` adds keyword (full-text) matching on the title and
-    description. Results are cheapest first, or best keyword match first when `query` is set.
+    model, years, city, gearbox, body type, fuel, mileage). All filters are optional and
+    combined with AND; make, model, city and body_type ignore case. `query` adds keyword
+    (full-text) matching on the title and description. Results are cheapest first, or best
+    keyword match first when `query` is set.
 
-    Returns compact rows (id, title, year, mileage, city, transmission, price in PKR and
-    lakh) plus total_matches. These are rows from a 2025 snapshot, not live ads: never
-    present them as currently for sale. For pricing a car, use get_comparables or
-    get_price_stats instead.
+    Returns compact rows (id, title, make, model, variant, year, mileage, city,
+    transmission, fuel, body type, price in PKR and lakh) plus total_matches. No
+    description: these are rows from a 2025 snapshot, not live ads, and their descriptions
+    are synthetic. Never present them as currently for sale. For pricing a car, use
+    get_comparables or get_price_stats instead.
     """
     if year_min and year_max and year_min > year_max:
         raise ToolError("year_min must not be greater than year_max.")
+    if price_min and price_max and price_min > price_max:
+        raise ToolError("price_min must not be greater than price_max.")
     where, params = [], []
-    for col, val in (("make", make), ("model", model), ("city", city)):
+    for col, val in (("make", make), ("model", model), ("city", city), ("body_type", body_type)):
         if val:
             where.append(f"lower({col}) = lower(%s)")
             params.append(val.strip())
     for clause, val in (("year >= %s", year_min), ("year <= %s", year_max),
-                        ("price_pkr <= %s", price_max), ("transmission = %s", transmission)):
+                        ("price_pkr >= %s", price_min), ("price_pkr <= %s", price_max),
+                        ("transmission = %s", transmission), ("fuel = %s", fuel),
+                        ("mileage_km <= %s", mileage_max)):
         if val is not None:
             where.append(clause)
             params.append(val)
@@ -87,8 +102,9 @@ def search_listings(
         where.append("search_tsv @@ plainto_tsquery('simple', %s)")
         params.append(query)
         order = "ts_rank(search_tsv, plainto_tsquery('simple', %s)) DESC, price_pkr, id"
-    sql = ("SELECT id, title, year, mileage_km, city, transmission, price_pkr, "
-           "count(*) OVER () FROM listings"
+    cols = ("id", "title", "make", "model", "variant", "year", "mileage_km", "city",
+            "transmission", "fuel", "body_type", "price_pkr")
+    sql = (f"SELECT {', '.join(cols)}, count(*) OVER () FROM listings"
            + (" WHERE " + " AND ".join(where) if where else "")
            + f" ORDER BY {order} LIMIT %s")
     params += ([query] if query else []) + [limit]
@@ -96,9 +112,8 @@ def search_listings(
         rows = conn.execute(sql, params).fetchall()
     return {
         "data_as_of": DATA_AS_OF,
-        "total_matches": rows[0][7] if rows else 0,
-        "listings": [{"id": r[0], "title": r[1], "year": r[2], "mileage_km": r[3], "city": r[4],
-                      "transmission": r[5], "price_pkr": r[6], "price_lakh": lakh(r[6])}
+        "total_matches": rows[0][len(cols)] if rows else 0,
+        "listings": [dict(zip(cols, r)) | {"price_lakh": lakh(r[cols.index("price_pkr")])}
                      for r in rows],
     }
 
@@ -317,6 +332,81 @@ def get_price_stats(
     if count < MIN_COMPARABLES:
         result["note"] = f"Only {count} car(s) matched; treat these figures as low confidence."
     return result
+
+
+# --------------------------------------------------------------------------- get_affordable_models
+MIN_GROUP_LISTINGS = 5   # a model year with fewer listings has no trustworthy median
+MAX_AFFORDABLE_MODELS = 15
+
+
+@mcp.tool(annotations=READ)
+@tool_errors
+def get_affordable_models(
+    budget_max_pkr: PricePKR,
+    budget_min_pkr: PricePKR | None = None,
+    city: City | None = None,
+    transmission: Transmission | None = None,
+    body_type: BodyType | None = None,
+    fuel: Fuel | None = None,
+    mileage_max: MileageMax | None = None,
+    limit: Annotated[int, Field(ge=1, le=MAX_AFFORDABLE_MODELS)] = 10,
+) -> dict:
+    """List the car models a buyer can afford, with the newest model year that fits the budget.
+
+    Use this when a buyer asks what to buy for a budget ("family car under 35 lakh"),
+    before looking at individual listings. For each make + model in the 2025 snapshot it
+    finds the newest model year whose median asking price is within the budget. Model
+    years with fewer than 5 listings are ignored (too few to trust the median). Most
+    listings first, because more listings mean a more reliable median.
+
+    Returns per model: make, model, newest_affordable_year, median_pkr and median_lakh for
+    that year, listing_count for that year, and has_knowledge_note (whether the knowledge
+    base has a note on it; only those models have citable pros and cons).
+
+    ------------------------------------------------------------------ YOU WRITE THIS
+    (The text above is what the LLM sees as the tool description. This part is for you.
+    Move it out of the docstring, or delete it, when you're done: FastMCP sends the whole
+    docstring to the client.)
+
+    Contract (tests/test_affordable_models.py checks every point):
+    - Row filters, applied BEFORE grouping: city and body_type ignore case (lower(...) =
+      lower(%s)); transmission and fuel are exact; mileage_max keeps mileage_km <= it.
+    - Group by make, model, year. Drop groups with fewer than MIN_GROUP_LISTINGS rows
+      (HAVING count(*) >= %s).
+    - A group is affordable when budget_min_pkr <= median <= budget_max_pkr (no
+      budget_min: no lower bound).
+    - Per make + model keep only the affordable group with the NEWEST year.
+    - has_knowledge_note: true when knowledge_chunks has a row with source_type =
+      'car_note' and the same make and model (ignoring case).
+    - Order: listing_count descending, then make, then model (so ties are deterministic).
+      Then LIMIT.
+    - median_pkr rounded to whole rupees (round(...) in Python); median_lakh = lakh(median).
+    - Return {"data_as_of": DATA_AS_OF, "filters": {...every argument except limit...},
+      "models": [...]}. Nothing affordable is not an error: return "models": [] and a
+      "note" saying nothing fits and suggesting a higher budget or fewer filters.
+    - budget_min_pkr > budget_max_pkr: raise ToolError with a short message.
+
+    Hints:
+    - One query with a CTE is enough:
+        WITH groups AS (SELECT make, model, year, count(*) AS n,
+                               percentile_cont(0.5) WITHIN GROUP (ORDER BY price_pkr) AS median
+                        FROM market_comparables WHERE ... GROUP BY make, model, year
+                        HAVING count(*) >= %s)
+      then keep the affordable rows and pick the newest year per model, either with
+        SELECT DISTINCT ON (make, model) ... ORDER BY make, model, year DESC
+      or with row_number() OVER (PARTITION BY make, model ORDER BY year DESC) = 1.
+      You can't filter on `median` in the same SELECT that computes it; filter in the
+      next step of the CTE (or use HAVING with the percentile expression).
+    - DISTINCT ON forces its own ORDER BY, so the final "most listings first" sort goes in
+      an outer SELECT.
+    - has_knowledge_note: EXISTS (SELECT 1 FROM knowledge_chunks k WHERE k.source_type =
+      'car_note' AND lower(k.make) = lower(g.make) AND lower(k.model) = lower(g.model)).
+    - Build `where`/`params` like get_price_stats does: %s placeholders only, never
+      f-string a value into the SQL. Name columns explicitly: this server's role can't
+      read market_comparables.is_price_outlier, so SELECT * fails.
+    - The order of %s placeholders must match the order of params. Count them twice.
+    """
+    raise NotImplementedError("get_affordable_models: YOU WRITE THIS (see the docstring)")
 
 
 if __name__ == "__main__":

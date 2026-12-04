@@ -47,6 +47,9 @@ class Preferences(BaseModel):
         None, max_length=6)
     year_min: int | None = Field(None, ge=1950, le=config.PRICE_DATE_YEAR + 1)
     max_mileage_km: int | None = Field(None, ge=0, le=1_000_000)
+    priorities: list[Literal["fuel_economy", "resale", "safety", "space", "low_maintenance",
+                             "parts_availability", "comfort", "reliability"]] | None = Field(
+        None, max_length=8, description="What matters most to the buyer, most important first")
     notes: str | None = Field(None, max_length=300,
                               description="Anything else, e.g. 'needs 7 seats'. No personal data.")
 

@@ -48,7 +48,8 @@ import psycopg
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from agents.pricing import mcp_client, nodes  # noqa: E402
+from agents.common import mcp_client  # noqa: E402
+from agents.pricing import nodes  # noqa: E402
 from agents.pricing.schemas import CarSpecs  # noqa: E402
 from db import config  # noqa: E402
 from mcp_servers.market import server as market  # noqa: E402

@@ -13,7 +13,8 @@ import statistics
 import pytest
 from langgraph.types import Command
 
-from agents.pricing import mcp_client, nodes
+from agents.common import mcp_client
+from agents.pricing import nodes
 from agents.pricing.graph import build_graph
 from agents.pricing.schemas import CarSpecs, PriceRange
 from pricing_helpers import TEN, FakeLLM, run

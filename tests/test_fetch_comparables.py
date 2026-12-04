@@ -8,7 +8,8 @@ Run: python -m pytest tests/test_fetch_comparables.py -q
 
 import pytest
 
-from agents.pricing import mcp_client, nodes
+from agents.common import mcp_client
+from agents.pricing import nodes
 from agents.pricing.schemas import CarSpecs
 from pricing_helpers import COROLLA, TEN, run
 

@@ -1,0 +1,24 @@
+# Every MCP tool an agent can reach, with its risk tier (D36):
+#   read      no side effects; allowed for any agent that lists it in policies.yaml
+#   write     low-risk writes to our own tables (preferences, reports); logged, no approval
+#   external  leaves the system (email, calendar invites); needs human approval
+#
+# The policy gateway (Phase 4) reads this file. Until then it documents the tiers; a test
+# (tests/test_tool_registry.py) checks that it lists exactly the tools our servers expose.
+# Per-agent allowlists will go in gateway/policies.yaml.
+
+servers:
+  market:
+    search_listings: read
+    get_comparables: read
+    get_price_stats: read
+    get_affordable_models: read
+  knowledge:
+    list_covered_models: read
+    get_note_section: read
+    search_car_knowledge: read
+    search_scam_patterns: read
+  users:
+    get_preferences: read
+    save_preferences: write
+    save_report: write

@@ -5,7 +5,7 @@ as a child process and talks to it over stdin/stdout.
 
 | Server      | Tools                                                                                  | Database role               |
 | ----------- | -------------------------------------------------------------------------------------- | --------------------------- |
-| `market`    | `search_listings`, `get_comparables`, `get_price_stats`                                | `mandi_readonly`            |
+| `market`    | `search_listings`, `get_comparables`, `get_price_stats`, `get_affordable_models`       | `mandi_readonly`            |
 | `knowledge` | `list_covered_models`, `get_note_section`, `search_car_knowledge`, `search_scam_patterns` | `mandi_readonly`            |
 | `users`     | `get_preferences`, `save_preferences`, `save_report`                                   | `mandi` (owner; it writes)  |
 
@@ -94,3 +94,12 @@ You can also test a server without Claude Desktop, using the MCP Inspector (need
 ```
 npx @modelcontextprotocol/inspector python "C:\Users\M.AHMAD\Documents\Agentic\Mandi AI\mcp_servers\market\server.py"
 ```
+
+## 5. After adding or changing a tool
+
+Claude Desktop lists a server's tools once, when it starts the server. After a tool is added
+or its arguments change (for example `get_affordable_models`, or new `search_listings`
+filters), quit Claude Desktop completely from the system tray and start it again, as in
+step 3. Nothing in the config file changes. Then check **Settings → Developer** shows the
+server as *running*, and the tools menu lists the new tool. Try: "Which cars can I get for
+35 lakh in Lahore?" It should call `get_affordable_models` (after asking your permission).

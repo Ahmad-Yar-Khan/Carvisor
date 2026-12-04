@@ -7,7 +7,7 @@ PYTHON ?= python
 LIMIT  ?=
 LIMIT_FLAG := $(if $(LIMIT),--limit $(LIMIT),)
 
-.PHONY: up down migrate db-reset seed embed ingest test test-fast pricing-check
+.PHONY: up down migrate db-reset seed embed ingest test test-fast pricing-check buyer buyer-check
 
 up:            ## start Postgres (pgvector) and Redis
 	docker compose up -d --wait
@@ -36,7 +36,13 @@ test:          ## full pytest suite (DB tests skip if Postgres is not reachable)
 test-fast:     ## offline tests: no database, no API calls
 	$(PYTHON) -m pytest tests/test_seed.py tests/test_generate_descriptions.py tests/test_market_facts.py \
 		tests/test_graph.py tests/test_compute_range.py tests/test_parse_specs.py \
-		tests/test_fetch_comparables.py -q
+		tests/test_fetch_comparables.py tests/test_buyer_graph.py tests/test_buyer_nodes.py 		tests/test_verify_grounding.py tests/test_tool_registry.py -q
 
 pricing-check: ## pricing agent on 10 holdout cars vs the median baseline (20 Gemini requests)
 	$(PYTHON) evals/pricing_quick_check.py $(LIMIT_FLAG)
+
+buyer:         ## chat with the buyer agent (demo user 1; -v logs every node)
+	$(PYTHON) -m agents.buyer.cli
+
+buyer-check:   ## buyer agent on evals/datasets/buyer_requests.jsonl (2-4 Gemini requests each)
+	$(PYTHON) evals/buyer_quick_check.py $(LIMIT_FLAG)

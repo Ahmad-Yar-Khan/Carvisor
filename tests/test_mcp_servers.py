@@ -98,10 +98,24 @@ def test_schema():
 def test_search_listings(test_schema):
     r = market.search_listings(make="toyota", city="LAHORE", price_max=4_500_000)
     assert r["data_as_of"] == "2025 market snapshot" and r["total_matches"] == 1
-    assert r["listings"] == [{"id": "ML-T1", "title": "2018 Toyota Corolla GLi", "year": 2018,
+    assert r["listings"] == [{"id": "ML-T1", "title": "2018 Toyota Corolla GLi", "make": "Toyota",
+                              "model": "Corolla", "variant": None, "year": 2018,
                               "mileage_km": 60000, "city": "Lahore", "transmission": "manual",
+                              "fuel": "petrol", "body_type": None,
                               "price_pkr": 3_800_000, "price_lakh": 38.0}]
+    assert "description" not in r["listings"][0]   # synthetic text never leaves the server
     assert [x["id"] for x in market.search_listings(query="sunroof")["listings"]] == ["ML-T1", "ML-T3"]
+
+
+def test_search_listings_buyer_filters(test_schema):
+    ids = lambda **kw: [x["id"] for x in market.search_listings(**kw)["listings"]]  # noqa: E731
+    assert ids(mileage_max=50_000) == ["ML-T2"]
+    assert ids(price_min=4_000_000) == ["ML-T3", "ML-T2"]          # cheapest first
+    assert ids(price_min=4_000_000, price_max=4_600_000) == ["ML-T3"]
+    assert ids(fuel="petrol") == ["ML-T1", "ML-T3", "ML-T2"] and ids(fuel="diesel") == []
+    assert ids(body_type="sedan") == []                            # fixture rows have none
+    with pytest.raises(market.ToolError, match="price_min"):
+        market.search_listings(price_min=5_000_000, price_max=4_000_000)
 
 
 def test_get_comparables_widens_step_by_step(test_schema):
@@ -221,9 +235,12 @@ def test_get_preferences(test_schema):
 
 def test_save_preferences_merges(test_schema):
     users.save_preferences(1, users.Preferences(budget_max_pkr=3_500_000, cities=["Lahore"]))
-    r = users.save_preferences(1, users.Preferences(transmission="automatic"))
+    r = users.save_preferences(1, users.Preferences(transmission="automatic",
+                                                    priorities=["resale", "fuel_economy"]))
     assert r["preferences"] == {"budget_max_pkr": 3_500_000, "cities": ["Lahore"],
-                                "transmission": "automatic"}
+                                "transmission": "automatic", "priorities": ["resale", "fuel_economy"]}
+    with pytest.raises(ValueError):
+        users.Preferences(priorities=["cheap"])   # only the fixed list
 
 
 def test_save_report(test_schema):
@@ -245,7 +262,8 @@ def call_over_mcp(server, tool, args):
 
 def test_market_over_mcp(test_schema):
     tools, res = call_over_mcp(market.mcp, "get_price_stats", {"make": "Toyota", "model": "Corolla"})
-    assert set(tools) == {"search_listings", "get_comparables", "get_price_stats"}
+    assert set(tools) == {"search_listings", "get_comparables", "get_price_stats",
+                          "get_affordable_models"}
     assert all(t.annotations.readOnlyHint is True for t in tools.values())
     assert not res.isError and json.loads(res.content[0].text)["count"] == 7
     # A bad argument comes back as a short message, not a stack trace.

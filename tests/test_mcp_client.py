@@ -1,4 +1,4 @@
-"""agents/pricing/mcp_client.py: calling our MCP servers through langchain-mcp-adapters.
+"""agents/common/mcp_client.py: calling our MCP servers through langchain-mcp-adapters.
 
 The stdio test launches the real market server as a child process (skips without Postgres).
 
@@ -7,7 +7,7 @@ Run: python -m pytest tests/test_mcp_client.py -q
 
 import pytest
 
-from agents.pricing import mcp_client
+from agents.common import mcp_client
 from pricing_helpers import run
 
 
