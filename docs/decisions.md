@@ -404,3 +404,44 @@ Every significant choice: what was chosen, why, and what else was considered. Ne
   - **Quick check:** `evals/pricing_quick_check.py` runs the full agent on 10 holdout cars (seed 42) from a text description without the price. It compares the agent's range and mid price with a baseline: the median price of the same make, model and year in `market_comparables`, queried directly so the baseline doesn't depend on the system under test.
 - **Open:** `get_comparables` returns at most 10 rows, so the suggested "≥ 15 comparables = high confidence" rule can't fire yet. This is decided when `compute_price_range` is written. The tool also doesn't filter by variant (an Oriel can be compared with a Turbo).
 - **Alternatives:** a ReAct agent with the market tools bound (non-deterministic and harder to test for a fixed flow); the LLM producing the price range (hallucinated numbers; against the no-ML, grounded design); parsing the user's answer inside `check_missing` (two places that parse specs); persistent MCP sessions (faster, but premature for a CLI); the user id in state (mixes who is asking with what is being priced).
+
+### D48. get_comparables matches longer model names to a known model
+
+- **Problem:** the market tool matched model names exactly, but the LLM's split between model and variant varies from run to run. In the pricing quick check, a "2018 Toyota Hilux Revo V Automatic 2.8" got `model="Hilux Revo"` once and `model="Hilux"` on a re-run. The first found 0 comparables, although the data has 14.
+- **Chosen:** inside `get_comparables`, before searching, the given model is resolved against the make's known model names (`match_model` in `mcp_servers/market/server.py`):
+  - An exact match (any case) always wins. The data has many names where a longer one is a different car ("Corolla" / "Corolla Cross", "Pajero" / "Pajero Mini", "Alto" / "Alto Lapin"), so a name that exists is never shortened.
+  - Otherwise the longest known name the given one starts with, as whole words: "Hilux Revo" → "Hilux", "Corolla Cross HEV Z" → "Corolla Cross HEV". "Corollas" matches nothing.
+  - The match is reported as the first `widening_steps` entry ("matched model 'Hilux Revo' as 'Hilux'"). It shows in the report and lowers confidence one level, like any widening, because a guessed match can be wrong (an unlisted "Corolla Spacio" would map to "Corolla").
+- **Not handled:** names shorter than the data's ("Yaris" when the data has "Yaris Sedan" and "Yaris Hatchback" is ambiguous) and spelling variants ("WagonR"). These still return 0 comparables with a note.
+- **Alternatives:** a prompt example in `parse_specs` (fixes only the cases thought of, and only for one caller); giving the LLM the list of canonical model names (most precise, but needs a new tool or resource and a long prompt; worth revisiting if the cases above show up in evals); fuzzy string matching (similar-looking names such as "Corolla" and "Corolla Cross" are different cars, and fuzzy scores can't tell a trim from a different model).
+
+### D49. get_comparables filters by variant, and drops that filter last
+
+- **Problem:** comparables ignored the variant, which is one of the biggest price factors. For a 2018 automatic Corolla in Lahore, Altis Grande comparables have a median of 54.25 lakh; without the variant filter (GLi, Altis and Grande mixed) the median is 48.9.
+- **Chosen:**
+  - `get_comparables` takes an optional `variant`, and `fetch_comparables` passes `specs.variant`.
+  - **Whole-word matching:** a listing matches when every word of the given variant is in its variant (`string_to_array(lower(variant), ' ') @> words`). Variant strings in the data mix trim, transmission and engine ("GLi 1.3 VVTi", "GLi Automatic 1.3 VVTi"), so exact string matching would rarely hit. "GLi" matches both; "Li" matches neither.
+  - **Dropped last:** exact → year ±1 → ±2 → no city → no variant. A different trim moves the price more than a model year or the city. After the filter is dropped, matching variants still sort first.
+  - **Unknown variant:** if no listing of the model has the variant (any year), the filter is skipped from the start, reported as "no listings with variant 'X'; compared all variants", and confidence drops one level.
+- **Measured so far:** on the 3 quick-check cars the agent's error went from 1.8 to 3.5 lakh. Looking at the comparables: one car was unchanged (no variant data), one moved from a mix including cheaper VXRs to VXLs only (correct trim, further from this cheap car), and one exposed a separate problem: with a ±1 year window, the median mixes model years without adjusting for age, so a sample with more newer cars prices too high. Three cars can't decide this; the full holdout run with and without the variant filter will.
+- **Known limits:** loose at the base-trim level ("Altis" also matches "Altis Grande"; "VTi" also matches "VTi Oriel"). 12% of market rows have no variant and never match the filter.
+- **Alternatives:** exact variant match (rarely hits given the spelling mix); variant as a sort key only, never a filter (silently mixes trims whenever the right trim is scarce); dropping the variant before the year (a different trim usually moves the price more than one model year).
+
+### D50. Pricing holdout eval without the LLM; first full results
+
+- **Chosen:** `evals/pricing_holdout.py` prices all 496 holdout cars with the real `fetch_comparables` node and `compute_price_range`, with specs built from each row. No Gemini calls, so parsing errors can't mix into the pricing score and a full run takes about 95 s at no quota. The market tool is called in-process instead of over MCP stdio: same function, same read-only role. Configs are (name, specs-builder) pairs, so an experiment is one more entry. Baseline: median of the same make + model + year in `market_comparables`. Headline metric is MAPE, because MAE is dominated by expensive cars. Wins and losses against the baseline count differences of 10,000 PKR or less as ties.
+- **Results (4 December 2026, all 496 cars):**
+
+  | | MAPE | median APE | in range | wins / losses vs baseline |
+  |---|---|---|---|---|
+  | with variant (D49) | 8.2% | 5.8% | 44.8% | 48.2% / 36.8% |
+  | without variant | 8.5% | 6.0% | 45.0% | 48.6% / 38.8% |
+  | baseline | 9.9% | 6.9% | | |
+
+  - The agent beats the baseline: about 17% lower MAPE, and closer on 254 cars against 203. The margin is real but modest: the method is a refined median.
+  - The variant filter helps a little (8.5% → 8.2%). The worse 3-car quick check in D49 was noise.
+  - Confidence tracks error: medium 5.9% MAPE, low 9.6%. "High" never fires (10-row limit). 63% of cars are "low".
+  - Hardest slices: old cars (15+ years, 11.4%) and imported cars (9.1%, no better than baseline on wins/losses). Rare models: 21 cars, too few to read.
+  - Cars whose search widened the model year have higher error (9.6% vs 5.9%). That is partly because rarer cars need widening, but it supports trying a year adjustment next.
+  - The 25th-75th percentile range contains 45% of real prices, as designed. A range shown to users probably wants to be wider.
+- **Alternatives:** running the full graph with Gemini (about 1,000 calls, mixes parsing errors into the pricing score); calling the MCP server over stdio (one process per call, about 100x slower, same results).

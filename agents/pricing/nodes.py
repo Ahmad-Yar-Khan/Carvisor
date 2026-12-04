@@ -118,10 +118,10 @@ def route_after_check(state: PricingState) -> Literal["parse_specs", "fetch_comp
 async def fetch_comparables(state: PricingState) -> dict[str, Any]:
     """Get comparables for state["specs"] from the market MCP server's get_comparables.
 
-    The tool filters on make, model and year (plus city and transmission when known),
-    widens the search if it finds fewer than 5, and returns at most 10 rows, closest year
-    first, then closest mileage. Variant is not a tool argument; each row carries its own.
-    call_tool drops None arguments, so optional fields pass straight through.
+    The tool filters on make, model and year (plus variant, city and transmission when
+    known), widens the search if it finds fewer than 5 (year, then city, then variant),
+    and returns at most 10 rows: matching variant first, then closest year, then closest
+    mileage. call_tool drops None arguments, so optional fields pass straight through.
 
     "No comparables" is not an error: the tool returns comparables=[] and the router sends
     the graph to write_report, which says so. Real failures (bad arguments, database down)
@@ -132,6 +132,7 @@ async def fetch_comparables(state: PricingState) -> dict[str, Any]:
         "make": specs.make,
         "model": specs.model,
         "year": specs.year,
+        "variant": specs.variant,
         "mileage_km": specs.mileage_km,   # the tool sorts by closest mileage
         "city": specs.city,
         "transmission": specs.transmission,

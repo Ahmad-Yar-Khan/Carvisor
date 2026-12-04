@@ -35,11 +35,14 @@ LISTINGS = [  # id, title, make, model, year, mileage_km, city, transmission, pr
     ("ML-T2", "2019 Toyota Corolla Altis", "Toyota", "Corolla", 2019, 40000, "Lahore", "automatic", 4_900_000, "bank leased"),
     ("ML-T3", "2017 Honda Civic Oriel", "Honda", "Civic", 2017, 80000, "Karachi", "automatic", 4_500_000, "sunroof"),
 ]
-COMPARABLES = [  # id, year, city, mileage_km, price_pkr, is_price_outlier
-    ("C1", 2018, "Lahore", 50000, 4_000_000, False), ("C2", 2018, "Lahore", 70000, 3_900_000, False),
-    ("C3", 2017, "Lahore", 60000, 3_700_000, False), ("C4", 2019, "Lahore", 90000, 4_300_000, False),
-    ("C5", 2016, "Karachi", 80000, 3_400_000, False), ("C6", 2016, "Karachi", 85000, 3_300_000, False),
-    ("C7", 2022, "Karachi", 30000, 9_900_000, True),
+COMPARABLES = [  # id, year, city, mileage_km, price_pkr, is_price_outlier, variant
+    ("C1", 2018, "Lahore", 50000, 4_000_000, False, "GLi 1.3 VVTi"),
+    ("C2", 2018, "Lahore", 70000, 3_900_000, False, "XLi VVTi"),
+    ("C3", 2017, "Lahore", 60000, 3_700_000, False, "GLi Automatic 1.3 VVTi"),
+    ("C4", 2019, "Lahore", 90000, 4_300_000, False, "Altis Grande CVT-i 1.8"),
+    ("C5", 2016, "Karachi", 80000, 3_400_000, False, "GLi 1.3"),
+    ("C6", 2016, "Karachi", 85000, 3_300_000, False, None),
+    ("C7", 2022, "Karachi", 30000, 9_900_000, True, "GLi 1.3 VVTi"),
 ]
 
 
@@ -72,8 +75,8 @@ def test_schema():
         "(%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, 'petrol', '2025-11-01')", LISTINGS)
     owner.cursor().executemany(
         "INSERT INTO market_comparables (id, make, model, year, city, mileage_km, price_pkr, "
-        "is_price_outlier, fuel, transmission) VALUES "
-        "(%s, 'Toyota', 'Corolla', %s, %s, %s, %s, %s, 'petrol', 'manual')", COMPARABLES)
+        "is_price_outlier, variant, fuel, transmission) VALUES "
+        "(%s, 'Toyota', 'Corolla', %s, %s, %s, %s, %s, %s, 'petrol', 'manual')", COMPARABLES)
     owner.commit()
     ik.upsert(owner, ik.all_chunks(), config.embed_model(), config.embed_dim())  # no embeddings
 
@@ -111,6 +114,67 @@ def test_get_comparables_widens_step_by_step(test_schema):
     assert [c["id"] for c in r["comparables"]][:2] == ["C1", "C2"]   # same year, closest mileage
     assert "C7" not in {c["id"] for c in r["comparables"]}          # 2022 is outside ±2
     assert "is_price_outlier" not in r["comparables"][0]
+
+
+def test_get_comparables_variant_is_dropped_last(test_schema):
+    r = market.get_comparables(make="Toyota", model="Corolla", year=2018, variant="gli",
+                               mileage_km=60000, city="Lahore")
+    # GLi: 2018 Lahore 1 (C1); ±1 2 (+C3); ±2 still 2; all cities 3 (+C5); any variant 6.
+    assert r["widening_steps"] == ["widened model year to ±1", "widened model year to ±2",
+                                   "dropped the city filter", "dropped the variant filter"]
+    assert r["total_matches"] == 6
+    # GLi rows still come first (by year, then mileage), then the rest; C6 has no variant.
+    assert [c["id"] for c in r["comparables"]] == ["C1", "C3", "C5", "C2", "C4", "C6"]
+
+
+def test_get_comparables_variant_matches_whole_words(test_schema):
+    # "GLi 1.3" is in C1, C3 ("GLi Automatic 1.3 VVTi") and C5, not in C2 ("XLi VVTi").
+    r = market.get_comparables(make="Toyota", model="Corolla", year=2017, variant="GLi 1.3")
+    assert r["widening_steps"] == ["widened model year to ±1", "widened model year to ±2",
+                                   "dropped the variant filter"]
+    assert [c["id"] for c in r["comparables"]] == ["C3", "C1", "C5", "C2", "C6", "C4"]
+    # Whole words: "Li" is not "GLi" or "XLi".
+    li = market.get_comparables(make="Toyota", model="Corolla", year=2018, variant="Li")
+    assert li["widening_steps"][0] == "no listings with variant 'Li'; compared all variants"
+    # Too few even without the variant filter: the closest variant still comes first.
+    grande = market.get_comparables(make="Toyota", model="Corolla", year=2019,
+                                    variant="Altis Grande")
+    assert grande["comparables"][0]["id"] == "C4" and "note" in grande
+
+
+def test_get_comparables_unknown_variant_compares_all(test_schema):
+    r = market.get_comparables(make="Toyota", model="Corolla", year=2018, variant="Sport Edition",
+                               mileage_km=60000, city="Lahore")
+    assert r["widening_steps"][0] == "no listings with variant 'Sport Edition'; compared all variants"
+    assert "dropped the variant filter" not in r["widening_steps"]
+    assert [c["id"] for c in r["comparables"]][:2] == ["C1", "C2"]
+
+
+TOYOTA = ["Corolla", "Corolla Cross", "Corolla Cross HEV", "Hilux", "Land Cruiser"]
+
+
+@pytest.mark.parametrize("given, expected", [
+    ("Corolla", "Corolla"),                         # exact
+    ("corolla cross", "Corolla Cross"),             # exact, any case: never shortened
+    ("Hilux Revo", "Hilux"),                        # prefix fallback
+    ("Corolla Cross HEV Z", "Corolla Cross HEV"),   # longest prefix wins
+    ("Land  Cruiser ZX", "Land Cruiser"),           # extra spaces
+    ("Corollas", None),                             # whole words only
+    ("Zzz", None),
+])
+def test_match_model(given, expected):
+    assert market.match_model(given, TOYOTA) == expected
+
+
+def test_get_comparables_matches_a_longer_model_name(test_schema):
+    r = market.get_comparables(make="Toyota", model="Corolla Altis", year=2018, mileage_km=60000)
+    assert r["widening_steps"][0] == "matched model 'Corolla Altis' as 'Corolla'"
+    assert [c["id"] for c in r["comparables"]][:2] == ["C1", "C2"]
+    exact = market.get_comparables(make="Toyota", model="Corolla", year=2018, mileage_km=60000)
+    assert not any(s.startswith("matched model") for s in exact["widening_steps"])
+    unknown = market.get_comparables(make="Toyota", model="Zzz", year=2018)
+    assert unknown["comparables"] == [] and "note" in unknown
+    assert not any(s.startswith("matched model") for s in unknown["widening_steps"])
 
 
 def test_get_price_stats(test_schema):

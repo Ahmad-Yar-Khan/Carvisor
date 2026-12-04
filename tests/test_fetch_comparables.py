@@ -39,7 +39,7 @@ def test_calls_get_comparables_with_the_specs(market):
     assert (args["make"], args["model"], args["year"]) == ("Toyota", "Corolla", 2018)
     assert args.get("mileage_km") == 85000, "pass the mileage: the tool sorts by closest mileage"
     assert args.get("city") == "Lahore" and args.get("transmission") == "manual"
-    assert "variant" not in args, "get_comparables has no variant argument"
+    assert args.get("variant") == "GLi", "pass the variant: it moves the price the most"
 
 
 def test_stores_comparables_and_relaxations(market):
@@ -53,6 +53,7 @@ def test_optional_fields_may_be_missing(market):
     run(nodes.fetch_comparables({"specs": specs}))
     ((_, _, args),) = market.calls
     assert args.get("city") is None and args.get("transmission") is None
+    assert args.get("variant") is None
 
 
 def test_no_comparables_is_not_an_error(market):

@@ -104,34 +104,82 @@ def search_listings(
 
 
 # --------------------------------------------------------------------------- get_comparables
+def match_model(given: str, known: list[str]) -> str | None:
+    """The known model name that `given` refers to, or None.
+
+    An exact match (any case) always wins, so "Corolla Cross" stays the Corolla Cross.
+    Otherwise the longest known name that `given` starts with, as whole words:
+    "Hilux Revo" -> "Hilux", "Corolla Cross HEV Z" -> "Corolla Cross HEV".
+    "Corollas" matches nothing.
+    """
+    g = " ".join(given.lower().split())
+    by_lower = {k.lower(): k for k in known}
+    if g in by_lower:
+        return by_lower[g]
+    prefixes = [k for lk, k in by_lower.items() if g.startswith(lk + " ")]
+    return max(prefixes, key=len) if prefixes else None
+
+
 @mcp.tool(annotations=READ)
 @tool_errors
 def get_comparables(
     make: Make,
     model: Model,
     year: Year,
+    variant: Annotated[str | None, Field(min_length=1, max_length=60,
+                                         description="Trim/variant, e.g. 'GLi' or 'Altis Grande'")] = None,
     mileage_km: Annotated[int | None, Field(ge=0, le=1_000_000)] = None,
     city: City | None = None,
     transmission: Transmission | None = None,
     limit: Annotated[int, Field(ge=1, le=10)] = 10,
 ) -> dict:
-    """Get comparable sold-market cars for pricing one specific car.
+    """Get comparable listed cars, with their asking prices, for pricing one specific car.
 
-    Use this when pricing a car (a seller's car, or checking whether an ad's price is fair):
-    it returns the most similar cars from the 2025 market data, closest model year first,
-    then closest mileage. If fewer than 5 cars match exactly, the search widens step by
-    step: model year ±1, then ±2, then without the city filter. `widening_steps` lists
-    the steps applied; mention them when explaining a price, because wider comparables
-    mean lower confidence. For a quick price range of a whole model, use get_price_stats.
+    These are PakWheels ads from the 2025 snapshot: asking prices, not sale prices, and
+    nothing about condition. Use this when pricing a car (a seller's car, or checking
+    whether an ad's price is fair): it returns the most similar listed cars, matching
+    variant first, then closest model year, then closest mileage. A variant matches when
+    every word of it appears in the listing's variant ("GLi" matches "GLi Automatic 1.3
+    VVTi"). If the model name isn't in the data but starts with one that is
+    ("Hilux Revo"), the known model ("Hilux") is used. If fewer than 5 cars match, the
+    search widens step by step: model year ±1, then ±2, then without the city filter,
+    then without the variant filter. `widening_steps` lists every step applied, model
+    and variant matching included; mention them when explaining a price, because wider
+    comparables mean lower confidence. For a quick price range of a whole model, use
+    get_price_stats.
     """
-    # Each step: (years either side of the target, keep the city filter?, label).
-    steps = [(0, True, None), (1, True, "widened model year to ±1"),
-             (2, True, "widened model year to ±2")]
-    if city:
-        steps.append((2, False, "dropped the city filter"))
     applied: list[str] = []
     with connect() as conn:
-        for window, use_city, label in steps:
+        known = [r[0] for r in conn.execute(
+            "SELECT DISTINCT model FROM market_comparables WHERE lower(make) = lower(%s)",
+            (make.strip(),))]
+        matched = match_model(model, known)
+        if matched and matched.lower() != " ".join(model.lower().split()):
+            applied.append(f"matched model '{model.strip()}' as '{matched}'")
+        model = matched or model
+
+        # Variant: whole-word match, so spellings like "GLi 1.3 VVTi" and
+        # "GLi Automatic 1.3 VVTi" both count as GLi. A variant with no listings at all
+        # (any year) is skipped rather than widened through every step for nothing.
+        words = variant.lower().split() if variant else []
+        variant_match = "string_to_array(lower(variant), ' ') @> %s::text[]"
+        if words and not conn.execute(
+                "SELECT 1 FROM market_comparables WHERE lower(make) = lower(%s) "
+                f"AND lower(model) = lower(%s) AND {variant_match} LIMIT 1",
+                (make.strip(), model.strip(), words)).fetchone():
+            applied.append(f"no listings with variant '{variant.strip()}'; compared all variants")
+            words = []
+
+        # Each step: (years either side, keep the city filter?, keep the variant filter?, label).
+        # Variant goes last: it moves the price more than a model year or the city does.
+        steps = [(0, True, True, None), (1, True, True, "widened model year to ±1"),
+                 (2, True, True, "widened model year to ±2")]
+        if city:
+            steps.append((2, False, True, "dropped the city filter"))
+        if words:
+            steps.append((2, False, False, "dropped the variant filter"))
+
+        for window, use_city, use_variant, label in steps:
             if label:
                 applied.append(label)
             where = ["lower(make) = lower(%s)", "lower(model) = lower(%s)", "year BETWEEN %s AND %s"]
@@ -142,8 +190,19 @@ def get_comparables(
             if city and use_city:
                 where.append("lower(city) = lower(%s)")
                 params.append(city.strip())
-            order = "abs(year - %s)" + (", abs(mileage_km - %s)" if mileage_km is not None else "")
-            order_params = [year] + ([mileage_km] if mileage_km is not None else [])
+            if words and use_variant:
+                where.append(variant_match)
+                params.append(words)
+            order_terms, order_params = [], []
+            if words and not use_variant:   # filter dropped: matching variants still first
+                order_terms.append(f"coalesce({variant_match}, false) DESC")
+                order_params.append(words)
+            order_terms.append("abs(year - %s)")
+            order_params.append(year)
+            if mileage_km is not None:
+                order_terms.append("abs(mileage_km - %s)")
+                order_params.append(mileage_km)
+            order = ", ".join(order_terms)
             # Columns are named one by one: this role can't read is_price_outlier, so
             # SELECT * would fail.
             rows = conn.execute(
@@ -178,10 +237,10 @@ def get_price_stats(
     year_max: Year | None = None,
     city: City | None = None,
 ) -> dict:
-    """Summarise market prices for a model: count, median, 25th and 75th percentile price,
-    and typical mileage.
+    """Summarise asking prices for a model in the 2025 snapshot: count, median, 25th and
+    75th percentile price, and typical mileage.
 
-    Use this for a quick price range of a model ("what do 2016-2018 Civics go for in
+    Use this for a quick price range of a model ("what were 2016-2018 Civics listed at in
     Karachi?") or to compare models. The p25-p75 range is where the middle half of the
     market sits. For pricing one specific car, use get_comparables instead.
     """
