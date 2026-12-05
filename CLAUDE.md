@@ -113,7 +113,7 @@ Python 3.11+, LangGraph (Postgres checkpointer), MCP Python SDK, LangChain MCP a
 - [x] Phase 1a: data inspection, cleaning, split, 3,004 synthetic descriptions
 - [ ] Phase 1b: foundation
   - [x] Git, Docker Compose (Postgres + pgvector, Redis), migrations, seed, 121 tests passing
-  - [ ] Embeddings (2,000 / 3,004)
+  - [ ] Embeddings (2,750 / 3,004; daily quota used up on 5 December 2026; run `make embed` to resume)
   - [x] Clean git history (raw CSV, parquet and .pyc removed from all commits; see D32)
   - [x] Rescope schema and seed to the copilot (migrations 004-005, D33; embeddings kept)
   - [x] Data audit fixes 3, 4, 5, 7 (D34; holdout 496); fix 1 dropped; fix 6 waits for the pricing agent
@@ -123,7 +123,7 @@ Python 3.11+, LangGraph (Postgres checkpointer), MCP Python SDK, LangChain MCP a
     - [x] Model list; market facts script (data/build_market_facts.py, D38)
     - [ ] Car notes: 26 / 26 drafted (Corolla approved as template; batches 1-5 awaiting review; checkpoint-2 corrections applied, D43)
     - [ ] Scam-patterns guide: SP-1 to SP-12 written with 25 cited sources (draft, awaiting review; D42)
-    - [ ] Ingestion: rag/ingest_knowledge.py + rag/search_knowledge.py (hybrid, RRF), migration 007, D44; 214 chunks loaded with search_tsv; embeddings 0 / 214 (daily quota used up; run `make ingest` to resume)
+    - [x] Ingestion: rag/ingest_knowledge.py + rag/search_knowledge.py (hybrid, RRF), migration 007, D44; 214 chunks loaded with search_tsv; embeddings 214 / 214
   - [x] MCP servers: market, knowledge, users (FastMCP, stdio, mcp<2; D46). Market and knowledge connect as `mandi_readonly` with column-level grants (migration 008, D45); preferences in `users.preferences` (migration 009). Claude Desktop setup: docs/mcp_setup.md. 150 tests passing
 - [ ] Phase 2: supervisor, listing agent, pricing agent (+ quick holdout check against the baseline)
   - [ ] Pricing agent (agents/pricing/, D47): graph, interrupt loop, MCP client, grounded report, save, CLI, tests and evals/pricing_quick_check.py done; parse_specs, fetch_comparables and compute_price_range written (192 tests passing, 3 Gemini integration tests passing). get_comparables matches longer model names (D48) and filters by variant (D49). evals/pricing_holdout.py (no LLM, D50): MAPE 8.2% vs 9.9% median baseline on all 496 cars. Open: "high" confidence is unreachable with get_comparables' limit of 10; year adjustment for widened searches; range width
@@ -131,6 +131,8 @@ Python 3.11+, LangGraph (Postgres checkpointer), MCP Python SDK, LangChain MCP a
   - [ ] Buyer agent (agents/buyer/, D51): graph with intent routing, budget interrupt, multi-turn follow-ups, evidence ids (M/L/K), compose + deterministic verifier loop (2 retries, then strip), rendered sources, preference memory (users server), interactive CLI, evals/buyer_quick_check.py; shared code moved to agents/common/. Market: get_affordable_models (stub, D52), buyer filters on search_listings; gateway/tool_registry.yaml. 281 tests passing, 40 failing until written (17 affordable models, 14 parse_request, 9 route_by_intent). To write: get_affordable_models, parse_request, route_by_intent; then the requests in evals/datasets/buyer_requests.jsonl (2 examples) and a quick-check run. Not yet: hybrid listing search (pgvector + RRF + reranker)
 - [ ] Phase 4: ad checker, policy gateway, approved actions via Gmail and Calendar MCP
 - [ ] Phase 5: full evals, CI, observability
+  - [x] CI (.github/workflows/ci.yml, D53): pytest on every push and on PRs into main, with a Postgres + pgvector service; data tests skip (no parquet in git), integration tests off. The 3 stub test files are --ignored until written: delete each line as its function lands
+  - [ ] Nightly job: full evals and integration tests, logged to LangSmith
 - [ ] Phase 6: UI, deployment, README, demo video
 
 Update this section as work completes.

@@ -1,0 +1,75 @@
+# Runs the pytest suite in tests/ on every push and on every pull request into main (D53).
+#
+# What runs here and what doesn't:
+# - Postgres + pgvector runs as a service and gets every migration, so the MCP server,
+#   knowledge-ingest and read-only-role tests run for real. They build their own fixture
+#   rows; the database is never seeded (the parquet files are git-ignored).
+# - Tests that need data/processed/*.parquet or data/raw/ skip themselves: the raw
+#   PakWheels data is not redistributed, so the data pipeline is tested locally only.
+# - @pytest.mark.integration tests (real Gemini calls) are skipped by tests/conftest.py,
+#   so CI needs no API key and uses no quota.
+
+name: CI
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+
+# A newer push to the same branch or PR cancels the run still going for the older one.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16   # same image as docker-compose.yml
+        env:
+          POSTGRES_USER: mandi
+          POSTGRES_PASSWORD: mandi
+          POSTGRES_DB: mandi
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U mandi -d mandi"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+
+    env:
+      # Throwaway CI database; same local-development credentials as .env.example.
+      DATABASE_URL: postgresql://mandi:mandi@localhost:5432/mandi
+      READONLY_DATABASE_URL: postgresql://mandi_readonly:mandi_readonly@localhost:5432/mandi
+      LANGSMITH_TRACING: "false"
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Apply migrations
+        run: python db/migrate.py
+
+      # The three --ignore lines are tests for functions not written yet (D51, D52). Delete
+      # each line once its function exists, so CI starts checking it.
+      - name: Run tests
+        run: >-
+          python -m pytest tests -q -rs
+          --ignore=tests/test_affordable_models.py
+          --ignore=tests/test_parse_request.py
+          --ignore=tests/test_route_by_intent.py

@@ -471,3 +471,15 @@ Every significant choice: what was chosen, why, and what else was considered. Ne
 - **`agents/common/`** now holds `mcp_client.py` and `llm.py`, shared by the pricing and buyer agents (moved from `agents/pricing/`; imports updated, no shims).
 - **`gateway/tool_registry.yaml`** lists every MCP tool with its risk tier (read / write / external, D36). `tests/test_tool_registry.py` checks that it matches the servers' tools and their read-only annotations, so a new tool can't be added without a tier. Per-agent allowlists (`policies.yaml`) come with the gateway in Phase 4.
 - **Alternatives:** computing affordability in the agent from `get_price_stats` per model (dozens of calls, and the agent would need the list of models); a materialized view of medians per model year (faster, but one more thing to refresh, for a table that never changes).
+
+## CI
+
+### D53. GitHub Actions runs the pytest suite on every push and pull request
+
+- **Chosen:** `.github/workflows/ci.yml` runs `tests/` on every push (any branch) and on every pull request into `main`. It uses Ubuntu, Python 3.12 and a `pgvector/pgvector:pg16` service (the docker-compose image), applies every migration, then runs pytest. A newer push cancels the older run on the same branch or PR.
+  - **Runs for real:** the MCP server, knowledge-ingest, read-only-role, graph, verifier and unit tests. The database tests build their own fixture rows, so CI needs no seed.
+  - **Skips by design:** tests that need `data/processed/*.parquet` or `data/raw/` (not in git, D1), the seeded-database count checks, and `integration` tests (real Gemini). CI needs no secrets and uses no quota. The data pipeline is therefore tested locally only.
+  - `tests/test_preprocess.py` used to rebuild the parquet files from the raw CSV when they were missing, which errors on a fresh checkout. It now skips when the raw file is missing too, like the other data tests.
+  - **Stub tests excluded:** `test_affordable_models.py`, `test_parse_request.py` and `test_route_by_intent.py` test functions the project owner hasn't written yet (D51, D52). The workflow `--ignore`s them, one line each, to be deleted as each function lands. Otherwise every run would be red and real regressions would hide in the noise.
+  - **Checked before committing:** the workflow's steps were run in a `python:3.12` container on a clean `git archive` of the repo against a fresh pgvector database: 226 passed, 58 skipped, 0 failed.
+- **Alternatives:** committing the processed data so the data tests run in CI (breaks the no-redistribution rule); a Gemini key as a CI secret for the integration tests (quota on every push; better as a nightly job with the full evals, Phase 5); running the stub tests and accepting red runs until they're written; a Python 3.11 + 3.12 matrix (doubles the run time for little gain at this stage).

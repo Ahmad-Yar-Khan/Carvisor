@@ -1,7 +1,8 @@
 """Tests for data/preprocess.py and the files it writes to data/processed/.
 
 Run: python -m pytest tests/test_preprocess.py
-If the processed files are missing, the pipeline is run once first.
+If the processed files are missing, the pipeline is run once first; if the raw file is
+missing too (a fresh checkout, CI), the tests that need the data skip.
 """
 
 from __future__ import annotations
@@ -28,6 +29,11 @@ _spec.loader.exec_module(pp)
 @pytest.fixture(scope="session")
 def data() -> dict[str, pd.DataFrame]:
     if not all((PROCESSED / f"{f}.parquet").exists() for f in FILES):
+        # The raw PakWheels file is git-ignored (D1), so a fresh checkout such as CI has
+        # neither the parquet files nor the input to build them: skip, as the other data
+        # tests do.
+        if not pp.RAW_PATH.exists():
+            pytest.skip(f"no processed data and no raw file at {pp.RAW_PATH.relative_to(ROOT)}")
         pp.run()
     return {f: pd.read_parquet(PROCESSED / f"{f}.parquet") for f in FILES}
 
